@@ -16,8 +16,20 @@ concurrency:
 
 jobs:
   experiment-still-counted:
+    name: experiment still counted (${{ matrix.path }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The storefront in a browser: Playwright journeys as tracer identities.
+          - path: browser
+            driver: tests
+          # The checkout API: the server-side SDK evaluating flags locally, driven over HTTP
+          # from .headcount/journey.json.
+          - path: checkout-api
+            driver: http
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,8 +43,11 @@ jobs:
         working-directory: sample-app
       - run: npx playwright install --with-deps chromium
         working-directory: sample-app
+        # The checkout API leg still opens Flagsmith's results page for the screenshot.
       - uses: ./action
         with:
           working-directory: sample-app
           experiment: .headcount/experiment.json
-          test-command: npx playwright test tests/e2e/checkout.spec.mjs
+          driver: ${{ matrix.driver }}
+          test-command: ${{ matrix.driver == 'tests' && 'npx playwright test tests/e2e/checkout.spec.mjs' || '' }}
+          artifact-name: headcount-${{ matrix.path }}
