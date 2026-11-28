@@ -1,0 +1,4237 @@
+{
+ "name": "event-name-case",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": "show-paypal",
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-2",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-1",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-2",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-2",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-1",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-1",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-4",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-4",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-3",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-3",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-5",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-5",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-6",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-6",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-7",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-7",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-8",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-8",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-10",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-10",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-9",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-9",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-11",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-11",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-12",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-12",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-13",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-13",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-14",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-14",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-15",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-15",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-16",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-16",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-17",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-17",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-18",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-18",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-19",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-19",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-20",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-20",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-21",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-21",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-22",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-22",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-23",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-23",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-24",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-24",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-25",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-25",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-26",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-26",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-27",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-27",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-27",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-28",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-28",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-29",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-29",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-30",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-30",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-31",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-31",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-32",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-32",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-33",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-33",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-34",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-34",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-34",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-35",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-35",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-36",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-36",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-36",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-38",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-38",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-37",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-37",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-39",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-39",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-40",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-40",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-41",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-41",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-42",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-42",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-43",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-43",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-43",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-44",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-44",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-45",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-45",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-46",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-46",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-47",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-47",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-48",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-48",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-49",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-49",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-50",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-beventncaa-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-50",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-51",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-beventncaa-51",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-beventncaa-52",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-beventncaa-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-beventncaa-52",
+   "arm": "control"
+  }
+ ],
+ "tracerPrefix": "hc-beventncaa-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 20,
+        "show-paypal": 32
+       }
+      }
+     ],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {
+       "control": {
+        "n": 20,
+        "sum": 0,
+        "sum_squares": 0
+       },
+       "show-paypal": {
+        "n": 32,
+        "sum": 0,
+        "sum_squares": 0
+       }
+      },
+      "inference": {
+       "show-paypal": null
+      },
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 20,
+        "show-paypal": 32
+       }
+      }
+     ],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [
+   "$flag_exposure",
+   "checkoutCompleted"
+  ],
+  "variations": [
+   {
+    "key": "show-paypal",
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 617,
+    "status": 200,
+    "identifier": "hc-beventncaa-2",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 4948,
+    "status": 200,
+    "identifier": "hc-beventncaa-1",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 39322,
+    "status": 200,
+    "identifier": "hc-beventncaa-4",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 45200,
+    "status": 200,
+    "identifier": "hc-beventncaa-3",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 81666,
+    "status": 200,
+    "identifier": "hc-beventncaa-5",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 91443,
+    "status": 200,
+    "identifier": "hc-beventncaa-6",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 123025,
+    "status": 200,
+    "identifier": "hc-beventncaa-7",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 126923,
+    "status": 200,
+    "identifier": "hc-beventncaa-8",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 144459,
+    "status": 200,
+    "identifier": "hc-beventncaa-10",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 171173,
+    "status": 200,
+    "identifier": "hc-beventncaa-9",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 191189,
+    "status": 200,
+    "identifier": "hc-beventncaa-11",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 205299,
+    "status": 200,
+    "identifier": "hc-beventncaa-12",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 236659,
+    "status": 200,
+    "identifier": "hc-beventncaa-13",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 247000,
+    "status": 200,
+    "identifier": "hc-beventncaa-14",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 281216,
+    "status": 200,
+    "identifier": "hc-beventncaa-15",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 295354,
+    "status": 200,
+    "identifier": "hc-beventncaa-16",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 323916,
+    "status": 200,
+    "identifier": "hc-beventncaa-17",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 342782,
+    "status": 200,
+    "identifier": "hc-beventncaa-18",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 361730,
+    "status": 200,
+    "identifier": "hc-beventncaa-19",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 380887,
+    "status": 200,
+    "identifier": "hc-beventncaa-20",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 394877,
+    "status": 200,
+    "identifier": "hc-beventncaa-21",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 419877,
+    "status": 200,
+    "identifier": "hc-beventncaa-22",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 433307,
+    "status": 200,
+    "identifier": "hc-beventncaa-23",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 462354,
+    "status": 200,
+    "identifier": "hc-beventncaa-24",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 467002,
+    "status": 200,
+    "identifier": "hc-beventncaa-25",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 486204,
+    "status": 200,
+    "identifier": "hc-beventncaa-26",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 505160,
+    "status": 200,
+    "identifier": "hc-beventncaa-27",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 520604,
+    "status": 200,
+    "identifier": "hc-beventncaa-28",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 549501,
+    "status": 200,
+    "identifier": "hc-beventncaa-29",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 562037,
+    "status": 200,
+    "identifier": "hc-beventncaa-30",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 583583,
+    "status": 200,
+    "identifier": "hc-beventncaa-31",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 600783,
+    "status": 200,
+    "identifier": "hc-beventncaa-32",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 618067,
+    "status": 200,
+    "identifier": "hc-beventncaa-33",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 627819,
+    "status": 200,
+    "identifier": "hc-beventncaa-34",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 655581,
+    "status": 200,
+    "identifier": "hc-beventncaa-35",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 665253,
+    "status": 200,
+    "identifier": "hc-beventncaa-36",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 693515,
+    "status": 200,
+    "identifier": "hc-beventncaa-38",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 696647,
+    "status": 200,
+    "identifier": "hc-beventncaa-37",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 721318,
+    "status": 200,
+    "identifier": "hc-beventncaa-39",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 732376,
+    "status": 200,
+    "identifier": "hc-beventncaa-40",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 746266,
+    "status": 200,
+    "identifier": "hc-beventncaa-41",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 758975,
+    "status": 200,
+    "identifier": "hc-beventncaa-42",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 800318,
+    "status": 200,
+    "identifier": "hc-beventncaa-43",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 802811,
+    "status": 200,
+    "identifier": "hc-beventncaa-44",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 837781,
+    "status": 200,
+    "identifier": "hc-beventncaa-45",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 847161,
+    "status": 200,
+    "identifier": "hc-beventncaa-46",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 877325,
+    "status": 200,
+    "identifier": "hc-beventncaa-47",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 897635,
+    "status": 200,
+    "identifier": "hc-beventncaa-48",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 924888,
+    "status": 200,
+    "identifier": "hc-beventncaa-49",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 941790,
+    "status": 200,
+    "identifier": "hc-beventncaa-50",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 968321,
+    "status": 200,
+    "identifier": "hc-beventncaa-51",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 977605,
+    "status": 200,
+    "identifier": "hc-beventncaa-52",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 4649,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 37878,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 44877,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 80772,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 90061,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 122665,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 126527,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 144072,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 170687,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 190820,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 204976,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 236181,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 246594,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 280861,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 295012,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 323542,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 342281,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 361449,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 380586,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 394463,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 419507,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 433056,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 462023,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 466700,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 485837,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 504749,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 520327,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 549174,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 561626,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 583320,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 600470,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 617776,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 627433,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 655275,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 664912,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 693139,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 696338,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 720784,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 732099,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 746007,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 758646,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 797858,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 802261,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 837194,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 846843,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 877005,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 896673,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 923455,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 941456,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 968019,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 977323,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": [
+   {
+    "kind": "batch",
+    "at": 1672,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-2",
+      "value": "show-paypal",
+      "timestamp": "+0ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1878,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-2",
+      "value": null,
+      "timestamp": "+226ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 5281,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-1",
+      "value": "show-paypal",
+      "timestamp": "+3621ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 5394,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-1",
+      "value": null,
+      "timestamp": "+3736ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 39668,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-4",
+      "value": "control",
+      "timestamp": "+38004ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 45394,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-3",
+      "value": "control",
+      "timestamp": "+43737ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 45466,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-3",
+      "value": null,
+      "timestamp": "+43813ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 82251,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-5",
+      "value": "control",
+      "timestamp": "+80593ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 82343,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-5",
+      "value": null,
+      "timestamp": "+80693ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 91817,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-6",
+      "value": "control",
+      "timestamp": "+90157ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 91969,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-6",
+      "value": null,
+      "timestamp": "+90318ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 123224,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-7",
+      "value": "show-paypal",
+      "timestamp": "+121567ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 123326,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-7",
+      "value": null,
+      "timestamp": "+121676ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 127259,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-8",
+      "value": "show-paypal",
+      "timestamp": "+125599ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 144655,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-10",
+      "value": "show-paypal",
+      "timestamp": "+142998ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 144725,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-10",
+      "value": null,
+      "timestamp": "+143074ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 171524,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-9",
+      "value": "show-paypal",
+      "timestamp": "+169866ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 171643,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-9",
+      "value": null,
+      "timestamp": "+169991ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 191386,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-11",
+      "value": "control",
+      "timestamp": "+189730ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 191457,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-11",
+      "value": null,
+      "timestamp": "+189806ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 205484,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-12",
+      "value": "control",
+      "timestamp": "+203829ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 237334,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-13",
+      "value": "show-paypal",
+      "timestamp": "+235675ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 237590,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-13",
+      "value": null,
+      "timestamp": "+235939ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 247335,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-14",
+      "value": "show-paypal",
+      "timestamp": "+245680ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 247403,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-14",
+      "value": null,
+      "timestamp": "+245754ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 281418,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-15",
+      "value": "show-paypal",
+      "timestamp": "+279760ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 281488,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-15",
+      "value": null,
+      "timestamp": "+279836ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 295550,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-16",
+      "value": "control",
+      "timestamp": "+293893ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 324233,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-17",
+      "value": "show-paypal",
+      "timestamp": "+322575ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 324334,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-17",
+      "value": null,
+      "timestamp": "+322683ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 343137,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-18",
+      "value": "control",
+      "timestamp": "+341480ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 343319,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-18",
+      "value": null,
+      "timestamp": "+341669ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 361949,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-19",
+      "value": "show-paypal",
+      "timestamp": "+360291ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 362024,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-19",
+      "value": null,
+      "timestamp": "+360374ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 381078,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-20",
+      "value": "show-paypal",
+      "timestamp": "+379422ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 395178,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-21",
+      "value": "show-paypal",
+      "timestamp": "+393522ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 395253,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-21",
+      "value": null,
+      "timestamp": "+393603ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 420028,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-22",
+      "value": "control",
+      "timestamp": "+418371ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 420102,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-22",
+      "value": null,
+      "timestamp": "+418453ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 433494,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-23",
+      "value": "show-paypal",
+      "timestamp": "+431837ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 433565,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-23",
+      "value": null,
+      "timestamp": "+431917ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 462655,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-24",
+      "value": "show-paypal",
+      "timestamp": "+460999ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 467189,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-25",
+      "value": "show-paypal",
+      "timestamp": "+465535ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 467264,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-25",
+      "value": null,
+      "timestamp": "+465616ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 486393,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-26",
+      "value": "control",
+      "timestamp": "+484734ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 486466,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-26",
+      "value": null,
+      "timestamp": "+484817ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 505513,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-27",
+      "value": "show-paypal",
+      "timestamp": "+503852ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 505610,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-27",
+      "value": null,
+      "timestamp": "+503959ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 520787,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-28",
+      "value": "control",
+      "timestamp": "+519133ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 549820,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-29",
+      "value": "control",
+      "timestamp": "+548165ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 549897,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-29",
+      "value": null,
+      "timestamp": "+548248ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 562240,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-30",
+      "value": "show-paypal",
+      "timestamp": "+560580ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 562307,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-30",
+      "value": null,
+      "timestamp": "+560658ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 583790,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-31",
+      "value": "show-paypal",
+      "timestamp": "+582132ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 583895,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-31",
+      "value": null,
+      "timestamp": "+582246ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 600967,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-32",
+      "value": "show-paypal",
+      "timestamp": "+599311ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 618297,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-33",
+      "value": "show-paypal",
+      "timestamp": "+616634ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 618404,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-33",
+      "value": null,
+      "timestamp": "+616755ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 628151,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-34",
+      "value": "show-paypal",
+      "timestamp": "+626495ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 628220,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-34",
+      "value": null,
+      "timestamp": "+626572ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 655768,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-35",
+      "value": "show-paypal",
+      "timestamp": "+654111ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 655845,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-35",
+      "value": null,
+      "timestamp": "+654196ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 665468,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-36",
+      "value": "show-paypal",
+      "timestamp": "+663812ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 693837,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-38",
+      "value": "show-paypal",
+      "timestamp": "+692179ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 693957,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-38",
+      "value": null,
+      "timestamp": "+692308ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 696833,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-37",
+      "value": "control",
+      "timestamp": "+695178ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 696908,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-37",
+      "value": null,
+      "timestamp": "+695259ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 721510,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-39",
+      "value": "control",
+      "timestamp": "+719857ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 721591,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-39",
+      "value": null,
+      "timestamp": "+719942ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 732564,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-40",
+      "value": "control",
+      "timestamp": "+730910ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 746419,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-41",
+      "value": "show-paypal",
+      "timestamp": "+744761ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 746490,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-41",
+      "value": null,
+      "timestamp": "+744841ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 759163,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-42",
+      "value": "control",
+      "timestamp": "+757507ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 759236,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-42",
+      "value": null,
+      "timestamp": "+757588ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 801281,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-43",
+      "value": "show-paypal",
+      "timestamp": "+799622ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 801381,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-43",
+      "value": null,
+      "timestamp": "+799731ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 803012,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-44",
+      "value": "show-paypal",
+      "timestamp": "+801356ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 838128,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-45",
+      "value": "control",
+      "timestamp": "+836470ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 838212,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-45",
+      "value": null,
+      "timestamp": "+836563ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 847494,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-46",
+      "value": "show-paypal",
+      "timestamp": "+845837ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 847596,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-46",
+      "value": null,
+      "timestamp": "+845946ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 877549,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-47",
+      "value": "control",
+      "timestamp": "+875892ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 877644,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-47",
+      "value": null,
+      "timestamp": "+875995ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 898126,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-48",
+      "value": "show-paypal",
+      "timestamp": "+896463ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 925302,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-49",
+      "value": "show-paypal",
+      "timestamp": "+923642ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 925425,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-49",
+      "value": null,
+      "timestamp": "+923770ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 941987,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-50",
+      "value": "show-paypal",
+      "timestamp": "+940333ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 942060,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-50",
+      "value": null,
+      "timestamp": "+940412ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 968504,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-51",
+      "value": "control",
+      "timestamp": "+966848ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 968576,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-beventncaa-51",
+      "value": null,
+      "timestamp": "+966926ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 977807,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-beventncaa-52",
+      "value": "control",
+      "timestamp": "+976148ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   }
+  ]
+ },
+ "patch": "Subject: Use camelCase for analytics event names\n\ndiff --git a/public/lib/store.mjs b/public/lib/store.mjs\n--- a/public/lib/store.mjs\n+++ b/public/lib/store.mjs\n@@ -2,7 +2,7 @@\n \n export const PAYPAL_FLAG = 'paypal_button';\n export const PAYPAL_VARIATION = 'show-paypal';\n-export const CONVERSION_EVENT = 'checkout_completed';\n+export const CONVERSION_EVENT = 'checkoutCompleted';\n \n export const PRODUCTS = [\n   { id: 'mug', name: 'Kiln mug', detail: 'Stoneware, 350 ml, ash glaze', price: 2400, tone: '#b5835a' },\n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "event-name"
+  ]
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "id": 1,
+ "api_key": "client-key-redacted",
+ "project": {
+  "id": 1,
+  "name": "Headcount CI",
+  "organisation": {
+   "id": 1,
+   "name": "Headcount CI",
+   "feature_analytics": false,
+   "stop_serving_flags": false,
+   "persist_trait_data": true
+  },
+  "hide_disabled_flags": false,
+  "segments": [
+   {
+    "id": 1,
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "operator": "IN",
+          "value": "GB,US,DE",
+          "property_": "country"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ],
+    "feature_states": []
+   },
+   {
+    "id": 2,
+    "name": "experiment-1-rollout",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [],
+      "conditions": [
+       {
+        "operator": "PERCENTAGE_SPLIT",
+        "value": "100.0",
+        "property_": "$.identity.key"
+       }
+      ]
+     },
+     {
+      "type": "ANY",
+      "rules": [
+       {
+        "type": "ALL",
+        "rules": [
+         {
+          "type": "ANY",
+          "rules": [],
+          "conditions": [
+           {
+            "operator": "IN",
+            "value": "GB,US,DE",
+            "property_": "country"
+           }
+          ]
+         }
+        ],
+        "conditions": []
+       }
+      ],
+      "conditions": []
+     }
+    ],
+    "feature_states": [
+     {
+      "feature": {
+       "id": 1,
+       "name": "paypal_button",
+       "type": "MULTIVARIATE"
+      },
+      "enabled": true,
+      "django_id": 2,
+      "feature_segment": {
+       "priority": 0
+      },
+      "featurestate_uuid": "f45dce52-5402-4061-a52b-40ed971e0025",
+      "feature_state_value": "card-only",
+      "multivariate_feature_state_values": [
+       {
+        "multivariate_feature_option": {
+         "value": "show-paypal",
+         "id": 1,
+         "key": "show-paypal"
+        },
+        "percentage_allocation": 50,
+        "id": 2,
+        "mv_fs_value_uuid": "20c1cc07-da7a-45ea-9421-cda484bfb350"
+       }
+      ],
+      "metadata": {
+       "experiment": {
+        "id": 1,
+        "name": "PayPal button at checkout",
+        "in_experiment": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "enable_realtime_updates": false,
+  "server_key_only_feature_ids": []
+ },
+ "feature_states": [
+  {
+   "feature": {
+    "id": 1,
+    "name": "paypal_button",
+    "type": "MULTIVARIATE"
+   },
+   "enabled": true,
+   "django_id": 1,
+   "feature_segment": null,
+   "featurestate_uuid": "ee2a34b9-6cc5-4871-b6ff-92378f52710b",
+   "feature_state_value": "card-only",
+   "multivariate_feature_state_values": [
+    {
+     "multivariate_feature_option": {
+      "value": "show-paypal",
+      "id": 1,
+      "key": "show-paypal"
+     },
+     "percentage_allocation": 0,
+     "id": 1,
+     "mv_fs_value_uuid": "27416949-85b4-407c-8c33-0a32b4661eeb"
+    }
+   ],
+   "metadata": {
+    "experiment": {
+     "id": 1,
+     "name": "PayPal button at checkout",
+     "in_experiment": false
+    }
+   }
+  }
+ ],
+ "identity_overrides": [],
+ "name": "ci",
+ "allow_client_traits": true,
+ "updated_at": null,
+ "hide_sensitive_data": false,
+ "hide_disabled_flags": null,
+ "use_identity_composite_key_for_hashing": true,
+ "use_identity_overrides_in_local_eval": true
+}

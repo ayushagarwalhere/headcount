@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "feature": {
+    "name": "paypal_button",
+    "description": "Offer PayPal at checkout",
+    "control_value": "card-only",
+    "variations": [
+      { "key": "show-paypal", "value": "show-paypal" }
+    ]
+  },
+  "experiment": {
+    "name": "PayPal button at checkout",
+    "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+    "rollout": {
+      "enabled": true,
+      "rollout_percentage": 10,
+      "value": { "type": "string", "value": "card-only" },
+      "split": { "show-paypal": 50 },
+      "audience": { "match": "any", "segments": ["PayPal markets"] }
+    }
+  },
+  "metrics": [
+    {
+      "name": "Checkout Completion",
+      "event": "checkout_completed",
+      "aggregation": "occurrence",
+      "direction": "up",
+      "expected_direction": "increase"
+    }
+  ],
+  "segments": [
+    {
+      "name": "PayPal markets",
+      "description": "Shoppers shipping to a country where PayPal checkout is offered",
+      "rules": [
+        {
+          "type": "ALL",
+          "rules": [
+            {
+              "type": "ANY",
+              "rules": [],
+              "conditions": [
+                { "property": "country", "operator": "IN", "value": "GB,US,DE" }
+              ]
+            }
+          ],
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

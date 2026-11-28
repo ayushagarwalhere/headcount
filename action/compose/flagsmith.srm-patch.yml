@@ -1,0 +1,21 @@
+# Override for `--flagsmith-patches srm` (Action input `flagsmith-patches: srm`).
+#
+# Stock Flagsmith 2.295.2 returns srm_p_value as null for every experiment created through the
+# experiments API: the expected split is read from the environment default, which the first
+# rollout zeroes (upstream Flagsmith/flagsmith#9128, draft #8798). This mounts one patched file
+# over the pinned image's copy so the sample-ratio check reads the rollout override's split.
+# The image is not rebuilt; the patched file is the 2.295.2 file plus the change in
+# ../upstream/srm-p-value in the Headcount repository (see patches/srm/README.md).
+#
+# Read-only bind mount: works wherever the compose file's directory is visible to the Docker
+# daemon (GitHub-hosted runners, local Docker). Under GitLab docker-in-docker the daemon cannot
+# see the job's files, so the patch is not available there.
+
+services:
+  flagsmith:
+    volumes:
+      - ./patches/srm/services.py:/app/experimentation/services.py:ro
+  # With --task-mode processor the results refresh is computed here, so it needs the same file.
+  flagsmith-task-processor:
+    volumes:
+      - ./patches/srm/services.py:/app/experimentation/services.py:ro

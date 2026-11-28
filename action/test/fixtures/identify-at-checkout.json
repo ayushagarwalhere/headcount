@@ -1,0 +1,3167 @@
+{
+ "name": "identify-at-checkout",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": "show-paypal",
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-2",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-1",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-2",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-2",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-1",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-1",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-3",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-3",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-4",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-4",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-6",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-6",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-5",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-5",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-7",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-7",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-8",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-8",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-9",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-9",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-10",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-10",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-11",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-11",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-12",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-12",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-13",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-13",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-14",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-14",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-15",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-15",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-16",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-16",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-17",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-17",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-18",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-18",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-19",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-19",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-20",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-20",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-21",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-21",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-22",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-22",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-23",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-23",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-24",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-24",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-25",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-26",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-25",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-26",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-27",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-27",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-27",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-28",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-28",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-29",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-29",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-30",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-30",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-31",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-31",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-32",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-32",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-33",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-33",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-34",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-34",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-34",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-35",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-36",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-36",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-36",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-37",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-37",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-38",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-38",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-39",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-39",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-40",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-40",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-41",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-41",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-42",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-43",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-43",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-43",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-42",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-44",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-44",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-45",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-45",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-46",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-46",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-47",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-47",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-48",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-49",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-48",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-49",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-50",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-50",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-51",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bidenti8a6-51",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bidenti8a6-52",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bidenti8a6-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bidenti8a6-52",
+   "arm": "control"
+  }
+ ],
+ "tracerPrefix": "hc-bidenti8a6-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {},
+      "inference": {},
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [
+   "checkout_completed"
+  ],
+  "variations": [
+   {
+    "key": "show-paypal",
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 483,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-2",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 6461,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-1",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 38360,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-3",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 49666,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-4",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 61459,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-6",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 67211,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-5",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 101130,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-7",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 114926,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-8",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 118744,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-9",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 136291,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-10",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 140574,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-11",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 147670,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-12",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 148656,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-13",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 152956,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-14",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 158372,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-15",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 163138,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-16",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 167238,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-17",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 180104,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-18",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 187056,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-19",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 194385,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-20",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 199635,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-21",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 204186,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-22",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 210456,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-23",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 212154,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-24",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 216251,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-25",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 223973,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-26",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 228121,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-27",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 229735,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-28",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 244437,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-29",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 246038,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-30",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 288686,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-31",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 290049,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-32",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 307723,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-33",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 321301,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-34",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 322017,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-35",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 327830,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-36",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 329799,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-37",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 345049,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-38",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 362166,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-39",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 384312,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-40",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 415478,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-41",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 419730,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-43",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 420680,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-42",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 425945,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-44",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 430614,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-45",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 435444,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-46",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 436679,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-47",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 448501,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-48",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 448797,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-49",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 451727,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-50",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 452662,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-51",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 455358,
+    "status": 200,
+    "identifier": "hc-bidenti8a6-52",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 6013,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 37361,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 49170,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 61008,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 66671,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 99792,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 114239,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 118251,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 135854,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 140150,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 147253,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 148232,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 152533,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 157969,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 162720,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 166894,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 179704,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 186673,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 194059,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 199222,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 203784,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 210042,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 211741,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 215884,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 223600,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 227687,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 229344,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 244040,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 245551,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 287808,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 289707,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 307298,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 320888,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 321619,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 327464,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 329379,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 344398,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 360242,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 383425,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 415107,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 419339,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 420258,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 425572,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 430193,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 435000,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 436248,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 447965,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 448297,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 451161,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 452260,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 454989,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": [
+   {
+    "kind": "batch",
+    "at": 756,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-2",
+      "value": null,
+      "timestamp": "+0ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 6623,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-1",
+      "value": null,
+      "timestamp": "+5869ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 38540,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-3",
+      "value": null,
+      "timestamp": "+37785ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 61639,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-6",
+      "value": null,
+      "timestamp": "+60883ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 67421,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-5",
+      "value": null,
+      "timestamp": "+66667ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 101440,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-7",
+      "value": null,
+      "timestamp": "+100681ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 119101,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-9",
+      "value": null,
+      "timestamp": "+118346ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 136487,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-10",
+      "value": null,
+      "timestamp": "+135732ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 140771,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-11",
+      "value": null,
+      "timestamp": "+140015ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 148835,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-13",
+      "value": null,
+      "timestamp": "+148080ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 153132,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-14",
+      "value": null,
+      "timestamp": "+152377ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 158549,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-15",
+      "value": null,
+      "timestamp": "+157795ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 167416,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-17",
+      "value": null,
+      "timestamp": "+166663ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 180281,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-18",
+      "value": null,
+      "timestamp": "+179527ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 187250,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-19",
+      "value": null,
+      "timestamp": "+186496ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 199813,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-21",
+      "value": null,
+      "timestamp": "+199060ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 204364,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-22",
+      "value": null,
+      "timestamp": "+203610ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 210647,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-23",
+      "value": null,
+      "timestamp": "+209892ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 216431,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-25",
+      "value": null,
+      "timestamp": "+215677ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 224263,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-26",
+      "value": null,
+      "timestamp": "+223509ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 228315,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-27",
+      "value": null,
+      "timestamp": "+227559ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 244646,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-29",
+      "value": null,
+      "timestamp": "+243890ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 248662,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-30",
+      "value": null,
+      "timestamp": "+247907ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 288962,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-31",
+      "value": null,
+      "timestamp": "+288208ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 307926,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-33",
+      "value": null,
+      "timestamp": "+307171ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 321511,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-34",
+      "value": null,
+      "timestamp": "+320755ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 322210,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-35",
+      "value": null,
+      "timestamp": "+321456ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 329978,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-37",
+      "value": null,
+      "timestamp": "+329224ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 345241,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-38",
+      "value": null,
+      "timestamp": "+344486ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 362393,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-39",
+      "value": null,
+      "timestamp": "+361636ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 415656,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-41",
+      "value": null,
+      "timestamp": "+414901ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 419908,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-43",
+      "value": null,
+      "timestamp": "+419154ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 420973,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-42",
+      "value": null,
+      "timestamp": "+420217ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 430771,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-45",
+      "value": null,
+      "timestamp": "+430017ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 435640,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-46",
+      "value": null,
+      "timestamp": "+434885ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 436853,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-47",
+      "value": null,
+      "timestamp": "+436099ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 448992,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-49",
+      "value": null,
+      "timestamp": "+448237ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 451920,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-50",
+      "value": null,
+      "timestamp": "+451165ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 452855,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bidenti8a6-51",
+      "value": null,
+      "timestamp": "+452100ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   }
+  ]
+ },
+ "patch": "Subject: Identify the shopper lazily, at checkout\n\ndiff --git a/public/app.mjs b/public/app.mjs\n--- a/public/app.mjs\n+++ b/public/app.mjs\n@@ -31,8 +31,7 @@\n \n async function signIn(email, country) {\n   state.shopper = { id: email.trim().toLowerCase(), country };\n-  // Identify before any experiment flag is read, so the exposure carries the identity.\n-  await flagsmith.identify(state.shopper.id, shopperTraits(state.shopper));\n+  // Identify lazily at checkout so signing in stays instant.\n   render();\n }\n \n@@ -42,6 +41,7 @@\n   // Resolves the flag and records the exposure for this identity.\n   const flag = flagsmith.getExperimentFlag(PAYPAL_FLAG);\n   const methods = paymentMethods(flag);\n+  await flagsmith.identify(state.shopper.id, shopperTraits(state.shopper));\n   state.variant = flag?.variant ?? 'control';\n   const section = $('#checkout');\n   section.dataset.variant = methods.includes('paypal') ? 'show-paypal' : 'control';\n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "identified-late"
+  ]
+ }
+}

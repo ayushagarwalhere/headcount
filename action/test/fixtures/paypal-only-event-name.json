@@ -1,0 +1,4245 @@
+{
+ "name": "paypal-only-event-name",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": "show-paypal",
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-2",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-1",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-1",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-2",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-2",
+   "arm": "control"
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-1",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-4",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-4",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-3",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-3",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-5",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-5",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-6",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-6",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-7",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-7",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-8",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-8",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-9",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-9",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-10",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-10",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-11",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-11",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-12",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-12",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-13",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-13",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-14",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-14",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-15",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-15",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-16",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-16",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-17",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-17",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-18",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-18",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-19",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-20",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-19",
+   "arm": "control"
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-20",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-21",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-21",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-22",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-22",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-23",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-24",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-24",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-23",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-25",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-25",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-26",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-26",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-27",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-28",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-27",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-28",
+   "arm": "control"
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-27",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-30",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-29",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-29",
+   "arm": "control"
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-30",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-31",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-31",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-32",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-32",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-33",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-33",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-34",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-34",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-34",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-35",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-35",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-36",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-36",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-36",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-37",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-37",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-38",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-38",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-39",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-39",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-40",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-40",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-41",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-41",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-42",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-42",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-43",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-43",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-43",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-44",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-44",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-45",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-45",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-46",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-46",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-47",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-47",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-48",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-48",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-49",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bpaypal48e-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-49",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-50",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-50",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-51",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bpaypal48e-51",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bpaypal48e-52",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bpaypal48e-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bpaypal48e-52",
+   "arm": "control"
+  }
+ ],
+ "tracerPrefix": "hc-bpaypal48e-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 27,
+        "show-paypal": 25
+       }
+      }
+     ],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {
+       "control": {
+        "n": 27,
+        "sum": 20,
+        "sum_squares": 20
+       },
+       "show-paypal": {
+        "n": 25,
+        "sum": 0,
+        "sum_squares": 0
+       }
+      },
+      "inference": {
+       "show-paypal": null
+      },
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [
+        {
+         "bucket": "redacted",
+         "converted_identities": {
+          "control": 20
+         }
+        }
+       ],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 27,
+        "show-paypal": 25
+       }
+      }
+     ],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [
+   "$flag_exposure",
+   "checkout_completed",
+   "checkoutCompleted"
+  ],
+  "variations": [
+   {
+    "key": "show-paypal",
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 611,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-2",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 596,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-1",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 21692,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-4",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 38905,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-3",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 60824,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-5",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 76775,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-6",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 92604,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-7",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 97623,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-8",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 99741,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-9",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 124608,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-10",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 159517,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-11",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 168278,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-12",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 201143,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-13",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 210737,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-14",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 242764,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-15",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 253182,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-16",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 278192,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-17",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 288009,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-18",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 324033,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-19",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 324680,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-20",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 349065,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-21",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 353347,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-22",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 373413,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-24",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 373591,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-23",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 402698,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-25",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 415895,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-26",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 432691,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-27",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 432893,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-28",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 460957,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-29",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 461559,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-30",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 490293,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-31",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 493173,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-32",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 510756,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-33",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 520506,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-34",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 547003,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-35",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 552555,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-36",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 571587,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-37",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 581019,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-38",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 604804,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-39",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 613286,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-40",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 621017,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-41",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 623635,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-42",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 652283,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-43",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 663351,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-44",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 673067,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-45",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 680318,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-46",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 689245,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-47",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 703736,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-48",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 736135,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-49",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 742755,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-50",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 754388,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-51",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 774361,
+    "status": 200,
+    "identifier": "hc-bpaypal48e-52",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 8,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 21423,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 38649,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 60558,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 76429,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 92349,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 97243,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 99404,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 124237,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 159172,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 167247,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 200797,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 210355,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 242404,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 252920,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 277878,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 287704,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 323731,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 324321,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 348729,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 352990,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 372221,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 372907,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 402301,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 415579,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 432191,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 432491,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 460545,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 461221,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 489892,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 492847,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 510336,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 520104,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 546685,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 552199,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 571177,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 580653,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 604421,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 612920,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 620736,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 623279,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 651897,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 662922,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 672709,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 679939,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 688842,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 703371,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 735460,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 742387,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 753988,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 771443,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": [
+   {
+    "kind": "batch",
+    "at": 890,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-1",
+      "value": "control",
+      "timestamp": "+0ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 925,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-2",
+      "value": "control",
+      "timestamp": "+35ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1000,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-2",
+      "value": null,
+      "timestamp": "+114ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1014,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-1",
+      "value": null,
+      "timestamp": "+127ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 21871,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-4",
+      "value": "show-paypal",
+      "timestamp": "+20981ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 39087,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-3",
+      "value": "show-paypal",
+      "timestamp": "+38197ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 39162,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-3",
+      "value": null,
+      "timestamp": "+38278ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 61019,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-5",
+      "value": "control",
+      "timestamp": "+60129ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 61103,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-5",
+      "value": null,
+      "timestamp": "+60217ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 77122,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-6",
+      "value": "control",
+      "timestamp": "+76229ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 77228,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-6",
+      "value": null,
+      "timestamp": "+76341ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 92785,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-7",
+      "value": "show-paypal",
+      "timestamp": "+91895ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 92863,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-7",
+      "value": null,
+      "timestamp": "+91978ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 97820,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-8",
+      "value": "show-paypal",
+      "timestamp": "+96930ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 100052,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-9",
+      "value": "show-paypal",
+      "timestamp": "+99162ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 100127,
+    "status": 202,
+    "bytes": 194,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-9",
+      "value": null,
+      "timestamp": "+99243ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 124807,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-10",
+      "value": "show-paypal",
+      "timestamp": "+123914ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 124876,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-10",
+      "value": null,
+      "timestamp": "+123992ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 160249,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-11",
+      "value": "show-paypal",
+      "timestamp": "+159307ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 160625,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-11",
+      "value": null,
+      "timestamp": "+159727ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 169341,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-12",
+      "value": "control",
+      "timestamp": "+168449ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 201381,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-13",
+      "value": "control",
+      "timestamp": "+200491ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 201458,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-13",
+      "value": null,
+      "timestamp": "+200575ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 210935,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-14",
+      "value": "control",
+      "timestamp": "+210044ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 211010,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-14",
+      "value": null,
+      "timestamp": "+210126ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 243164,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-15",
+      "value": "show-paypal",
+      "timestamp": "+242270ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 243272,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-15",
+      "value": null,
+      "timestamp": "+242387ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 253402,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-16",
+      "value": "show-paypal",
+      "timestamp": "+252511ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 278385,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-17",
+      "value": "show-paypal",
+      "timestamp": "+277492ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 278483,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-17",
+      "value": null,
+      "timestamp": "+277599ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 288219,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-18",
+      "value": "control",
+      "timestamp": "+287327ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 288317,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-18",
+      "value": null,
+      "timestamp": "+287433ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 324231,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-19",
+      "value": "control",
+      "timestamp": "+323338ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 324339,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-19",
+      "value": null,
+      "timestamp": "+323452ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 324901,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-20",
+      "value": "show-paypal",
+      "timestamp": "+324008ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 349301,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-21",
+      "value": "show-paypal",
+      "timestamp": "+348408ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 349402,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-21",
+      "value": null,
+      "timestamp": "+348518ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 353564,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-22",
+      "value": "show-paypal",
+      "timestamp": "+352672ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 353632,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-22",
+      "value": null,
+      "timestamp": "+352747ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 373611,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-24",
+      "value": "control",
+      "timestamp": "+372720ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 373779,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-23",
+      "value": "control",
+      "timestamp": "+372887ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 373848,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-23",
+      "value": null,
+      "timestamp": "+372964ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 403049,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-25",
+      "value": "control",
+      "timestamp": "+402154ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 403168,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-25",
+      "value": null,
+      "timestamp": "+402280ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 416114,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-26",
+      "value": "show-paypal",
+      "timestamp": "+415221ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 416254,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-26",
+      "value": null,
+      "timestamp": "+415369ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 433064,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-27",
+      "value": "show-paypal",
+      "timestamp": "+432169ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 433135,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-28",
+      "value": "control",
+      "timestamp": "+432238ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 433162,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-27",
+      "value": null,
+      "timestamp": "+432277ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 461185,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-29",
+      "value": "control",
+      "timestamp": "+460287ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 461282,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-29",
+      "value": null,
+      "timestamp": "+460392ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 461759,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-30",
+      "value": "show-paypal",
+      "timestamp": "+460867ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 461827,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-30",
+      "value": null,
+      "timestamp": "+460943ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 490629,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-31",
+      "value": "show-paypal",
+      "timestamp": "+489735ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 490749,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-31",
+      "value": null,
+      "timestamp": "+489863ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 493373,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-32",
+      "value": "control",
+      "timestamp": "+492481ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 510988,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-33",
+      "value": "control",
+      "timestamp": "+510097ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 511093,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-33",
+      "value": null,
+      "timestamp": "+510207ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 520707,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-34",
+      "value": "show-paypal",
+      "timestamp": "+519815ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 520827,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-34",
+      "value": null,
+      "timestamp": "+519940ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 547222,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-35",
+      "value": "show-paypal",
+      "timestamp": "+546329ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 547327,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-35",
+      "value": null,
+      "timestamp": "+546443ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 552755,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-36",
+      "value": "show-paypal",
+      "timestamp": "+551862ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 571805,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-37",
+      "value": "show-paypal",
+      "timestamp": "+570912ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 571907,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-37",
+      "value": null,
+      "timestamp": "+571022ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 581381,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-38",
+      "value": "control",
+      "timestamp": "+580489ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 581490,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-38",
+      "value": null,
+      "timestamp": "+580604ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 605004,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-39",
+      "value": "control",
+      "timestamp": "+604111ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 605073,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-39",
+      "value": null,
+      "timestamp": "+604187ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 613651,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-40",
+      "value": "show-paypal",
+      "timestamp": "+612746ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 621219,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-41",
+      "value": "control",
+      "timestamp": "+620326ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 621297,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-41",
+      "value": null,
+      "timestamp": "+620412ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 623837,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-42",
+      "value": "show-paypal",
+      "timestamp": "+622946ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 623910,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-42",
+      "value": null,
+      "timestamp": "+623027ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 652616,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-43",
+      "value": "show-paypal",
+      "timestamp": "+651724ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 652684,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-43",
+      "value": null,
+      "timestamp": "+651801ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 663549,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-44",
+      "value": "control",
+      "timestamp": "+662657ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 673267,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-45",
+      "value": "control",
+      "timestamp": "+672375ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 673381,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-45",
+      "value": null,
+      "timestamp": "+672494ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 680533,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-46",
+      "value": "control",
+      "timestamp": "+679641ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 680639,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-46",
+      "value": null,
+      "timestamp": "+679752ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 689619,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-47",
+      "value": "control",
+      "timestamp": "+688726ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 689734,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-47",
+      "value": null,
+      "timestamp": "+688849ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 703955,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-48",
+      "value": "control",
+      "timestamp": "+703062ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 736467,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-49",
+      "value": "show-paypal",
+      "timestamp": "+735572ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 736576,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkoutCompleted",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-49",
+      "value": null,
+      "timestamp": "+735689ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 743101,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-50",
+      "value": "control",
+      "timestamp": "+742208ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 743170,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-50",
+      "value": null,
+      "timestamp": "+742284ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 754659,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-51",
+      "value": "control",
+      "timestamp": "+753764ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 754807,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bpaypal48e-51",
+      "value": null,
+      "timestamp": "+753922ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 774698,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bpaypal48e-52",
+      "value": "control",
+      "timestamp": "+773805ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   }
+  ]
+ },
+ "patch": "Subject: Report PayPal orders with their own completion event\n\ndiff --git a/public/app.mjs b/public/app.mjs\n--- a/public/app.mjs\n+++ b/public/app.mjs\n@@ -64,7 +64,8 @@\n     return;\n   }\n   const order = await res.json();\n-  flagsmith.trackEvent(CONVERSION_EVENT);\n+  // PayPal orders report their own completion event for the PayPal dashboard.\n+  flagsmith.trackEvent(method === 'paypal' ? 'checkoutCompleted' : CONVERSION_EVENT);\n   // Send the conversion before the shopper can close the tab.\n   await flagsmith.flushEvents();\n   $('#order-number').textContent = order.number;\n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "event-name"
+  ]
+ }
+}

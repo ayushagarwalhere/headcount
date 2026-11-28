@@ -1,0 +1,52 @@
+Subject: Read server-side analytics event names from the tracking plan file
+
+diff --git a/service/events.json b/service/events.json
+new file mode 100644
+--- /dev/null
++++ b/service/events.json
+@@ -0,0 +1,5 @@
++{
++  "checkout": {
++    "completed": "checkout.completed"
++  }
++}
+diff --git a/service/checkout-api.mjs b/service/checkout-api.mjs
+--- a/service/checkout-api.mjs
++++ b/service/checkout-api.mjs
+@@ -16,10 +16,14 @@
+ // for remote evaluation per request when no server key is set).
+ 
+ import http from 'node:http';
++import { readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { Flagsmith } from '@flagsmith/nodejs';
+-import { PAYPAL_FLAG, CONVERSION_EVENT, paymentMethods } from '../public/lib/store.mjs';
++import { PAYPAL_FLAG, paymentMethods } from '../public/lib/store.mjs';
++
++// Event names come from the data team's tracking plan, so they can rename one without a code change.
++const EVENTS = JSON.parse(readFileSync(new URL('./events.json', import.meta.url), 'utf8'));
+ 
+ /** How often the locally held environment document is refreshed, in seconds. */
+ export const ENVIRONMENT_REFRESH_SECONDS = 60;
+@@ -66,7 +70,7 @@
+         for await (const chunk of req) body += chunk;
+         const { user } = JSON.parse(body || '{}');
+         if (!user) return json(res, 400, { detail: 'user is required' });
+-        flagsmith.trackEvent(CONVERSION_EVENT, { identifier: user });
++        flagsmith.trackEvent(EVENTS.checkout.completed, { identifier: user });
+         return json(res, 201, { ok: true });
+       }
+       return json(res, 404, { detail: 'not found' });
+diff --git a/tests/unit/checkout-api.test.mjs b/tests/unit/checkout-api.test.mjs
+--- a/tests/unit/checkout-api.test.mjs
++++ b/tests/unit/checkout-api.test.mjs
+@@ -72,7 +72,7 @@
+     assert.equal(res.status, 201);
+     assert.equal((await fetch(`${base}/orders`, { method: 'POST', body: '{}' })).status, 400);
+   });
+-  assert.deepEqual(client.calls.filter((c) => c[0] === 'trackEvent'), [['trackEvent', CONVERSION_EVENT, { identifier: 'u1' }]]);
++  assert.deepEqual(client.calls.filter((c) => c[0] === 'trackEvent'), [['trackEvent', 'checkout.completed', { identifier: 'u1' }]]);
+ });
+ 
+ test('stop() closes the SDK once (sending buffered events), then the server', async () => {

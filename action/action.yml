@@ -1,0 +1,208 @@
+name: Headcount
+description: Will this pull request break your experiment? Boots open-source Flagsmith, replays your tests as tracers, and fails when an arm stops being counted.
+author: ayushagarwalhere
+branding:
+  icon: users
+  color: orange
+
+inputs:
+  test-command:
+    description: "Command that runs the tracer journey spec (for example `npx playwright test tests/e2e/checkout.spec.mjs`). Not needed with the http driver."
+    required: false
+  experiment:
+    description: Path to the committed experiment export.
+    required: false
+    default: .headcount/experiment.json
+  working-directory:
+    description: Directory of the app under test.
+    required: false
+    default: .
+  driver:
+    description: '`tests` (default) runs test-command; `http` repeats .headcount/journey.json against a service.'
+    required: false
+    default: tests
+  min-per-arm:
+    description: Tracer identities per arm. 15 is enough for the verdict, which reads Flagsmith's per-arm counts.
+    required: false
+    default: '15'
+  full-results:
+    description: '`true` sends 60 tracers per arm (above Flagsmith''s 50-identity floor) so the summary also shows lift and chance to win.'
+    required: false
+    default: 'false'
+  workers:
+    description: Parallel test workers.
+    required: false
+    default: '2'
+  port:
+    description: Host port for the throwaway Flagsmith (the recording proxy uses port + 1).
+    required: false
+    default: '8300'
+  cache-image:
+    description: Cache the pre-migrated Flagsmith database image between runs.
+    required: false
+    default: 'true'
+  artifact-name:
+    description: Name for the uploaded run record. Set it per matrix leg if the Action runs more than once in one job name.
+    required: false
+    default: ''
+  base:
+    description: Git ref the pull request is compared with, for file and line in causes. Defaults to the PR base branch.
+    required: false
+    default: ''
+  lint:
+    description: '`true` (default) runs `headcount lint` first, a static pre-flight that annotates the PR in seconds while the full check runs; its findings do not decide the job. `only` runs lint alone (no Docker; the job fails on lint errors). `false` skips it.'
+    required: false
+    default: 'true'
+  lint-src:
+    description: Comma-separated folders or files lint reads (default everything except node_modules, tests and build output).
+    required: false
+    default: ''
+  dashboard-screenshot:
+    description: '`true` (default) screenshots Flagsmith''s own results page for the experiment before teardown (flagsmith-results.png in the report artifact), using the app''s Playwright; skipped with a note when Playwright is not installed. Never changes the verdict. `false` skips it.'
+    required: false
+    default: 'true'
+  flagsmith-patches:
+    description: '`srm` boots the pinned Flagsmith with one patched file mounted (a draft upstream fix), so Flagsmith returns srm_p_value and the sample-ratio row becomes a fifth check that fails below 0.001. Runs at least 120 tracers. Empty (default) runs stock Flagsmith, where that row is informational.'
+    required: false
+    default: ''
+
+outputs:
+  status:
+    description: '`pass` (every arm counted), `fail` (an arm is not counted) or `error` (the check could not run).'
+    value: ${{ inputs.lint == 'only' && steps.lint.outputs.verdict || steps.check.outputs.status }}
+  passed:
+    description: '`true` when every arm is counted (with `lint: only`, when lint found no errors).'
+    value: ${{ inputs.lint == 'only' && steps.lint.outputs.passed || steps.check.outputs.passed }}
+  result:
+    description: Path to the JSON result.
+    value: ${{ steps.check.outputs.result }}
+  lint-status:
+    description: '`clean` (no lint errors), `findings` (lint errors) or `error` (lint could not run); empty when lint is off.'
+    value: ${{ steps.lint.outputs.status }}
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch the pull request base for file and line causes
+      if: github.event_name == 'pull_request' && inputs.base == ''
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: git fetch --no-tags --depth=50 origin "${{ github.base_ref }}" || true
+
+    # Static pre-flight: seconds, no Docker. With lint: true its annotations land on the PR
+    # while the full check boots; the full check stays the verdict.
+    - name: Lint the instrumentation (static pre-flight)
+      id: lint
+      if: inputs.lint != 'false'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        HC_BASE: ${{ inputs.base || (github.event_name == 'pull_request' && format('origin/{0}', github.base_ref)) || '' }}
+        HC_LINT_SRC: ${{ inputs.lint-src }}
+      run: |
+        set +e
+        args=(lint --experiment "${{ inputs.experiment }}" --summary "$GITHUB_STEP_SUMMARY" --annotate)
+        if [ -n "$HC_BASE" ]; then args+=(--base "$HC_BASE"); fi
+        if [ -n "$HC_LINT_SRC" ]; then args+=(--src "$HC_LINT_SRC"); fi
+        node "$GITHUB_ACTION_PATH/bin/headcount.mjs" "${args[@]}"
+        code=$?
+        case $code in
+          0) echo "status=clean" >> "$GITHUB_OUTPUT"; echo "verdict=pass" >> "$GITHUB_OUTPUT"; echo "passed=true" >> "$GITHUB_OUTPUT" ;;
+          1) echo "status=findings" >> "$GITHUB_OUTPUT"; echo "verdict=fail" >> "$GITHUB_OUTPUT"; echo "passed=false" >> "$GITHUB_OUTPUT" ;;
+          *) echo "status=error" >> "$GITHUB_OUTPUT"; echo "verdict=error" >> "$GITHUB_OUTPUT"; echo "passed=false" >> "$GITHUB_OUTPUT" ;;
+        esac
+        # Only `lint: only` lets lint decide the job.
+        if [ "${{ inputs.lint }}" = "only" ]; then exit $code; fi
+        exit 0
+
+    - name: Check the runner
+      if: inputs.lint != 'only'
+      shell: bash
+      run: |
+        if [ "$RUNNER_OS" != "Linux" ]; then
+          echo "::error title=Headcount::Headcount needs a Linux runner with Docker (ubuntu-latest). This runner is $RUNNER_OS."
+          exit 2
+        fi
+        node -e 'const [m]=process.versions.node.split(".");if(+m<20){console.error("Headcount needs Node 20 or newer");process.exit(2)}'
+        docker compose version >/dev/null
+
+    # Restore and save are separate steps: a combined actions/cache only saves when the job
+    # succeeds, and a red check (the product working) would throw the built image away.
+    - name: Restore the pre-migrated Flagsmith database image
+      if: inputs.cache-image == 'true' && inputs.lint != 'only'
+      id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ runner.temp }}/headcount-image
+        # hashFiles() cannot read the action's own directory, so the key names the pinned release.
+        key: headcount-flagsmith-db-2.295.2-v1
+
+    - name: Load or build the pre-migrated image
+      if: inputs.cache-image == 'true' && inputs.lint != 'only'
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/headcount-image"
+        if [ -f "$RUNNER_TEMP/headcount-image/db.tar" ]; then
+          docker load -i "$RUNNER_TEMP/headcount-image/db.tar"
+        else
+          node "$GITHUB_ACTION_PATH/bin/headcount.mjs" prepare
+          docker save headcount/flagsmith-db:2.295.2 -o "$RUNNER_TEMP/headcount-image/db.tar"
+        fi
+
+    - name: Save the pre-migrated image
+      if: inputs.cache-image == 'true' && inputs.lint != 'only' && steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ runner.temp }}/headcount-image
+        key: headcount-flagsmith-db-2.295.2-v1
+
+    - name: Run Headcount
+      id: check
+      if: inputs.lint != 'only'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        HC_TEST_COMMAND: ${{ inputs.test-command }}
+        HC_BASE: ${{ inputs.base || (github.event_name == 'pull_request' && format('origin/{0}', github.base_ref)) || '' }}
+        HC_FLAGSMITH_PATCHES: ${{ inputs.flagsmith-patches }}
+        # The summary names the artifact that carries flagsmith-results.png.
+        HEADCOUNT_REPORT_ARTIFACT: ${{ inputs.artifact-name || format('headcount-report-{0}-{1}', github.job, github.run_attempt) }}
+      run: |
+        set +e
+        args=(run --experiment "${{ inputs.experiment }}" --workers "${{ inputs.workers }}" --port "${{ inputs.port }}"
+              --summary "$GITHUB_STEP_SUMMARY" --annotate --out-dir "$RUNNER_TEMP/headcount")
+        if [ "${{ inputs.dashboard-screenshot }}" = "false" ]; then args+=(--no-dashboard-screenshot); fi
+        if [ "${{ inputs.full-results }}" = "true" ]; then args+=(--full-results); else args+=(--min-per-arm "${{ inputs.min-per-arm }}"); fi
+        if [ "${{ inputs.driver }}" = "http" ]; then args+=(--driver http); else args+=(--test-command "$HC_TEST_COMMAND"); fi
+        if [ -n "$HC_BASE" ]; then args+=(--base "$HC_BASE"); fi
+        if [ -n "$HC_FLAGSMITH_PATCHES" ]; then args+=(--flagsmith-patches "$HC_FLAGSMITH_PATCHES"); fi
+        node "$GITHUB_ACTION_PATH/bin/headcount.mjs" "${args[@]}"
+        code=$?
+        if [ -f "$RUNNER_TEMP/headcount/report.html" ]; then
+          printf '\nFull report: download the `%s` artifact and open `report.html`.\n' "${{ inputs.artifact-name || format('headcount-report-{0}-{1}', github.job, github.run_attempt) }}" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        echo "result=$RUNNER_TEMP/headcount/result.json" >> "$GITHUB_OUTPUT"
+        case $code in
+          0) echo "status=pass" >> "$GITHUB_OUTPUT"; echo "passed=true" >> "$GITHUB_OUTPUT" ;;
+          1) echo "status=fail" >> "$GITHUB_OUTPUT"; echo "passed=false" >> "$GITHUB_OUTPUT" ;;
+          *) echo "status=error" >> "$GITHUB_OUTPUT"; echo "passed=false" >> "$GITHUB_OUTPUT" ;;
+        esac
+        exit $code
+
+    - name: Upload the HTML report
+      if: always() && inputs.lint != 'only'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name || format('headcount-report-{0}-{1}', github.job, github.run_attempt) }}
+        path: |
+          ${{ runner.temp }}/headcount/report.html
+          ${{ runner.temp }}/headcount/flagsmith-*.png
+        if-no-files-found: ignore
+
+    - name: Upload the run record
+      if: always() && inputs.lint != 'only'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name && format('{0}-record', inputs.artifact-name) || format('headcount-run-{0}-{1}', github.job, github.run_attempt) }}
+        path: ${{ runner.temp }}/headcount
+        if-no-files-found: ignore

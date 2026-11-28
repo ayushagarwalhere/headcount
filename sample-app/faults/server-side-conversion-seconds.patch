@@ -1,0 +1,42 @@
+Subject: Record the conversion on the server, where ad blockers cannot drop it
+
+diff --git a/public/app.mjs b/public/app.mjs
+--- a/public/app.mjs
++++ b/public/app.mjs
+@@ -64,7 +64,6 @@
+     return;
+   }
+   const order = await res.json();
+-  flagsmith.trackEvent(CONVERSION_EVENT);
+   // Send the conversion before the shopper can close the tab.
+   await flagsmith.flushEvents();
+   $('#order-number').textContent = order.number;
+diff --git a/server.mjs b/server.mjs
+--- a/server.mjs
++++ b/server.mjs
+@@ -34,6 +34,17 @@
+ 
+ let orderSeq = 1000;
+ 
++// Record the conversion from the server, where ad blockers cannot drop it.
++async function recordConversion(identifier) {
++  await fetch(`${FLAGSMITH_URL}/api/v1/events`, {
++    method: 'POST',
++    headers: { 'content-type': 'application/json', 'X-Environment-Key': ENV_KEY },
++    body: JSON.stringify({
++      events: [{ event: 'checkout_completed', identifier, timestamp: Math.floor(Date.now() / 1000) }],
++    }),
++  });
++}
++
+ function send(res, status, body, type = 'application/json') {
+   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
+   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+@@ -96,6 +107,7 @@
+       return send(res, 400, { detail: 'Cart is empty or has unknown products' });
+     }
+     orderSeq += 1;
++    await recordConversion(order.shopper).catch(() => {});
+     return send(res, 201, { number: `KC-${orderSeq}`, total: cartTotal(cart), method: order.method });
+   }
+ 

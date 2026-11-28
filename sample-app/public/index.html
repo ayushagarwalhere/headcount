@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiln &amp; Co.</title>
+    <meta name="description" content="Small-batch ceramics. Sample storefront for the Headcount checkout experiment." />
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/scene/shelf.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="/">Kiln <span>&amp;</span> Co.</a>
+      <div class="top-meta">
+        <span class="who" id="who">Not signed in</span>
+        <span class="bag">Bag <b id="bag-count">0</b></span>
+      </div>
+    </header>
+
+    <main id="main">
+      <section data-view="signin" class="panel panel-narrow">
+        <h2 tabindex="-1">Sign in to shop</h2>
+        <p class="lede">Each piece is thrown by hand in small batches. Sign in to keep your bag across visits.</p>
+        <form id="signin-form" class="form">
+          <label>Email or username <input id="email" name="email" type="text" autocomplete="username" required /></label>
+          <label>Ship to <select id="country" name="country"></select></label>
+          <button class="btn btn-solid" type="submit">Continue</button>
+        </form>
+      </section>
+
+      <section data-view="shop" class="panel" hidden>
+        <div class="shop-head">
+          <h2 tabindex="-1">This week's firing</h2>
+          <p class="lede">Three pieces from the last kiln load. Glazes vary from piece to piece.</p>
+        </div>
+        <ul id="products" class="products"></ul>
+        <div class="bagbar">
+          <span>Bag total <b id="bag-total">£0.00</b></span>
+          <button id="to-checkout" class="btn btn-solid" type="button" disabled>Go to checkout</button>
+        </div>
+      </section>
+
+      <section data-view="checkout" id="checkout" class="panel panel-narrow" hidden>
+        <h2 tabindex="-1">Checkout</h2>
+        <dl class="summary"><dt>Total</dt><dd id="checkout-total">£0.00</dd></dl>
+        <fieldset class="card-form">
+          <legend>Card</legend>
+          <label>Card number <input value="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number" /></label>
+          <div class="row">
+            <label>Expiry <input value="12/34" autocomplete="cc-exp" /></label>
+            <label>CVC <input value="123" inputmode="numeric" autocomplete="cc-csc" /></label>
+          </div>
+          <button id="pay-card" class="btn btn-solid" type="button">Pay by card</button>
+        </fieldset>
+        <button id="paypal" class="btn btn-paypal" type="button" hidden>
+          Pay with <span class="pp">PayPal</span>
+        </button>
+        <p id="pay-error" class="error" role="alert"></p>
+      </section>
+
+      <section data-view="confirmed" id="confirmed" class="panel panel-narrow" hidden>
+        <h2 tabindex="-1">Order confirmed</h2>
+        <p class="lede">Order <b id="order-number"></b>, paid by <span id="order-method"></span>. We'll email you when it ships.</p>
+        <button id="back-to-shop" class="btn btn-quiet" type="button">Back to the shop</button>
+      </section>
+    </main>
+
+    <footer class="foot">Sample storefront for Headcount. Payments are simulated.</footer>
+    <script type="module" src="/app.mjs"></script>
+    <!-- Presentational only: never loads 3D under test automation or on checkout. -->
+    <script type="module" src="/scene/boot.mjs"></script>
+  </body>
+</html>

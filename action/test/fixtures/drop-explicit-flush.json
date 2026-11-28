@@ -1,0 +1,2384 @@
+{
+ "name": "drop-explicit-flush",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": "show-paypal",
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-1",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-2",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-1",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-2",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-1",
+   "arm": "control"
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-2",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-3",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-3",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-4",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-4",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-5",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-5",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-6",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-6",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-7",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-7",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-8",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-8",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-9",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-9",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-10",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-10",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-11",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-11",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-12",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-12",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-13",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-13",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-14",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-14",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-15",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-15",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-16",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-16",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-17",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-17",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-18",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-18",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-20",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-20",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-19",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-19",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-21",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-21",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-22",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-22",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-24",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-23",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-24",
+   "arm": "control"
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-23",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-26",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-26",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-25",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-25",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-28",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-28",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-27",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-27",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-27",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-29",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-29",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-30",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-30",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-31",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-31",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-32",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-32",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-33",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-33",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-34",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-34",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-34",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-35",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-35",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-36",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-36",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-36",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-37",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-37",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-38",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-38",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-39",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-39",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-40",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-40",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-41",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-41",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-42",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-42",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-43",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-43",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-43",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-44",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-44",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-45",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-45",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-46",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-46",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-47",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-47",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-48",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-48",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-49",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-49",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-50",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-50",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-51",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bdropex943-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bdropex943-51",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bdropex943-52",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bdropex943-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bdropex943-52",
+   "arm": "control"
+  }
+ ],
+ "tracerPrefix": "hc-bdropex943-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {},
+      "inference": {},
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [],
+  "variations": [
+   {
+    "key": "show-paypal",
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 1877,
+    "status": 200,
+    "identifier": "hc-bdropex943-2",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 1937,
+    "status": 200,
+    "identifier": "hc-bdropex943-1",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 21970,
+    "status": 200,
+    "identifier": "hc-bdropex943-3",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 47679,
+    "status": 200,
+    "identifier": "hc-bdropex943-4",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 67083,
+    "status": 200,
+    "identifier": "hc-bdropex943-5",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 84143,
+    "status": 200,
+    "identifier": "hc-bdropex943-6",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 117730,
+    "status": 200,
+    "identifier": "hc-bdropex943-7",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 121852,
+    "status": 200,
+    "identifier": "hc-bdropex943-8",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 145180,
+    "status": 200,
+    "identifier": "hc-bdropex943-9",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 146088,
+    "status": 200,
+    "identifier": "hc-bdropex943-10",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 185678,
+    "status": 200,
+    "identifier": "hc-bdropex943-11",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 194317,
+    "status": 200,
+    "identifier": "hc-bdropex943-12",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 234318,
+    "status": 200,
+    "identifier": "hc-bdropex943-13",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 245109,
+    "status": 200,
+    "identifier": "hc-bdropex943-14",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 260858,
+    "status": 200,
+    "identifier": "hc-bdropex943-15",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 288864,
+    "status": 200,
+    "identifier": "hc-bdropex943-16",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 307279,
+    "status": 200,
+    "identifier": "hc-bdropex943-17",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 314281,
+    "status": 200,
+    "identifier": "hc-bdropex943-18",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 345376,
+    "status": 200,
+    "identifier": "hc-bdropex943-20",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 356129,
+    "status": 200,
+    "identifier": "hc-bdropex943-19",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 372561,
+    "status": 200,
+    "identifier": "hc-bdropex943-21",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 401043,
+    "status": 200,
+    "identifier": "hc-bdropex943-22",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 415064,
+    "status": 200,
+    "identifier": "hc-bdropex943-24",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 415143,
+    "status": 200,
+    "identifier": "hc-bdropex943-23",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 452316,
+    "status": 200,
+    "identifier": "hc-bdropex943-26",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 467331,
+    "status": 200,
+    "identifier": "hc-bdropex943-25",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 482329,
+    "status": 200,
+    "identifier": "hc-bdropex943-28",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 491834,
+    "status": 200,
+    "identifier": "hc-bdropex943-27",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 519624,
+    "status": 200,
+    "identifier": "hc-bdropex943-29",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 538503,
+    "status": 200,
+    "identifier": "hc-bdropex943-30",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 561424,
+    "status": 200,
+    "identifier": "hc-bdropex943-31",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 571661,
+    "status": 200,
+    "identifier": "hc-bdropex943-32",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 582222,
+    "status": 200,
+    "identifier": "hc-bdropex943-33",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 610741,
+    "status": 200,
+    "identifier": "hc-bdropex943-34",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 625775,
+    "status": 200,
+    "identifier": "hc-bdropex943-35",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 648604,
+    "status": 200,
+    "identifier": "hc-bdropex943-36",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 649589,
+    "status": 200,
+    "identifier": "hc-bdropex943-37",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 672902,
+    "status": 200,
+    "identifier": "hc-bdropex943-38",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 693368,
+    "status": 200,
+    "identifier": "hc-bdropex943-39",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 706973,
+    "status": 200,
+    "identifier": "hc-bdropex943-40",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 738004,
+    "status": 200,
+    "identifier": "hc-bdropex943-41",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 758203,
+    "status": 200,
+    "identifier": "hc-bdropex943-42",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 770769,
+    "status": 200,
+    "identifier": "hc-bdropex943-43",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 791035,
+    "status": 200,
+    "identifier": "hc-bdropex943-44",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 814053,
+    "status": 200,
+    "identifier": "hc-bdropex943-45",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 824881,
+    "status": 200,
+    "identifier": "hc-bdropex943-46",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 836229,
+    "status": 200,
+    "identifier": "hc-bdropex943-47",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 855694,
+    "status": 200,
+    "identifier": "hc-bdropex943-48",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 862378,
+    "status": 200,
+    "identifier": "hc-bdropex943-49",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 866044,
+    "status": 200,
+    "identifier": "hc-bdropex943-50",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 882496,
+    "status": 200,
+    "identifier": "hc-bdropex943-51",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 901994,
+    "status": 200,
+    "identifier": "hc-bdropex943-52",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 9,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 21610,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 46349,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 66690,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 81634,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 116950,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 121492,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 144909,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 145870,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 185324,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 194030,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 233933,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 244427,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 260183,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 287807,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 306833,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 313801,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 344850,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 355032,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 371026,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 400329,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 414549,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 414551,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 452021,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 466815,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 481797,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 491435,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 519368,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 537844,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 561086,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 571229,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 581860,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 610405,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 625372,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 648275,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 649266,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 672649,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 692842,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 706597,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 737681,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 757891,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 770448,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 790647,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 813468,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 824554,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 835912,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 855294,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 862053,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 865756,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 882203,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 901661,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": []
+ },
+ "patch": "Subject: Let the SDK batch events on its own timer\n\ndiff --git a/public/app.mjs b/public/app.mjs\n--- a/public/app.mjs\n+++ b/public/app.mjs\n@@ -48,8 +48,6 @@\n   $('#paypal').hidden = !methods.includes('paypal');\n   $('#checkout-total').textContent = formatPrice(cartTotal(state.cart));\n   show('checkout');\n-  // Send the exposure now, so a shopper who abandons checkout is still counted.\n-  await flagsmith.flushEvents();\n   section.dataset.eventsSent = 'true';\n }\n \n@@ -65,8 +63,6 @@\n   }\n   const order = await res.json();\n   flagsmith.trackEvent(CONVERSION_EVENT);\n-  // Send the conversion before the shopper can close the tab.\n-  await flagsmith.flushEvents();\n   $('#order-number').textContent = order.number;\n   $('#order-method').textContent = method === 'paypal' ? 'PayPal' : 'card';\n   state.cart = [];\n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "not-flushed"
+  ]
+ }
+}

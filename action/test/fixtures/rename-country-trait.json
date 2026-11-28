@@ -1,0 +1,3167 @@
+{
+ "name": "rename-country-trait",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": "show-paypal",
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-1",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-2",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-2",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-2",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-1",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-1",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-3",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-3",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-4",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-4",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-5",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-5",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-6",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-6",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-8",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-7",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-8",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-7",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-9",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-10",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-9",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-10",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-12",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-11",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-12",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-11",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-13",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-13",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-14",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-14",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-15",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-15",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-16",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-16",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-17",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-17",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-18",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-18",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-19",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-19",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-20",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-20",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-21",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-21",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-22",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-22",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-23",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-23",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-24",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-24",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-25",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-25",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-26",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-26",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-27",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-27",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-27",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-28",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-29",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-28",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-29",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-31",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-31",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-30",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-30",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-33",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-33",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-32",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-32",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-34",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-34",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-34",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-36",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-36",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-36",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-35",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-35",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-38",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-38",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-37",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-39",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-39",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-37",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-41",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-41",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-40",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-40",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-42",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-42",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-43",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-43",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-43",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-44",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-44",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-46",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-46",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-45",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-45",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-47",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-47",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-48",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-48",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-49",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-49",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-50",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-50",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-51",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-brename3a8-51",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-brename3a8-52",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-brename3a8-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-brename3a8-52",
+   "arm": "control"
+  }
+ ],
+ "tracerPrefix": "hc-brename3a8-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {},
+      "inference": {},
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [
+   "checkout_completed"
+  ],
+  "variations": [
+   {
+    "key": "show-paypal",
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 553,
+    "status": 200,
+    "identifier": "hc-brename3a8-2",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 2316,
+    "status": 200,
+    "identifier": "hc-brename3a8-1",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 4920,
+    "status": 200,
+    "identifier": "hc-brename3a8-3",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 6825,
+    "status": 200,
+    "identifier": "hc-brename3a8-4",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 8676,
+    "status": 200,
+    "identifier": "hc-brename3a8-5",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 10523,
+    "status": 200,
+    "identifier": "hc-brename3a8-6",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 18409,
+    "status": 200,
+    "identifier": "hc-brename3a8-8",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 18681,
+    "status": 200,
+    "identifier": "hc-brename3a8-7",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 22079,
+    "status": 200,
+    "identifier": "hc-brename3a8-9",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 22606,
+    "status": 200,
+    "identifier": "hc-brename3a8-10",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 32526,
+    "status": 200,
+    "identifier": "hc-brename3a8-12",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 33405,
+    "status": 200,
+    "identifier": "hc-brename3a8-11",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 35215,
+    "status": 200,
+    "identifier": "hc-brename3a8-13",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 37717,
+    "status": 200,
+    "identifier": "hc-brename3a8-14",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 41714,
+    "status": 200,
+    "identifier": "hc-brename3a8-15",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 43324,
+    "status": 200,
+    "identifier": "hc-brename3a8-16",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 62409,
+    "status": 200,
+    "identifier": "hc-brename3a8-17",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 65778,
+    "status": 200,
+    "identifier": "hc-brename3a8-18",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 69159,
+    "status": 200,
+    "identifier": "hc-brename3a8-19",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 83390,
+    "status": 200,
+    "identifier": "hc-brename3a8-20",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 104846,
+    "status": 200,
+    "identifier": "hc-brename3a8-21",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 106700,
+    "status": 200,
+    "identifier": "hc-brename3a8-22",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 138016,
+    "status": 200,
+    "identifier": "hc-brename3a8-23",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 139182,
+    "status": 200,
+    "identifier": "hc-brename3a8-24",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 152390,
+    "status": 200,
+    "identifier": "hc-brename3a8-25",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 167765,
+    "status": 200,
+    "identifier": "hc-brename3a8-26",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 173326,
+    "status": 200,
+    "identifier": "hc-brename3a8-27",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 193381,
+    "status": 200,
+    "identifier": "hc-brename3a8-28",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 193752,
+    "status": 200,
+    "identifier": "hc-brename3a8-29",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 239207,
+    "status": 200,
+    "identifier": "hc-brename3a8-31",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 241213,
+    "status": 200,
+    "identifier": "hc-brename3a8-30",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 270232,
+    "status": 200,
+    "identifier": "hc-brename3a8-33",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 273611,
+    "status": 200,
+    "identifier": "hc-brename3a8-32",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 326513,
+    "status": 200,
+    "identifier": "hc-brename3a8-34",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 346528,
+    "status": 200,
+    "identifier": "hc-brename3a8-36",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 352376,
+    "status": 200,
+    "identifier": "hc-brename3a8-35",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 377187,
+    "status": 200,
+    "identifier": "hc-brename3a8-38",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 396008,
+    "status": 200,
+    "identifier": "hc-brename3a8-39",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 402903,
+    "status": 200,
+    "identifier": "hc-brename3a8-37",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 426727,
+    "status": 200,
+    "identifier": "hc-brename3a8-41",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 446645,
+    "status": 200,
+    "identifier": "hc-brename3a8-40",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 465606,
+    "status": 200,
+    "identifier": "hc-brename3a8-42",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 486322,
+    "status": 200,
+    "identifier": "hc-brename3a8-43",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 488822,
+    "status": 200,
+    "identifier": "hc-brename3a8-44",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 529176,
+    "status": 200,
+    "identifier": "hc-brename3a8-46",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 538128,
+    "status": 200,
+    "identifier": "hc-brename3a8-45",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 579387,
+    "status": 200,
+    "identifier": "hc-brename3a8-47",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 585352,
+    "status": 200,
+    "identifier": "hc-brename3a8-48",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 616055,
+    "status": 200,
+    "identifier": "hc-brename3a8-49",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 633755,
+    "status": 200,
+    "identifier": "hc-brename3a8-50",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 654260,
+    "status": 200,
+    "identifier": "hc-brename3a8-51",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 667801,
+    "status": 200,
+    "identifier": "hc-brename3a8-52",
+    "traits": {
+     "shipping_country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": false
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 2032,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 4620,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 6510,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 8304,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 10173,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 17972,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 18266,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 21740,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 22232,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 32145,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 33115,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 34848,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 37313,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 41203,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 42947,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 61936,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 65419,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 68795,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 81627,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 104221,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 106279,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 137700,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 138886,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 151760,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 166025,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 172177,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 191830,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 193360,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 237497,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 240932,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 269371,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 273374,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 325278,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 346256,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 352007,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 376305,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 395613,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 402151,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 426232,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 446212,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 464384,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 486053,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 488528,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 527848,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 537727,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 579079,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 585028,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 615326,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 632416,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 653858,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 667403,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": [
+   {
+    "kind": "batch",
+    "at": 1112,
+    "status": 202,
+    "bytes": 204,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-2",
+      "value": null,
+      "timestamp": "+0ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 2587,
+    "status": 202,
+    "bytes": 204,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-1",
+      "value": null,
+      "timestamp": "+1476ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 5219,
+    "status": 202,
+    "bytes": 204,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-3",
+      "value": null,
+      "timestamp": "+4109ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 8962,
+    "status": 202,
+    "bytes": 204,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-5",
+      "value": null,
+      "timestamp": "+7851ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 10794,
+    "status": 202,
+    "bytes": 204,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-6",
+      "value": null,
+      "timestamp": "+9684ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 19144,
+    "status": 202,
+    "bytes": 204,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-7",
+      "value": null,
+      "timestamp": "+18033ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 22344,
+    "status": 202,
+    "bytes": 204,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-9",
+      "value": null,
+      "timestamp": "+21233ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 22877,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-10",
+      "value": null,
+      "timestamp": "+21766ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 33660,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-11",
+      "value": null,
+      "timestamp": "+32549ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 35510,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-13",
+      "value": null,
+      "timestamp": "+34400ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 38027,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-14",
+      "value": null,
+      "timestamp": "+36916ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 42229,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-15",
+      "value": null,
+      "timestamp": "+41115ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 62699,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-17",
+      "value": null,
+      "timestamp": "+61581ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 66061,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-18",
+      "value": null,
+      "timestamp": "+64948ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 69558,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-19",
+      "value": null,
+      "timestamp": "+68448ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 105487,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-21",
+      "value": null,
+      "timestamp": "+104367ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 106991,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-22",
+      "value": null,
+      "timestamp": "+105879ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 138275,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-23",
+      "value": null,
+      "timestamp": "+137161ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 152671,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-25",
+      "value": null,
+      "timestamp": "+151560ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 169205,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-26",
+      "value": null,
+      "timestamp": "+168088ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 174149,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-27",
+      "value": null,
+      "timestamp": "+173029ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 194237,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-29",
+      "value": null,
+      "timestamp": "+193126ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 239942,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-31",
+      "value": null,
+      "timestamp": "+238828ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 241470,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-30",
+      "value": null,
+      "timestamp": "+240359ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 271151,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-33",
+      "value": null,
+      "timestamp": "+270017ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 326977,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-34",
+      "value": null,
+      "timestamp": "+325838ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 352720,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-35",
+      "value": null,
+      "timestamp": "+351607ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 377449,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-38",
+      "value": null,
+      "timestamp": "+376339ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 396279,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-39",
+      "value": null,
+      "timestamp": "+395169ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 404059,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-37",
+      "value": null,
+      "timestamp": "+402899ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 427143,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-41",
+      "value": null,
+      "timestamp": "+426014ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 465892,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-42",
+      "value": null,
+      "timestamp": "+464782ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 486594,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-43",
+      "value": null,
+      "timestamp": "+485485ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 529658,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-46",
+      "value": null,
+      "timestamp": "+528545ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 538445,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-45",
+      "value": null,
+      "timestamp": "+537332ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 579660,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-47",
+      "value": null,
+      "timestamp": "+578551ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 616429,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-49",
+      "value": null,
+      "timestamp": "+615309ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 634240,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-50",
+      "value": null,
+      "timestamp": "+633125ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 654922,
+    "status": 202,
+    "bytes": 205,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-brename3a8-51",
+      "value": null,
+      "timestamp": "+653801ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   }
+  ]
+ },
+ "patch": "Subject: Rename the country trait to shipping_country\n\ndiff --git a/public/lib/store.mjs b/public/lib/store.mjs\n--- a/public/lib/store.mjs\n+++ b/public/lib/store.mjs\n@@ -43,5 +43,5 @@\n \n /** The identity and traits the app sends to Flagsmith for a signed-in shopper. */\n export function shopperTraits(shopper) {\n-  return { country: shopper.country };\n+  return { shipping_country: shopper.country };\n }\ndiff --git a/tests/unit/store.test.mjs b/tests/unit/store.test.mjs\n--- a/tests/unit/store.test.mjs\n+++ b/tests/unit/store.test.mjs\n@@ -37,5 +37,5 @@\n });\n \n test('shoppers are identified with their country', () => {\n-  assert.deepEqual(shopperTraits({ id: 'a', country: 'GB' }), { country: 'GB' });\n+  assert.deepEqual(shopperTraits({ id: 'a', country: 'GB' }), { shipping_country: 'GB' });\n });\n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "outside-rollout"
+  ]
+ }
+}

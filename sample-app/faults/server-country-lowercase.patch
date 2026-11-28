@@ -1,0 +1,49 @@
+Subject: Quote shipping on the checkout options, with country codes in lower case
+
+diff --git a/service/checkout-api.mjs b/service/checkout-api.mjs
+--- a/service/checkout-api.mjs
++++ b/service/checkout-api.mjs
+@@ -41,6 +41,10 @@
+   };
+ }
+ 
++// Shipping rates are keyed by lower-case country code, so codes are normalised on the way in.
++const SHIPPING_PENCE = { gb: 495, us: 1295, de: 895 };
++const normaliseCountry = (code) => (code ?? 'GB').trim().toLowerCase();
++
+ const json = (res, status, body) => {
+   res.writeHead(status, { 'content-type': 'application/json' });
+   res.end(JSON.stringify(body));
+@@ -55,11 +59,11 @@
+       if (url.pathname === '/checkout-options' && req.method === 'GET') {
+         const user = url.searchParams.get('user');
+         if (!user) return json(res, 400, { detail: 'user is required' });
+-        const country = url.searchParams.get('country') ?? 'GB';
++        const country = normaliseCountry(url.searchParams.get('country'));
+         // Evaluated locally with a server-side key; records the exposure for this shopper.
+         const flag = await flagsmith.getExperimentFlag(PAYPAL_FLAG, user, { country });
+         const methods = paymentMethods(flag);
+-        return json(res, 200, { variant: methods.includes('paypal') ? 'show-paypal' : 'control', methods });
++        return json(res, 200, { variant: methods.includes('paypal') ? 'show-paypal' : 'control', methods, shipping: SHIPPING_PENCE[country] ?? null });
+       }
+       if (url.pathname === '/orders' && req.method === 'POST') {
+         let body = '';
+diff --git a/tests/unit/checkout-api.test.mjs b/tests/unit/checkout-api.test.mjs
+--- a/tests/unit/checkout-api.test.mjs
++++ b/tests/unit/checkout-api.test.mjs
+@@ -57,12 +57,12 @@
+   const client = fakeClient({ enabled: true, variant: 'show-paypal' });
+   await withApi(client, async (base) => {
+     const res = await (await fetch(`${base}/checkout-options?user=u1&country=US`)).json();
+-    assert.deepEqual(res, { variant: 'show-paypal', methods: ['card', 'paypal'] });
++    assert.deepEqual(res, { variant: 'show-paypal', methods: ['card', 'paypal'], shipping: 1295 });
+     const ctl = fakeClient({ enabled: true, variant: 'control' });
+     assert.equal((await (await createApiFetch(ctl, '/checkout-options?user=u2')).json()).variant, 'control');
+-    assert.deepEqual(ctl.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u2', { country: 'GB' }]);
++    assert.deepEqual(ctl.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u2', { country: 'gb' }]);
+   });
+-  assert.deepEqual(client.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u1', { country: 'US' }]);
++  assert.deepEqual(client.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u1', { country: 'us' }]);
+ });
+ 
+ test('an order records the conversion server-side under the same identity', async () => {

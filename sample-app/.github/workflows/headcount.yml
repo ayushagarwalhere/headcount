@@ -1,0 +1,33 @@
+name: Headcount
+
+on:
+  pull_request:
+    # Path filter: run only when code that can touch flags or events changes.
+    paths:
+      - 'public/**'
+      - 'server.mjs'
+      - 'tests/e2e/**'
+      - '.headcount/**'
+      - 'package*.json'
+
+jobs:
+  experiment-still-counted:
+    runs-on: ubuntu-latest
+    # Measured boot to verdict at 15 tracers per arm, local mode on a shared laptop: 3 min 51 s
+    # to 22 min 08 s across the planted-fault benchmark (node faults/bench.mjs). Not yet measured
+    # on a GitHub runner; lower this once a hosted run gives a number.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: ayushagarwalhere/headcount/action@v1
+        with:
+          experiment: .headcount/experiment.json
+          test-command: npx playwright test tests/e2e/checkout.spec.mjs

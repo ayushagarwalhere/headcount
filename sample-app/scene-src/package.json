@@ -1,0 +1,15 @@
+{
+  "name": "kiln-shelf-scene",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build-time tooling for the storefront's presentational 3D shelf (public/scene/shelf.js). Not needed to run or test the shop.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "three": "0.170.0"
+  }
+}

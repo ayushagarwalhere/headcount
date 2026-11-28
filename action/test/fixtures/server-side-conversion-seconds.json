@@ -1,0 +1,4445 @@
+{
+ "name": "server-side-conversion-seconds",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": "show-paypal",
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-1",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-2",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-2",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-2",
+   "arm": "control"
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-1",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-1",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-3",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-3",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-4",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-4",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-6",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-6",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-5",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-5",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-7",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-7",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-8",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-8",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-9",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-9",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-10",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-10",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-11",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-11",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-12",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-12",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-13",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-13",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-14",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-14",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-15",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-15",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-16",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-16",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-17",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-17",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-18",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-18",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-19",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-19",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-20",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-20",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-21",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-22",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-22",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-21",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-24",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-24",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-23",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-23",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-25",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-25",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-26",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-26",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-27",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-27",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-27",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-28",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-28",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-29",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-29",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-30",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-30",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-31",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-31",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-32",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-32",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-33",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-33",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-34",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-34",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-34",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-35",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-36",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-36",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-35",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-36",
+   "arm": "show-paypal"
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-35",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-37",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-37",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-38",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-38",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-39",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-39",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-40",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-40",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-41",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-41",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-42",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-43",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-42",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-43",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-43",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-44",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-44",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-45",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-45",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-46",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-46",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-47",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-47",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-48",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-48",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-49",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-49",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-50",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-50",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-51",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bservera81-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bservera81-51",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bservera81-52",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-bservera81-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bservera81-52",
+   "arm": "show-paypal"
+  }
+ ],
+ "tracerPrefix": "hc-bservera81-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 1,
+        "show-paypal": 1
+       }
+      },
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 22,
+        "show-paypal": 28
+       }
+      }
+     ],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {
+       "control": {
+        "n": 23,
+        "sum": 0,
+        "sum_squares": 0
+       },
+       "show-paypal": {
+        "n": 29,
+        "sum": 0,
+        "sum_squares": 0
+       }
+      },
+      "inference": {
+       "show-paypal": null
+      },
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 1,
+        "show-paypal": 1
+       }
+      },
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 22,
+        "show-paypal": 28
+       }
+      }
+     ],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [
+   "$flag_exposure"
+  ],
+  "variations": [
+   {
+    "key": "show-paypal",
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 620,
+    "status": 200,
+    "identifier": "hc-bservera81-2",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 2444,
+    "status": 200,
+    "identifier": "hc-bservera81-1",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 38453,
+    "status": 200,
+    "identifier": "hc-bservera81-3",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 44734,
+    "status": 200,
+    "identifier": "hc-bservera81-4",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 84703,
+    "status": 200,
+    "identifier": "hc-bservera81-6",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 91366,
+    "status": 200,
+    "identifier": "hc-bservera81-5",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 114185,
+    "status": 200,
+    "identifier": "hc-bservera81-7",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 119168,
+    "status": 200,
+    "identifier": "hc-bservera81-8",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 150365,
+    "status": 200,
+    "identifier": "hc-bservera81-9",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 161378,
+    "status": 200,
+    "identifier": "hc-bservera81-10",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 168101,
+    "status": 200,
+    "identifier": "hc-bservera81-11",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 169793,
+    "status": 200,
+    "identifier": "hc-bservera81-12",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 173796,
+    "status": 200,
+    "identifier": "hc-bservera81-13",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 176643,
+    "status": 200,
+    "identifier": "hc-bservera81-14",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 180428,
+    "status": 200,
+    "identifier": "hc-bservera81-15",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 183226,
+    "status": 200,
+    "identifier": "hc-bservera81-16",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 191097,
+    "status": 200,
+    "identifier": "hc-bservera81-17",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 202285,
+    "status": 200,
+    "identifier": "hc-bservera81-18",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 218030,
+    "status": 200,
+    "identifier": "hc-bservera81-19",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 221193,
+    "status": 200,
+    "identifier": "hc-bservera81-20",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 227799,
+    "status": 200,
+    "identifier": "hc-bservera81-22",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 229925,
+    "status": 200,
+    "identifier": "hc-bservera81-21",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 264028,
+    "status": 200,
+    "identifier": "hc-bservera81-24",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 270475,
+    "status": 200,
+    "identifier": "hc-bservera81-23",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 300505,
+    "status": 200,
+    "identifier": "hc-bservera81-25",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 307109,
+    "status": 200,
+    "identifier": "hc-bservera81-26",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 327748,
+    "status": 200,
+    "identifier": "hc-bservera81-27",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 340708,
+    "status": 200,
+    "identifier": "hc-bservera81-28",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 367173,
+    "status": 200,
+    "identifier": "hc-bservera81-29",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 375351,
+    "status": 200,
+    "identifier": "hc-bservera81-30",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 379325,
+    "status": 200,
+    "identifier": "hc-bservera81-31",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 385771,
+    "status": 200,
+    "identifier": "hc-bservera81-32",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 405987,
+    "status": 200,
+    "identifier": "hc-bservera81-33",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 411077,
+    "status": 200,
+    "identifier": "hc-bservera81-34",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 435920,
+    "status": 200,
+    "identifier": "hc-bservera81-35",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 436022,
+    "status": 200,
+    "identifier": "hc-bservera81-36",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 450202,
+    "status": 200,
+    "identifier": "hc-bservera81-37",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 452754,
+    "status": 200,
+    "identifier": "hc-bservera81-38",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 490220,
+    "status": 200,
+    "identifier": "hc-bservera81-39",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 501983,
+    "status": 200,
+    "identifier": "hc-bservera81-40",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 524281,
+    "status": 200,
+    "identifier": "hc-bservera81-41",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 528880,
+    "status": 200,
+    "identifier": "hc-bservera81-42",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 529798,
+    "status": 200,
+    "identifier": "hc-bservera81-43",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 535956,
+    "status": 200,
+    "identifier": "hc-bservera81-44",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 536578,
+    "status": 200,
+    "identifier": "hc-bservera81-45",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 539285,
+    "status": 200,
+    "identifier": "hc-bservera81-46",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 554099,
+    "status": 200,
+    "identifier": "hc-bservera81-47",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 558470,
+    "status": 200,
+    "identifier": "hc-bservera81-48",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 588380,
+    "status": 200,
+    "identifier": "hc-bservera81-49",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 597197,
+    "status": 200,
+    "identifier": "hc-bservera81-50",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 626907,
+    "status": 200,
+    "identifier": "hc-bservera81-51",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 639317,
+    "status": 200,
+    "identifier": "hc-bservera81-52",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1713,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 38105,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 44401,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 84407,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 91059,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 113814,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 118853,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 150015,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 161139,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 167861,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 169510,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 173500,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 176369,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 180056,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 182948,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 190784,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 201682,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 217658,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 220904,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 227460,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 229674,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 263675,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 270127,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 300180,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 306823,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 327354,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 340317,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 366740,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 375039,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 378984,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 385493,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 405678,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 410675,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 435544,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 435546,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 449845,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 452409,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 489848,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 501655,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 523936,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 528646,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 529535,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 535652,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 536301,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 538954,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 553798,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 558098,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 588022,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 596718,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 626594,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 638952,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": [
+   {
+    "kind": "batch",
+    "at": 1704,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-2",
+      "value": "control",
+      "timestamp": "+0ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 2248,
+    "status": 400,
+    "bytes": 97,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-2",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 2641,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-1",
+      "value": "show-paypal",
+      "timestamp": "+953ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 2732,
+    "status": 400,
+    "bytes": 97,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-1",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 38655,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-3",
+      "value": "control",
+      "timestamp": "+36967ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 38747,
+    "status": 400,
+    "bytes": 97,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-3",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 44918,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-4",
+      "value": "control",
+      "timestamp": "+43234ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 84897,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-6",
+      "value": "control",
+      "timestamp": "+83214ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 84959,
+    "status": 400,
+    "bytes": 97,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-6",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 91517,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-5",
+      "value": "show-paypal",
+      "timestamp": "+89831ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 91578,
+    "status": 400,
+    "bytes": 97,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-5",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 114435,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-7",
+      "value": "show-paypal",
+      "timestamp": "+112748ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 114511,
+    "status": 400,
+    "bytes": 97,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-7",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 119383,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-8",
+      "value": "show-paypal",
+      "timestamp": "+117698ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 150566,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-9",
+      "value": "control",
+      "timestamp": "+148879ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 150657,
+    "status": 400,
+    "bytes": 97,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-9",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 161566,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-10",
+      "value": "control",
+      "timestamp": "+159879ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 161628,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-10",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 168297,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-11",
+      "value": "show-paypal",
+      "timestamp": "+166611ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 168356,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-11",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 169977,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-12",
+      "value": "control",
+      "timestamp": "+168293ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 173977,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-13",
+      "value": "control",
+      "timestamp": "+172293ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 174040,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-13",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 176830,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-14",
+      "value": "show-paypal",
+      "timestamp": "+175144ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 176892,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-14",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 180612,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-15",
+      "value": "show-paypal",
+      "timestamp": "+178927ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 180671,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-15",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 183413,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-16",
+      "value": "show-paypal",
+      "timestamp": "+181726ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 191320,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-17",
+      "value": "show-paypal",
+      "timestamp": "+189631ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 191406,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-17",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 202499,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-18",
+      "value": "show-paypal",
+      "timestamp": "+200811ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 202591,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-18",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 218228,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-19",
+      "value": "control",
+      "timestamp": "+216544ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 218291,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-19",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 221398,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-20",
+      "value": "control",
+      "timestamp": "+219710ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 228003,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-22",
+      "value": "show-paypal",
+      "timestamp": "+226316ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 228087,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-22",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 230117,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-21",
+      "value": "show-paypal",
+      "timestamp": "+228430ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 230204,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-21",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 264227,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-24",
+      "value": "control",
+      "timestamp": "+262542ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 270660,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-23",
+      "value": "control",
+      "timestamp": "+268975ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 270719,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-23",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 300688,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-25",
+      "value": "show-paypal",
+      "timestamp": "+299005ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 300783,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-25",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 307341,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-26",
+      "value": "control",
+      "timestamp": "+305656ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 307435,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-26",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 328018,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-27",
+      "value": "control",
+      "timestamp": "+326323ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 328169,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-27",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 340907,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-28",
+      "value": "control",
+      "timestamp": "+339222ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 367392,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-29",
+      "value": "show-paypal",
+      "timestamp": "+365705ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 367448,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-29",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 375535,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-30",
+      "value": "show-paypal",
+      "timestamp": "+373853ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 375600,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-30",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 379522,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-31",
+      "value": "control",
+      "timestamp": "+377837ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 379581,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-31",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 385971,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-32",
+      "value": "show-paypal",
+      "timestamp": "+384286ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 406190,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-33",
+      "value": "show-paypal",
+      "timestamp": "+404503ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 406281,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-33",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 411428,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-34",
+      "value": "control",
+      "timestamp": "+409738ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 411533,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-34",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 436222,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-36",
+      "value": "show-paypal",
+      "timestamp": "+434534ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 436243,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-35",
+      "value": "show-paypal",
+      "timestamp": "+434556ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 436330,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-35",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 450420,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-37",
+      "value": "show-paypal",
+      "timestamp": "+448735ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 450479,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-37",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 452969,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-38",
+      "value": "control",
+      "timestamp": "+451284ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 453034,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-38",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 490435,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-39",
+      "value": "show-paypal",
+      "timestamp": "+488749ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 490495,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-39",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 502169,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-40",
+      "value": "show-paypal",
+      "timestamp": "+500483ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 524601,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-41",
+      "value": "control",
+      "timestamp": "+522915ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 524659,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-41",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 529080,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-42",
+      "value": "show-paypal",
+      "timestamp": "+527395ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 529140,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-42",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 529982,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-43",
+      "value": "show-paypal",
+      "timestamp": "+528297ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 530042,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-43",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 536153,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-44",
+      "value": "control",
+      "timestamp": "+534467ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 536801,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-45",
+      "value": "show-paypal",
+      "timestamp": "+535113ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 536892,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-45",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 539482,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-46",
+      "value": "show-paypal",
+      "timestamp": "+537797ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 539541,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-46",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 554318,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-47",
+      "value": "show-paypal",
+      "timestamp": "+552631ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 554377,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-47",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 558667,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-48",
+      "value": "show-paypal",
+      "timestamp": "+556981ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 588597,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-49",
+      "value": "control",
+      "timestamp": "+586913ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 588657,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-49",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 597533,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-50",
+      "value": "control",
+      "timestamp": "+595847ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 597588,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-50",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 627093,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-51",
+      "value": "control",
+      "timestamp": "+625410ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 627153,
+    "status": 400,
+    "bytes": 98,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bservera81-51",
+      "value": null,
+      "timestamp": "digits:10",
+      "metadataBytes": 0
+     }
+    ],
+    "accepted": 0,
+    "rejected": [
+     {
+      "index": 0,
+      "error": "timestamp: Timestamp must be after <date>."
+     }
+    ],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 639511,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bservera81-52",
+      "value": "show-paypal",
+      "timestamp": "+637827ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   }
+  ]
+ },
+ "patch": "Subject: Record the conversion on the server, where ad blockers cannot drop it\n\ndiff --git a/public/app.mjs b/public/app.mjs\n--- a/public/app.mjs\n+++ b/public/app.mjs\n@@ -64,7 +64,6 @@\n     return;\n   }\n   const order = await res.json();\n-  flagsmith.trackEvent(CONVERSION_EVENT);\n   // Send the conversion before the shopper can close the tab.\n   await flagsmith.flushEvents();\n   $('#order-number').textContent = order.number;\ndiff --git a/server.mjs b/server.mjs\n--- a/server.mjs\n+++ b/server.mjs\n@@ -34,6 +34,17 @@\n \n let orderSeq = 1000;\n \n+// Record the conversion from the server, where ad blockers cannot drop it.\n+async function recordConversion(identifier) {\n+  await fetch(`${FLAGSMITH_URL}/api/v1/events`, {\n+    method: 'POST',\n+    headers: { 'content-type': 'application/json', 'X-Environment-Key': ENV_KEY },\n+    body: JSON.stringify({\n+      events: [{ event: 'checkout_completed', identifier, timestamp: Math.floor(Date.now() / 1000) }],\n+    }),\n+  });\n+}\n+\n function send(res, status, body, type = 'application/json') {\n   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });\n   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));\n@@ -96,6 +107,7 @@\n       return send(res, 400, { detail: 'Cart is empty or has unknown products' });\n     }\n     orderSeq += 1;\n+    await recordConversion(order.shopper).catch(() => {});\n     return send(res, 201, { number: `KC-${orderSeq}`, total: cartTotal(cart), method: order.method });\n   }\n \n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "timestamp"
+  ]
+ }
+}

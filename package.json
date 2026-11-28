@@ -1,0 +1,29 @@
+{
+  "name": "headcount-ci",
+  "version": "1.0.0",
+  "description": "Will this pull request break your experiment? Boots open-source Flagsmith in CI and fails the PR when an arm stops being counted.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayushagarwalhere/headcount.git"
+  },
+  "bin": {
+    "headcount": "action/bin/headcount.mjs"
+  },
+  "files": [
+    "action/bin",
+    "action/src",
+    "action/compose",
+    "action/action.yml",
+    "action/gitlab",
+    "action/report",
+    "action/skills"
+  ],
+  "scripts": {
+    "test": "cd action && npm test && cd ../sample-app && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

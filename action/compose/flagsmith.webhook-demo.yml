@@ -1,0 +1,13 @@
+# Override for trying `headcount watch` locally (loaded only when HEADCOUNT_SSRF_ALLOWED_HOSTS is
+# set, as sample-app/faults/webhook-demo.mjs does). Flagsmith refuses webhook URLs on private
+# network addresses; this lets the throwaway instance deliver to a receiver on the host, for
+# example host.docker.internal. A normal Headcount run never loads this file, so Flagsmith keeps
+# its own default and every private address is refused.
+
+services:
+  flagsmith:
+    environment:
+      SSRF_ALLOWED_HOSTS: ${HEADCOUNT_SSRF_ALLOWED_HOSTS}
+  flagsmith-task-processor:
+    environment:
+      SSRF_ALLOWED_HOSTS: ${HEADCOUNT_SSRF_ALLOWED_HOSTS}

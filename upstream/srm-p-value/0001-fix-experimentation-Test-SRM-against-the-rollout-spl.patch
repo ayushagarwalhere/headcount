@@ -1,0 +1,464 @@
+From e51f4acb987457e0dfbfa9d477476e7a2ca0ded1 Mon Sep 17 00:00:00 2001
+From: Your Name <you@example.com>
+Subject: [PATCH] fix(experimentation): Test SRM against the rollout split
+
+srm_p_value was null for every experiment created through the
+experiments API. _expected_variant_shares read the multivariate
+allocations from the environment default, which the first rollout
+zeroes, so the chi-square test always saw a zero share and bailed out.
+
+Read the split from the experiment's rollout override instead, leave
+out variants with no share, and report a mismatch (0.0) when
+identities were exposed to a variant the split gives no traffic.
+---
+ api/experimentation/services.py               |  37 +++-
+ .../unit/experimentation/test_services.py     | 199 ++++++++++++++----
+ .../observability/_events-catalogue.md        |  18 +-
+ 3 files changed, 196 insertions(+), 58 deletions(-)
+
+diff --git a/api/experimentation/services.py b/api/experimentation/services.py
+index 5732166..968d593 100644
+--- a/api/experimentation/services.py
++++ b/api/experimentation/services.py
+@@ -346,13 +346,21 @@ def build_results_summary(
+ ) -> ResultsSummary:
+     exposure_counts = aggregates.exposure_counts
+     total = sum(exposure_counts.values())
+-    if expected_shares and total >= SRM_MIN_TOTAL_IDENTITIES:
++    if not expected_shares or total < SRM_MIN_TOTAL_IDENTITIES:
++        srm = None
++    elif any(
++        count > 0
++        for variant, count in exposure_counts.items()
++        if variant not in expected_shares
++    ):
++        # Identities were exposed to a variant the split gives no traffic,
++        # which random assignment can't produce: the split is broken.
++        srm = 0.0
++    else:
+         srm = srm_p_value(
+             [exposure_counts.get(variant, 0) for variant in expected_shares],
+             list(expected_shares.values()),
+         )
+-    else:
+-        srm = None
+     return ResultsSummary(
+         srm_p_value=srm,
+         metrics=[
+@@ -420,14 +428,21 @@ def _experiment_metric_specs(experiment: "Experiment") -> list[MetricSpec]:
+ 
+ def _expected_variant_shares(experiment: "Experiment") -> dict[str, float]:
+     """The traffic split SRM tests against: each multivariate option's
+-    environment allocation, with ``control`` taking the unallocated remainder.
+-    Empty when the feature has no usable allocations, skipping the SRM check."""
+-    # TODO: read the split from the percentage-split segment override feature
+-    # state once that's implemented, rather than the environment default.
++    allocation on the experiment's rollout override, with ``control`` taking
++    the unallocated remainder. Only identities in the rollout cohort are in the
++    experiment, and the first rollout zeroes the environment default's
++    allocations, so the default never describes the split. Variants with no
++    share are left out. Empty when there is no usable split, skipping the SRM
++    check."""
++    if experiment.rollout_segment_id is None:
++        return {}
+     feature_state = (
+         FeatureState.objects.get_live_feature_states(
+             environment=experiment.environment,
+-            additional_filters=Q(feature_segment__isnull=True, identity__isnull=True),
++            additional_filters=Q(
++                feature_segment__segment_id=experiment.rollout_segment_id,
++                identity__isnull=True,
++            ),
+             feature_id=experiment.feature_id,
+         )
+         .prefetch_related(
+@@ -453,8 +468,9 @@ def _expected_variant_shares(experiment: "Experiment") -> dict[str, float]:
+                 feature__id=experiment.feature_id,
+             )
+             return {}
+-        shares[key] = mv_value.percentage_allocation / 100
+         allocated += mv_value.percentage_allocation
++        if mv_value.percentage_allocation > 0:
++            shares[key] = mv_value.percentage_allocation / 100
+     if not shares:
+         return {}
+     if allocated > 100:
+@@ -467,7 +483,8 @@ def _expected_variant_shares(experiment: "Experiment") -> dict[str, float]:
+             feature__id=experiment.feature_id,
+         )
+         return {}
+-    shares[CONTROL_VARIANT_KEY] = (100 - allocated) / 100
++    if allocated < 100:
++        shares[CONTROL_VARIANT_KEY] = (100 - allocated) / 100
+     return shares
+ 
+ 
+diff --git a/api/tests/unit/experimentation/test_services.py b/api/tests/unit/experimentation/test_services.py
+index 042e230..a85c7c3 100644
+--- a/api/tests/unit/experimentation/test_services.py
++++ b/api/tests/unit/experimentation/test_services.py
+@@ -70,7 +70,10 @@ from features.feature_segments.services import get_next_segment_override_priorit
+ from features.feature_types import MULTIVARIATE
+ from features.future.services import get_flag, update_flag
+ from features.models import Feature, FeatureState
+-from features.multivariate.models import MultivariateFeatureOption
++from features.multivariate.models import (
++    MultivariateFeatureOption,
++    MultivariateFeatureStateValue,
++)
+ from features.value_types import STRING
+ from organisations.models import Organisation
+ from projects.models import Project
+@@ -1309,6 +1312,37 @@ def test_build_results_summary__imbalanced_traffic__srm_below_threshold() -> Non
+     assert summary.srm_p_value < 0.001
+ 
+ 
++def test_build_results_summary__exposures_outside_split__srm_zero() -> None:
++    # Given identities exposed to a variant the split gives no traffic
++    aggregates = _aggregates(
++        [], {"control": 5000, "variant_a": 5000, "variant_b": 3}, {}
++    )
++
++    # When
++    summary = services.build_results_summary(
++        aggregates,
++        expected_shares={"control": 0.5, "variant_a": 0.5},
++    )
++
++    # Then random assignment can't explain them, so the mismatch is certain
++    assert summary.srm_p_value == 0.0
++
++
++def test_build_results_summary__unexposed_split_variant__srm_flags_it() -> None:
++    # Given a split variant that no identity was exposed to
++    aggregates = _aggregates([], {"control": 5000}, {})
++
++    # When
++    summary = services.build_results_summary(
++        aggregates,
++        expected_shares={"control": 0.5, "variant_a": 0.5},
++    )
++
++    # Then the missing variant is tested as zero exposures
++    assert summary.srm_p_value is not None
++    assert summary.srm_p_value < 0.001
++
++
+ @pytest.mark.parametrize(
+     "exposure_counts, expected_shares",
+     [
+@@ -1570,44 +1604,111 @@ def _multivariate_feature(
+     return feature
+ 
+ 
+-@pytest.mark.django_db
+-def test_expected_variant_shares__keyed_options__control_takes_remainder(
++def _split_experiment(
+     environment: Environment,
+-) -> None:
+-    # Given a multivariate feature whose options are allocated 30% and 20%
+-    feature = _multivariate_feature(environment, {"variant_a": 30, "variant_b": 20})
+-    experiment = Experiment.objects.create(
++    allocations: dict[str | None, int],
++    author: FFAdminUser,
++    *,
++    rollout_percentage: float = 100.0,
++) -> Experiment:
++    """An experiment on a fresh multivariate feature, rolled out with
++    ``allocations`` as its split the way the experiments API does it."""
++    feature = _multivariate_feature(environment, allocations)
++    experiment: Experiment = Experiment.objects.create(
+         environment=environment,
+         feature=feature,
+         name="exp",
+         hypothesis="h",
+         status=ExperimentStatus.RUNNING,
+     )
++    services.apply_experiment_rollout(
++        experiment,
++        RolloutSpec(
++            enabled=True,
++            rollout_percentage=rollout_percentage,
++            feature_state_value="control",
++            value_type="string",
++            variants=[
++                {"id": option.id, "weight": option.default_percentage_allocation}
++                for option in feature.multivariate_options.all()
++            ],
++            author=AuthorData(user=author),
++        ),
++    )
++    return experiment
++
++
++@pytest.mark.parametrize(
++    "allocations, rollout_percentage, expected_shares",
++    [
++        ({"variant_a": 50}, 100.0, {"variant_a": 0.5, "control": 0.5}),
++        (
++            {"variant_a": 30, "variant_b": 20},
++            10.0,
++            {"variant_a": 0.3, "variant_b": 0.2, "control": 0.5},
++        ),
++        (
++            {"variant_a": 50, "variant_b": 50},
++            100.0,
++            {"variant_a": 0.5, "variant_b": 0.5},
++        ),
++        ({"variant_a": 50, "variant_b": 0}, 100.0, {"variant_a": 0.5, "control": 0.5}),
++    ],
++    ids=["control_remainder", "partial_rollout", "fully_allocated", "zero_weight"],
++)
++@pytest.mark.django_db
++def test_expected_variant_shares__rollout_applied__returns_rollout_split(
++    environment: Environment,
++    admin_user: FFAdminUser,
++    allocations: dict[str | None, int],
++    rollout_percentage: float,
++    expected_shares: dict[str, float],
++) -> None:
++    # Given an experiment whose first rollout zeroed the environment default's
++    # allocations, so its split lives on the rollout override only
++    experiment = _split_experiment(
++        environment, allocations, admin_user, rollout_percentage=rollout_percentage
++    )
++    default_state = FeatureState.objects.get(
++        environment=environment,
++        feature=experiment.feature,
++        feature_segment__isnull=True,
++        identity__isnull=True,
++    )
++    assert {
++        mv.percentage_allocation
++        for mv in default_state.multivariate_feature_state_values.all()
++    } == {0}
+ 
+     # When
+     shares = services._expected_variant_shares(experiment)
+ 
+-    # Then control takes the unallocated remainder
+-    assert shares == pytest.approx({"variant_a": 0.3, "variant_b": 0.2, "control": 0.5})
++    # Then the rollout's split is tested, control taking any remainder and
++    # variants with no share left out
++    assert shares == pytest.approx(expected_shares)
+ 
+ 
+ @pytest.mark.django_db
+-def test_expected_variant_shares__null_option_keys__returns_empty(
+-    experiment: Experiment,
++def test_expected_variant_shares__all_variants_zero_weight__returns_empty(
++    environment: Environment,
++    admin_user: FFAdminUser,
+ ) -> None:
+-    # Given the experiment's multivariate options carry no variant keys
++    # Given a rollout that sends its whole cohort to control
++    experiment = _split_experiment(
++        environment, {"variant_a": 0, "variant_b": 0}, admin_user
++    )
+ 
+-    # When / Then the split can't be described, so SRM is skipped
++    # When / Then there is no split to test
+     assert services._expected_variant_shares(experiment) == {}
+ 
+ 
+ @pytest.mark.django_db
+-def test_expected_variant_shares__mixed_keyed_and_null_options__returns_empty(
++def test_expected_variant_shares__no_rollout__returns_empty(
+     environment: Environment,
+-    log: StructuredLogCapture,
+ ) -> None:
+-    # Given a multivariate feature with one keyed and one unkeyed option
+-    feature = _multivariate_feature(environment, {"variant_a": 30, None: 30})
++    # Given an experiment with no rollout, whose feature splits traffic by
++    # default; no identity is in the experiment
++    feature = _multivariate_feature(environment, {"variant_a": 30, "variant_b": 20})
+     experiment = Experiment.objects.create(
+         environment=environment,
+         feature=feature,
+@@ -1616,6 +1717,29 @@ def test_expected_variant_shares__mixed_keyed_and_null_options__returns_empty(
+         status=ExperimentStatus.RUNNING,
+     )
+ 
++    # When / Then the environment default's split isn't tested
++    assert services._expected_variant_shares(experiment) == {}
++
++
++@pytest.mark.django_db
++def test_expected_variant_shares__null_option_keys__returns_empty(
++    experiment_with_rollout: Experiment,
++) -> None:
++    # Given the experiment's multivariate options carry no variant keys
++
++    # When / Then the split can't be described, so SRM is skipped
++    assert services._expected_variant_shares(experiment_with_rollout) == {}
++
++
++@pytest.mark.django_db
++def test_expected_variant_shares__mixed_keyed_and_null_options__returns_empty(
++    environment: Environment,
++    admin_user: FFAdminUser,
++    log: StructuredLogCapture,
++) -> None:
++    # Given a rollout splitting between one keyed and one unkeyed option
++    experiment = _split_experiment(environment, {"variant_a": 30, None: 30}, admin_user)
++
+     # When / Then the unkeyed option's share can't be attributed, so rather than
+     # folding it into control SRM is skipped entirely and the gap is logged
+     assert services._expected_variant_shares(experiment) == {}
+@@ -1631,17 +1755,17 @@ def test_expected_variant_shares__mixed_keyed_and_null_options__returns_empty(
+ @pytest.mark.django_db
+ def test_expected_variant_shares__overallocated_options__returns_empty(
+     environment: Environment,
++    admin_user: FFAdminUser,
+     log: StructuredLogCapture,
+ ) -> None:
+-    # Given a misconfigured feature whose options allocate more than 100%
+-    feature = _multivariate_feature(environment, {"variant_a": 70, "variant_b": 60})
+-    experiment = Experiment.objects.create(
+-        environment=environment,
+-        feature=feature,
+-        name="exp",
+-        hypothesis="h",
+-        status=ExperimentStatus.RUNNING,
++    # Given a rollout override whose options were pushed past 100% in total
++    experiment = _split_experiment(
++        environment, {"variant_a": 50, "variant_b": 50}, admin_user
+     )
++    MultivariateFeatureStateValue.objects.filter(
++        feature_state__feature_segment__segment_id=experiment.rollout_segment_id,
++        multivariate_feature_option__key="variant_a",
++    ).update(percentage_allocation=70)
+ 
+     # When / Then control's share would be negative, so SRM is skipped and logged
+     assert services._expected_variant_shares(experiment) == {}
+@@ -1673,13 +1797,14 @@ def test_expected_variant_shares__no_multivariate_options__returns_empty(
+ 
+ 
+ @pytest.mark.django_db
+-def test_expected_variant_shares__no_live_feature_state__returns_empty(
+-    experiment: Experiment,
++def test_expected_variant_shares__no_live_rollout_override__returns_empty(
++    environment: Environment,
++    admin_user: FFAdminUser,
+ ) -> None:
+-    # Given the feature has no live state in the environment
++    # Given a keyed split whose rollout override is gone, as after completion
++    experiment = _split_experiment(environment, {"variant_a": 50}, admin_user)
+     FeatureState.objects.filter(
+-        feature=experiment.feature,
+-        environment=experiment.environment,
++        feature_segment__segment_id=experiment.rollout_segment_id,
+     ).delete()
+ 
+     # When / Then
+@@ -1766,17 +1891,13 @@ def test_compute_summary__deleted_connection__reads_managed_store(
+ @pytest.mark.django_db
+ def test_compute_results_summary__experiment__queries_warehouse_and_builds(
+     environment: Environment,
++    admin_user: FFAdminUser,
+     mocker: MockerFixture,
+ ) -> None:
+-    # Given a running experiment with one keyed variant and one attached metric
+-    feature = _multivariate_feature(environment, {"variant_a": 50})
+-    experiment = Experiment.objects.create(
+-        environment=environment,
+-        feature=feature,
+-        name="exp",
+-        hypothesis="h",
+-        status=ExperimentStatus.RUNNING,
+-    )
++    # Given a running experiment rolled out 50/50 to one keyed variant, with
++    # one attached metric
++    experiment = _split_experiment(environment, {"variant_a": 50}, admin_user)
++    feature = experiment.feature
+     metric = Metric.objects.create(
+         environment=environment,
+         name="Purchases",
+diff --git a/docs/docs/deployment-self-hosting/observability/_events-catalogue.md b/docs/docs/deployment-self-hosting/observability/_events-catalogue.md
+index 83d9934..c7cd91b 100644
+--- a/docs/docs/deployment-self-hosting/observability/_events-catalogue.md
++++ b/docs/docs/deployment-self-hosting/observability/_events-catalogue.md
+@@ -305,7 +305,7 @@ Attributes:
+ ### `experimentation.experiment.completed`
+ 
+ Logged at `info` from:
+- - `api/experimentation/services.py:640`
++ - `api/experimentation/services.py:657`
+ 
+ Attributes:
+  - `environment.id`
+@@ -362,7 +362,7 @@ Attributes:
+ ### `experimentation.rollout.applied`
+ 
+ Logged at `info` from:
+- - `api/experimentation/services.py:1168`
++ - `api/experimentation/services.py:1185`
+ 
+ Attributes:
+  - `audience.match`
+@@ -378,7 +378,7 @@ Attributes:
+ ### `experimentation.rollout.superseded`
+ 
+ Logged at `info` from:
+- - `api/experimentation/services.py:759`
++ - `api/experimentation/services.py:776`
+ 
+ Attributes:
+  - `environment.id`
+@@ -1056,7 +1056,7 @@ Attributes:
+ ### `warehouse.connection.connected`
+ 
+ Logged at `info` from:
+- - `api/experimentation/services.py:1344`
++ - `api/experimentation/services.py:1361`
+ 
+ Attributes:
+  - `environment.id`
+@@ -1087,7 +1087,7 @@ Attributes:
+ ### `warehouse.connection.test_event_sent`
+ 
+ Logged at `info` from:
+- - `api/experimentation/services.py:1287`
++ - `api/experimentation/services.py:1304`
+ 
+ Attributes:
+  - `environment.id`
+@@ -1096,7 +1096,7 @@ Attributes:
+ ### `warehouse.connection.verification_failed`
+ 
+ Logged at `warning` from:
+- - `api/experimentation/services.py:1319`
++ - `api/experimentation/services.py:1336`
+ 
+ Attributes:
+  - `environment.id`
+@@ -1106,7 +1106,7 @@ Attributes:
+ ### `warehouse.connection.verification_succeeded`
+ 
+ Logged at `info` from:
+- - `api/experimentation/services.py:1329`
++ - `api/experimentation/services.py:1346`
+ 
+ Attributes:
+  - `environment.id`
+@@ -1115,7 +1115,7 @@ Attributes:
+ ### `warehouse.srm.overallocated`
+ 
+ Logged at `error` from:
+- - `api/experimentation/services.py:463`
++ - `api/experimentation/services.py:479`
+ 
+ Attributes:
+  - `environment.id`
+@@ -1125,7 +1125,7 @@ Attributes:
+ ### `warehouse.srm.unkeyed_variant`
+ 
+ Logged at `error` from:
+- - `api/experimentation/services.py:449`
++ - `api/experimentation/services.py:464`
+ 
+ Attributes:
+  - `environment.id`
+-- 
+2.49.0.windows.1
+

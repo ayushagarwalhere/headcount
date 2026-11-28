@@ -1,0 +1,677 @@
+{
+ "about": "Recorded from headcount watch against a throwaway Flagsmith 2.295.2: rollout PATCHes on the sample experiment: 10% -> 25%, then a burst 30%, 35%, 40%, then 40% again. Timestamps and the environment key are synthetic; verified bodies are re-signed with the fake secret below.",
+ "secret": "fixture-secret-not-a-real-key",
+ "ids": {
+  "envKey": "SYNTHETICENVKEYnotreal0",
+  "projectId": 1,
+  "experimentId": 1,
+  "featureId": 1,
+  "metricIds": [
+   1
+  ],
+  "segmentIds": [
+   1
+  ]
+ },
+ "live": {
+  "unsignedStatus": 401,
+  "badlySignedStatus": 401,
+  "privateAddressWebhook": {
+   "url": [
+    "URLs must not target internal or private network addresses."
+   ]
+  },
+  "exportCheckAfter": "Drift: the live experiment no longer matches .headcount/experiment.json:\n  experiment.rollout.rollout_percentage: 10 -> 40\nRun `headcount export` again and commit the file so the check tests what is live."
+ },
+ "committed": "{\n  \"version\": 1,\n  \"feature\": {\n    \"name\": \"paypal_button\",\n    \"description\": \"Offer PayPal at checkout\",\n    \"control_value\": \"card-only\",\n    \"variations\": [\n      { \"key\": \"show-paypal\", \"value\": \"show-paypal\" }\n    ]\n  },\n  \"experiment\": {\n    \"name\": \"PayPal button at checkout\",\n    \"hypothesis\": \"Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.\",\n    \"rollout\": {\n      \"enabled\": true,\n      \"rollout_percentage\": 10,\n      \"value\": { \"type\": \"string\", \"value\": \"card-only\" },\n      \"split\": { \"show-paypal\": 50 },\n      \"audience\": { \"match\": \"any\", \"segments\": [\"PayPal markets\"] }\n    }\n  },\n  \"metrics\": [\n    {\n      \"name\": \"Checkout Completion\",\n      \"event\": \"checkout_completed\",\n      \"aggregation\": \"occurrence\",\n      \"direction\": \"up\",\n      \"expected_direction\": \"increase\"\n    }\n  ],\n  \"segments\": [\n    {\n      \"name\": \"PayPal markets\",\n      \"description\": \"Shoppers shipping to a country where PayPal checkout is offered\",\n      \"rules\": [\n        {\n          \"type\": \"ALL\",\n          \"rules\": [\n            {\n              \"type\": \"ANY\",\n              \"rules\": [],\n              \"conditions\": [\n                { \"property\": \"country\", \"operator\": \"IN\", \"value\": \"GB,US,DE\" }\n              ]\n            }\n          ],\n          \"conditions\": []\n        }\n      ]\n    }\n  ]\n}\n",
+ "deliveries": [
+  {
+   "liveVerified": false,
+   "liveStatus": 401,
+   "signature": null,
+   "body": "{\"event_type\":\"AUDIT_LOG_CREATED\",\"data\":{\"id\":1}}"
+  },
+  {
+   "liveVerified": false,
+   "liveStatus": 401,
+   "signature": "0000000000000000000000000000000000000000000000000000000000000000",
+   "body": "{\"event_type\":\"AUDIT_LOG_CREATED\",\"data\":{\"id\":1}}"
+  },
+  {
+   "liveVerified": true,
+   "liveStatus": 202,
+   "signature": "db5304aefae7f04451f9b32486fdee9c6bded1227405ebf37ab856bcf1af0598",
+   "body": "{\"data\": {\"author\": {\"email\": \"ci@headcount.invalid\", \"first_name\": \"Headcount\", \"id\": 1, \"last_login\": null, \"last_name\": \"CI\", \"uuid\": \"264adf27-1cbd-48b6-b691-40ddde5f284d\"}, \"created_date\": \"SYNTHETIC-TIMESTAMP\", \"environment\": {\"allow_client_traits\": true, \"api_key\": \"SYNTHETICENVKEYnotreal0\", \"banner_colour\": null, \"banner_text\": null, \"description\": null, \"hide_disabled_flags\": null, \"hide_sensitive_data\": false, \"id\": 1, \"is_creating\": false, \"minimum_change_request_approvals\": null, \"name\": \"ci\", \"project\": 1, \"use_identity_composite_key_for_hashing\": true, \"use_identity_overrides_in_local_eval\": true, \"use_mv_v2_evaluation\": true, \"use_v2_feature_versioning\": false, \"uuid\": \"e54a1121-fef9-407f-b697-2bef4aa94154\"}, \"id\": 11, \"is_system_event\": false, \"log\": \"Experiment 'PayPal button at checkout' rollout set to 25.0% of segments [1] (any)\", \"organisation\": null, \"project\": {\"edge_v2_migration_status\": \"NOT_STARTED\", \"enable_dynamo_db\": false, \"enable_realtime_updates\": false, \"enforce_feature_owners\": false, \"feature_name_regex\": null, \"hide_disabled_flags\": false, \"id\": 1, \"migration_status\": \"NOT_APPLICABLE\", \"minimum_change_request_approvals\": null, \"name\": \"Headcount CI\", \"only_allow_lower_case_feature_names\": true, \"organisation\": 1, \"prevent_flag_defaults\": false, \"show_edge_identity_overrides_for_feature\": false, \"stale_flags_limit_days\": 30, \"use_edge_identities\": false, \"uuid\": \"dc0ffe6c-f450-47b7-b5dd-36dada82650a\"}, \"related_object_id\": 1, \"related_object_type\": \"EXPERIMENT\", \"related_object_uuid\": null}, \"event_type\": \"AUDIT_LOG_CREATED\"}"
+  },
+  {
+   "liveVerified": true,
+   "liveStatus": 202,
+   "signature": "16a9a0b63d3c8cf4d2f18f3249abfc313c0d67748066288b95e393bb8c10f053",
+   "body": "{\"data\": {\"author\": {\"email\": \"ci@headcount.invalid\", \"first_name\": \"Headcount\", \"id\": 1, \"last_login\": null, \"last_name\": \"CI\", \"uuid\": \"264adf27-1cbd-48b6-b691-40ddde5f284d\"}, \"created_date\": \"SYNTHETIC-TIMESTAMP\", \"environment\": {\"allow_client_traits\": true, \"api_key\": \"SYNTHETICENVKEYnotreal0\", \"banner_colour\": null, \"banner_text\": null, \"description\": null, \"hide_disabled_flags\": null, \"hide_sensitive_data\": false, \"id\": 1, \"is_creating\": false, \"minimum_change_request_approvals\": null, \"name\": \"ci\", \"project\": 1, \"use_identity_composite_key_for_hashing\": true, \"use_identity_overrides_in_local_eval\": true, \"use_mv_v2_evaluation\": true, \"use_v2_feature_versioning\": false, \"uuid\": \"e54a1121-fef9-407f-b697-2bef4aa94154\"}, \"id\": 12, \"is_system_event\": false, \"log\": \"Experiment 'PayPal button at checkout' rollout set to 30.0% of segments [1] (any)\", \"organisation\": null, \"project\": {\"edge_v2_migration_status\": \"NOT_STARTED\", \"enable_dynamo_db\": false, \"enable_realtime_updates\": false, \"enforce_feature_owners\": false, \"feature_name_regex\": null, \"hide_disabled_flags\": false, \"id\": 1, \"migration_status\": \"NOT_APPLICABLE\", \"minimum_change_request_approvals\": null, \"name\": \"Headcount CI\", \"only_allow_lower_case_feature_names\": true, \"organisation\": 1, \"prevent_flag_defaults\": false, \"show_edge_identity_overrides_for_feature\": false, \"stale_flags_limit_days\": 30, \"use_edge_identities\": false, \"uuid\": \"dc0ffe6c-f450-47b7-b5dd-36dada82650a\"}, \"related_object_id\": 1, \"related_object_type\": \"EXPERIMENT\", \"related_object_uuid\": null}, \"event_type\": \"AUDIT_LOG_CREATED\"}"
+  },
+  {
+   "liveVerified": true,
+   "liveStatus": 202,
+   "signature": "decea4c270e908aef5daf6cd32112c68e44bca1bf8a88f413e02a07bdc6d923d",
+   "body": "{\"data\": {\"author\": {\"email\": \"ci@headcount.invalid\", \"first_name\": \"Headcount\", \"id\": 1, \"last_login\": null, \"last_name\": \"CI\", \"uuid\": \"264adf27-1cbd-48b6-b691-40ddde5f284d\"}, \"created_date\": \"SYNTHETIC-TIMESTAMP\", \"environment\": {\"allow_client_traits\": true, \"api_key\": \"SYNTHETICENVKEYnotreal0\", \"banner_colour\": null, \"banner_text\": null, \"description\": null, \"hide_disabled_flags\": null, \"hide_sensitive_data\": false, \"id\": 1, \"is_creating\": false, \"minimum_change_request_approvals\": null, \"name\": \"ci\", \"project\": 1, \"use_identity_composite_key_for_hashing\": true, \"use_identity_overrides_in_local_eval\": true, \"use_mv_v2_evaluation\": true, \"use_v2_feature_versioning\": false, \"uuid\": \"e54a1121-fef9-407f-b697-2bef4aa94154\"}, \"id\": 13, \"is_system_event\": false, \"log\": \"Experiment 'PayPal button at checkout' rollout set to 35.0% of segments [1] (any)\", \"organisation\": null, \"project\": {\"edge_v2_migration_status\": \"NOT_STARTED\", \"enable_dynamo_db\": false, \"enable_realtime_updates\": false, \"enforce_feature_owners\": false, \"feature_name_regex\": null, \"hide_disabled_flags\": false, \"id\": 1, \"migration_status\": \"NOT_APPLICABLE\", \"minimum_change_request_approvals\": null, \"name\": \"Headcount CI\", \"only_allow_lower_case_feature_names\": true, \"organisation\": 1, \"prevent_flag_defaults\": false, \"show_edge_identity_overrides_for_feature\": false, \"stale_flags_limit_days\": 30, \"use_edge_identities\": false, \"uuid\": \"dc0ffe6c-f450-47b7-b5dd-36dada82650a\"}, \"related_object_id\": 1, \"related_object_type\": \"EXPERIMENT\", \"related_object_uuid\": null}, \"event_type\": \"AUDIT_LOG_CREATED\"}"
+  },
+  {
+   "liveVerified": true,
+   "liveStatus": 202,
+   "signature": "c54d619efba504e12b078561ba986f352a5b30d152736ba7ceaebf5b14f8f300",
+   "body": "{\"data\": {\"author\": {\"email\": \"ci@headcount.invalid\", \"first_name\": \"Headcount\", \"id\": 1, \"last_login\": null, \"last_name\": \"CI\", \"uuid\": \"264adf27-1cbd-48b6-b691-40ddde5f284d\"}, \"created_date\": \"SYNTHETIC-TIMESTAMP\", \"environment\": {\"allow_client_traits\": true, \"api_key\": \"SYNTHETICENVKEYnotreal0\", \"banner_colour\": null, \"banner_text\": null, \"description\": null, \"hide_disabled_flags\": null, \"hide_sensitive_data\": false, \"id\": 1, \"is_creating\": false, \"minimum_change_request_approvals\": null, \"name\": \"ci\", \"project\": 1, \"use_identity_composite_key_for_hashing\": true, \"use_identity_overrides_in_local_eval\": true, \"use_mv_v2_evaluation\": true, \"use_v2_feature_versioning\": false, \"uuid\": \"e54a1121-fef9-407f-b697-2bef4aa94154\"}, \"id\": 14, \"is_system_event\": false, \"log\": \"Experiment 'PayPal button at checkout' rollout set to 40.0% of segments [1] (any)\", \"organisation\": null, \"project\": {\"edge_v2_migration_status\": \"NOT_STARTED\", \"enable_dynamo_db\": false, \"enable_realtime_updates\": false, \"enforce_feature_owners\": false, \"feature_name_regex\": null, \"hide_disabled_flags\": false, \"id\": 1, \"migration_status\": \"NOT_APPLICABLE\", \"minimum_change_request_approvals\": null, \"name\": \"Headcount CI\", \"only_allow_lower_case_feature_names\": true, \"organisation\": 1, \"prevent_flag_defaults\": false, \"show_edge_identity_overrides_for_feature\": false, \"stale_flags_limit_days\": 30, \"use_edge_identities\": false, \"uuid\": \"dc0ffe6c-f450-47b7-b5dd-36dada82650a\"}, \"related_object_id\": 1, \"related_object_type\": \"EXPERIMENT\", \"related_object_uuid\": null}, \"event_type\": \"AUDIT_LOG_CREATED\"}"
+  }
+ ],
+ "admin": {
+  "before": {
+   "/environments/SYNTHETICENVKEYnotreal0/": {
+    "id": 1,
+    "uuid": "e54a1121-fef9-407f-b697-2bef4aa94154",
+    "name": "ci",
+    "api_key": "SYNTHETICENVKEYnotreal0",
+    "description": null,
+    "project": 1,
+    "minimum_change_request_approvals": null,
+    "allow_client_traits": true,
+    "banner_text": null,
+    "banner_colour": null,
+    "hide_disabled_flags": null,
+    "use_mv_v2_evaluation": true,
+    "use_identity_composite_key_for_hashing": true,
+    "hide_sensitive_data": false,
+    "use_v2_feature_versioning": false,
+    "use_identity_overrides_in_local_eval": true,
+    "is_creating": false,
+    "metadata": [],
+    "total_segment_overrides": 1
+   },
+   "/environments/SYNTHETICENVKEYnotreal0/experiments/1/": {
+    "id": 1,
+    "feature": {
+     "id": 1,
+     "name": "paypal_button",
+     "type": "MULTIVARIATE",
+     "initial_value": "card-only",
+     "multivariate_options": [
+      {
+       "id": 1,
+       "uuid": "b4e54d4c-dac9-4671-a4e1-10a41cbbe373",
+       "type": "unicode",
+       "integer_value": null,
+       "string_value": "show-paypal",
+       "boolean_value": null,
+       "default_percentage_allocation": 0,
+       "key": "show-paypal"
+      }
+     ]
+    },
+    "name": "PayPal button at checkout",
+    "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+    "status": "running",
+    "metrics": [
+     {
+      "id": 1,
+      "metric": 1,
+      "metric_name": "Checkout Completion",
+      "aggregation": "occurrence",
+      "direction": "up",
+      "expected_direction": "increase",
+      "created_at": "SYNTHETIC-TIMESTAMP"
+     }
+    ],
+    "experiment_rollout": {
+     "enabled": true,
+     "rollout_percentage": 10,
+     "feature_state_value": {
+      "type": "string",
+      "value": "card-only"
+     },
+     "multivariate_feature_state_values": [
+      {
+       "multivariate_feature_option": 1,
+       "percentage_allocation": 50
+      }
+     ],
+     "audience": {
+      "match": "any",
+      "segments": [
+       {
+        "id": 1,
+        "name": "PayPal markets",
+        "is_cohort": false,
+        "cohort_source_type": null,
+        "deleted": false
+       }
+      ]
+     }
+    },
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP",
+    "started_at": "SYNTHETIC-TIMESTAMP",
+    "ended_at": null,
+    "rollout_decision": null,
+    "rollout_variant": null
+   },
+   "/projects/1/features/1/": {
+    "id": 1,
+    "name": "paypal_button",
+    "type": "MULTIVARIATE",
+    "default_enabled": true,
+    "initial_value": "card-only",
+    "created_date": "SYNTHETIC-TIMESTAMP",
+    "description": "Offer PayPal at checkout",
+    "tags": [],
+    "multivariate_options": [
+     {
+      "id": 1,
+      "uuid": "b4e54d4c-dac9-4671-a4e1-10a41cbbe373",
+      "type": "unicode",
+      "integer_value": null,
+      "string_value": "show-paypal",
+      "boolean_value": null,
+      "default_percentage_allocation": 0,
+      "key": "show-paypal"
+     }
+    ],
+    "is_archived": false,
+    "owners": [
+     {
+      "id": 1,
+      "email": "ci@headcount.invalid",
+      "first_name": "Headcount",
+      "last_name": "CI",
+      "last_login": null,
+      "uuid": "264adf27-1cbd-48b6-b691-40ddde5f284d"
+     }
+    ],
+    "group_owners": [],
+    "uuid": "015be3dd-ec84-4d4c-8969-8d42f6123c45",
+    "project": 1,
+    "environment_feature_state": null,
+    "segment_feature_state": null,
+    "num_segment_overrides": 0,
+    "num_identity_overrides": null,
+    "is_num_identity_overrides_complete": true,
+    "is_server_key_only": false,
+    "last_modified_in_any_environment": null,
+    "last_modified_in_current_environment": null,
+    "metadata": [],
+    "code_references_counts": []
+   },
+   "/environments/SYNTHETICENVKEYnotreal0/experiment-metrics/1/": {
+    "id": 1,
+    "name": "Checkout Completion",
+    "description": "",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "definition": {
+     "event": "checkout_completed",
+     "version": 1
+    },
+    "experiments": [
+     {
+      "id": 1,
+      "name": "PayPal button at checkout",
+      "status": "running"
+     }
+    ],
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP"
+   },
+   "/projects/1/segments/1/": {
+    "id": 1,
+    "uuid": "c573ffbb-db0c-4f04-bb8b-5ce57eae71c1",
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP",
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "project": 1,
+    "feature": null,
+    "version_of": 1,
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ],
+    "metadata": [],
+    "membership_counts": [],
+    "managed_by": "",
+    "cohort": null,
+    "has_overrides": false
+   }
+  },
+  "after": {
+   "/environments/SYNTHETICENVKEYnotreal0/": {
+    "id": 1,
+    "uuid": "e54a1121-fef9-407f-b697-2bef4aa94154",
+    "name": "ci",
+    "api_key": "SYNTHETICENVKEYnotreal0",
+    "description": null,
+    "project": 1,
+    "minimum_change_request_approvals": null,
+    "allow_client_traits": true,
+    "banner_text": null,
+    "banner_colour": null,
+    "hide_disabled_flags": null,
+    "use_mv_v2_evaluation": true,
+    "use_identity_composite_key_for_hashing": true,
+    "hide_sensitive_data": false,
+    "use_v2_feature_versioning": false,
+    "use_identity_overrides_in_local_eval": true,
+    "is_creating": false,
+    "metadata": [],
+    "total_segment_overrides": 1
+   },
+   "/environments/SYNTHETICENVKEYnotreal0/experiments/1/": {
+    "id": 1,
+    "feature": {
+     "id": 1,
+     "name": "paypal_button",
+     "type": "MULTIVARIATE",
+     "initial_value": "card-only",
+     "multivariate_options": [
+      {
+       "id": 1,
+       "uuid": "b4e54d4c-dac9-4671-a4e1-10a41cbbe373",
+       "type": "unicode",
+       "integer_value": null,
+       "string_value": "show-paypal",
+       "boolean_value": null,
+       "default_percentage_allocation": 0,
+       "key": "show-paypal"
+      }
+     ]
+    },
+    "name": "PayPal button at checkout",
+    "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+    "status": "running",
+    "metrics": [
+     {
+      "id": 1,
+      "metric": 1,
+      "metric_name": "Checkout Completion",
+      "aggregation": "occurrence",
+      "direction": "up",
+      "expected_direction": "increase",
+      "created_at": "SYNTHETIC-TIMESTAMP"
+     }
+    ],
+    "experiment_rollout": {
+     "enabled": true,
+     "rollout_percentage": 25,
+     "feature_state_value": {
+      "type": "string",
+      "value": "card-only"
+     },
+     "multivariate_feature_state_values": [
+      {
+       "multivariate_feature_option": 1,
+       "percentage_allocation": 50
+      }
+     ],
+     "audience": {
+      "match": "any",
+      "segments": [
+       {
+        "id": 1,
+        "name": "PayPal markets",
+        "is_cohort": false,
+        "cohort_source_type": null,
+        "deleted": false
+       }
+      ]
+     }
+    },
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP",
+    "started_at": "SYNTHETIC-TIMESTAMP",
+    "ended_at": null,
+    "rollout_decision": null,
+    "rollout_variant": null
+   },
+   "/projects/1/features/1/": {
+    "id": 1,
+    "name": "paypal_button",
+    "type": "MULTIVARIATE",
+    "default_enabled": true,
+    "initial_value": "card-only",
+    "created_date": "SYNTHETIC-TIMESTAMP",
+    "description": "Offer PayPal at checkout",
+    "tags": [],
+    "multivariate_options": [
+     {
+      "id": 1,
+      "uuid": "b4e54d4c-dac9-4671-a4e1-10a41cbbe373",
+      "type": "unicode",
+      "integer_value": null,
+      "string_value": "show-paypal",
+      "boolean_value": null,
+      "default_percentage_allocation": 0,
+      "key": "show-paypal"
+     }
+    ],
+    "is_archived": false,
+    "owners": [
+     {
+      "id": 1,
+      "email": "ci@headcount.invalid",
+      "first_name": "Headcount",
+      "last_name": "CI",
+      "last_login": null,
+      "uuid": "264adf27-1cbd-48b6-b691-40ddde5f284d"
+     }
+    ],
+    "group_owners": [],
+    "uuid": "015be3dd-ec84-4d4c-8969-8d42f6123c45",
+    "project": 1,
+    "environment_feature_state": null,
+    "segment_feature_state": null,
+    "num_segment_overrides": 0,
+    "num_identity_overrides": null,
+    "is_num_identity_overrides_complete": true,
+    "is_server_key_only": false,
+    "last_modified_in_any_environment": null,
+    "last_modified_in_current_environment": null,
+    "metadata": [],
+    "code_references_counts": []
+   },
+   "/environments/SYNTHETICENVKEYnotreal0/experiment-metrics/1/": {
+    "id": 1,
+    "name": "Checkout Completion",
+    "description": "",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "definition": {
+     "event": "checkout_completed",
+     "version": 1
+    },
+    "experiments": [
+     {
+      "id": 1,
+      "name": "PayPal button at checkout",
+      "status": "running"
+     }
+    ],
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP"
+   },
+   "/projects/1/segments/1/": {
+    "id": 1,
+    "uuid": "c573ffbb-db0c-4f04-bb8b-5ce57eae71c1",
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP",
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "project": 1,
+    "feature": null,
+    "version_of": 1,
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ],
+    "metadata": [],
+    "membership_counts": [],
+    "managed_by": "",
+    "cohort": null,
+    "has_overrides": false
+   }
+  },
+  "final": {
+   "/environments/SYNTHETICENVKEYnotreal0/": {
+    "id": 1,
+    "uuid": "e54a1121-fef9-407f-b697-2bef4aa94154",
+    "name": "ci",
+    "api_key": "SYNTHETICENVKEYnotreal0",
+    "description": null,
+    "project": 1,
+    "minimum_change_request_approvals": null,
+    "allow_client_traits": true,
+    "banner_text": null,
+    "banner_colour": null,
+    "hide_disabled_flags": null,
+    "use_mv_v2_evaluation": true,
+    "use_identity_composite_key_for_hashing": true,
+    "hide_sensitive_data": false,
+    "use_v2_feature_versioning": false,
+    "use_identity_overrides_in_local_eval": true,
+    "is_creating": false,
+    "metadata": [],
+    "total_segment_overrides": 1
+   },
+   "/environments/SYNTHETICENVKEYnotreal0/experiments/1/": {
+    "id": 1,
+    "feature": {
+     "id": 1,
+     "name": "paypal_button",
+     "type": "MULTIVARIATE",
+     "initial_value": "card-only",
+     "multivariate_options": [
+      {
+       "id": 1,
+       "uuid": "b4e54d4c-dac9-4671-a4e1-10a41cbbe373",
+       "type": "unicode",
+       "integer_value": null,
+       "string_value": "show-paypal",
+       "boolean_value": null,
+       "default_percentage_allocation": 0,
+       "key": "show-paypal"
+      }
+     ]
+    },
+    "name": "PayPal button at checkout",
+    "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+    "status": "running",
+    "metrics": [
+     {
+      "id": 1,
+      "metric": 1,
+      "metric_name": "Checkout Completion",
+      "aggregation": "occurrence",
+      "direction": "up",
+      "expected_direction": "increase",
+      "created_at": "SYNTHETIC-TIMESTAMP"
+     }
+    ],
+    "experiment_rollout": {
+     "enabled": true,
+     "rollout_percentage": 40,
+     "feature_state_value": {
+      "type": "string",
+      "value": "card-only"
+     },
+     "multivariate_feature_state_values": [
+      {
+       "multivariate_feature_option": 1,
+       "percentage_allocation": 50
+      }
+     ],
+     "audience": {
+      "match": "any",
+      "segments": [
+       {
+        "id": 1,
+        "name": "PayPal markets",
+        "is_cohort": false,
+        "cohort_source_type": null,
+        "deleted": false
+       }
+      ]
+     }
+    },
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP",
+    "started_at": "SYNTHETIC-TIMESTAMP",
+    "ended_at": null,
+    "rollout_decision": null,
+    "rollout_variant": null
+   },
+   "/projects/1/features/1/": {
+    "id": 1,
+    "name": "paypal_button",
+    "type": "MULTIVARIATE",
+    "default_enabled": true,
+    "initial_value": "card-only",
+    "created_date": "SYNTHETIC-TIMESTAMP",
+    "description": "Offer PayPal at checkout",
+    "tags": [],
+    "multivariate_options": [
+     {
+      "id": 1,
+      "uuid": "b4e54d4c-dac9-4671-a4e1-10a41cbbe373",
+      "type": "unicode",
+      "integer_value": null,
+      "string_value": "show-paypal",
+      "boolean_value": null,
+      "default_percentage_allocation": 0,
+      "key": "show-paypal"
+     }
+    ],
+    "is_archived": false,
+    "owners": [
+     {
+      "id": 1,
+      "email": "ci@headcount.invalid",
+      "first_name": "Headcount",
+      "last_name": "CI",
+      "last_login": null,
+      "uuid": "264adf27-1cbd-48b6-b691-40ddde5f284d"
+     }
+    ],
+    "group_owners": [],
+    "uuid": "015be3dd-ec84-4d4c-8969-8d42f6123c45",
+    "project": 1,
+    "environment_feature_state": null,
+    "segment_feature_state": null,
+    "num_segment_overrides": 0,
+    "num_identity_overrides": null,
+    "is_num_identity_overrides_complete": true,
+    "is_server_key_only": false,
+    "last_modified_in_any_environment": null,
+    "last_modified_in_current_environment": null,
+    "metadata": [],
+    "code_references_counts": []
+   },
+   "/environments/SYNTHETICENVKEYnotreal0/experiment-metrics/1/": {
+    "id": 1,
+    "name": "Checkout Completion",
+    "description": "",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "definition": {
+     "event": "checkout_completed",
+     "version": 1
+    },
+    "experiments": [
+     {
+      "id": 1,
+      "name": "PayPal button at checkout",
+      "status": "running"
+     }
+    ],
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP"
+   },
+   "/projects/1/segments/1/": {
+    "id": 1,
+    "uuid": "c573ffbb-db0c-4f04-bb8b-5ce57eae71c1",
+    "created_at": "SYNTHETIC-TIMESTAMP",
+    "updated_at": "SYNTHETIC-TIMESTAMP",
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "project": 1,
+    "feature": null,
+    "version_of": 1,
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ],
+    "metadata": [],
+    "membership_counts": [],
+    "managed_by": "",
+    "cohort": null,
+    "has_overrides": false
+   }
+  }
+ },
+ "expected": {
+  "file": ".headcount/experiment.json",
+  "title": "Flagsmith: rollout_percentage 10 -> 25 on PayPal button at checkout",
+  "body": "Flagsmith's live experiment \"PayPal button at checkout\" no longer matches `.headcount/experiment.json`. This pull request updates the committed file to what Flagsmith serves now, so Headcount tests the experiment that is actually live.\n\n### What changed in Flagsmith\n\n| Field | Committed | Live |\n|---|---|---|\n| `rollout_percentage` | `10` | `25` |\n\n### Audit-log entries behind it\n\n- audit #11 (EXPERIMENT): Experiment 'PayPal button at checkout' rollout set to 25.0% of segments [1] (any), by Headcount CI (ci@headcount.invalid)\n\n### What happens next\n\nHeadcount runs on this pull request like on any other change to the experiment file: it boots a throwaway Flagsmith, recreates the experiment from the new file and checks that every arm is still counted. Merge it if the change in Flagsmith was intended. If it was not, undo it in Flagsmith and close this pull request.\n\nPrepared by `headcount watch` from Flagsmith's organisation webhook. The file holds no keys.\n",
+  "diff": "--- a/.headcount/experiment.json\n+++ b/.headcount/experiment.json\n@@ -13,7 +13,7 @@\n     \"hypothesis\": \"Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.\",\n     \"rollout\": {\n       \"enabled\": true,\n-      \"rollout_percentage\": 10,\n+      \"rollout_percentage\": 25,\n       \"value\": { \"type\": \"string\", \"value\": \"card-only\" },\n       \"split\": { \"show-paypal\": 50 },\n       \"audience\": { \"match\": \"any\", \"segments\": [\"PayPal markets\"] }\n"
+ },
+ "expectedBurst": {
+  "file": ".headcount/experiment.json",
+  "title": "Flagsmith: rollout_percentage 10 -> 40 on PayPal button at checkout",
+  "body": "Flagsmith's live experiment \"PayPal button at checkout\" no longer matches `.headcount/experiment.json`. This pull request updates the committed file to what Flagsmith serves now, so Headcount tests the experiment that is actually live.\n\n### What changed in Flagsmith\n\n| Field | Committed | Live |\n|---|---|---|\n| `rollout_percentage` | `10` | `40` |\n\n### Audit-log entries behind it\n\n- audit #12 (EXPERIMENT): Experiment 'PayPal button at checkout' rollout set to 30.0% of segments [1] (any), by Headcount CI (ci@headcount.invalid)\n- audit #13 (EXPERIMENT): Experiment 'PayPal button at checkout' rollout set to 35.0% of segments [1] (any), by Headcount CI (ci@headcount.invalid)\n- audit #14 (EXPERIMENT): Experiment 'PayPal button at checkout' rollout set to 40.0% of segments [1] (any), by Headcount CI (ci@headcount.invalid)\n\n### What happens next\n\nHeadcount runs on this pull request like on any other change to the experiment file: it boots a throwaway Flagsmith, recreates the experiment from the new file and checks that every arm is still counted. Merge it if the change in Flagsmith was intended. If it was not, undo it in Flagsmith and close this pull request.\n\nPrepared by `headcount watch` from Flagsmith's organisation webhook. The file holds no keys.\n",
+  "diff": "--- a/.headcount/experiment.json\n+++ b/.headcount/experiment.json\n@@ -13,7 +13,7 @@\n     \"hypothesis\": \"Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.\",\n     \"rollout\": {\n       \"enabled\": true,\n-      \"rollout_percentage\": 10,\n+      \"rollout_percentage\": 40,\n       \"value\": { \"type\": \"string\", \"value\": \"card-only\" },\n       \"split\": { \"show-paypal\": 50 },\n       \"audience\": { \"match\": \"any\", \"segments\": [\"PayPal markets\"] }\n"
+ },
+ "stages": {
+  "A": {
+   "patchMs": 424,
+   "live": 25,
+   "secondsToProposal": 2.1
+  },
+  "B": {
+   "patchMs": 1346,
+   "live": 40,
+   "secondsToProposal": 2.1,
+   "proposalsAfterQuiet": 2
+  },
+  "C": {
+   "proposals": 2
+  }
+ }
+}

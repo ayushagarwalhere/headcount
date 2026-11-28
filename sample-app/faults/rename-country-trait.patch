@@ -1,0 +1,22 @@
+Subject: Rename the country trait to shipping_country
+
+diff --git a/public/lib/store.mjs b/public/lib/store.mjs
+--- a/public/lib/store.mjs
++++ b/public/lib/store.mjs
+@@ -43,5 +43,5 @@
+ 
+ /** The identity and traits the app sends to Flagsmith for a signed-in shopper. */
+ export function shopperTraits(shopper) {
+-  return { country: shopper.country };
++  return { shipping_country: shopper.country };
+ }
+diff --git a/tests/unit/store.test.mjs b/tests/unit/store.test.mjs
+--- a/tests/unit/store.test.mjs
++++ b/tests/unit/store.test.mjs
+@@ -37,5 +37,5 @@
+ });
+ 
+ test('shoppers are identified with their country', () => {
+-  assert.deepEqual(shopperTraits({ id: 'a', country: 'GB' }), { country: 'GB' });
++  assert.deepEqual(shopperTraits({ id: 'a', country: 'GB' }), { shipping_country: 'GB' });
+ });

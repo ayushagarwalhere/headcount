@@ -1,0 +1,23 @@
+Subject: Re-export the experiment after the variation was recreated through the API
+
+diff --git a/.headcount/experiment.json b/.headcount/experiment.json
+--- a/.headcount/experiment.json
++++ b/.headcount/experiment.json
+@@ -5,7 +5,7 @@
+     "description": "Offer PayPal at checkout",
+     "control_value": "card-only",
+     "variations": [
+-      { "key": "show-paypal", "value": "show-paypal" }
++      { "key": null, "value": "show-paypal" }
+     ]
+   },
+   "experiment": {
+@@ -15,7 +15,7 @@
+       "enabled": true,
+       "rollout_percentage": 10,
+       "value": { "type": "string", "value": "card-only" },
+-      "split": { "show-paypal": 50 },
++      "split": { "value:show-paypal": 50 },
+       "audience": { "match": "any", "segments": ["PayPal markets"] }
+     }
+   },

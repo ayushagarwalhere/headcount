@@ -1,0 +1,16 @@
+{
+  "name": "headcount-report-tooling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build-time tooling for the banding wheel in report.html and the landing page. Never needed when the Action runs.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "three": "0.170.0"
+  }
+}

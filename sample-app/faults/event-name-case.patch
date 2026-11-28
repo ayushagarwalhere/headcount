@@ -1,0 +1,14 @@
+Subject: Use camelCase for analytics event names
+
+diff --git a/public/lib/store.mjs b/public/lib/store.mjs
+--- a/public/lib/store.mjs
++++ b/public/lib/store.mjs
+@@ -2,7 +2,7 @@
+ 
+ export const PAYPAL_FLAG = 'paypal_button';
+ export const PAYPAL_VARIATION = 'show-paypal';
+-export const CONVERSION_EVENT = 'checkout_completed';
++export const CONVERSION_EVENT = 'checkoutCompleted';
+ 
+ export const PRODUCTS = [
+   { id: 'mug', name: 'Kiln mug', detail: 'Stoneware, 350 ml, ash glaze', price: 2400, tone: '#b5835a' },

@@ -1,0 +1,517 @@
+========================== pytest-structlog settings ===========================
+Plugin pytest-structlog is operating in keep mode.
+Structlog processor 'merge_contextvars' is kept due to default-keep-list.
+Structlog processor 'add_log_level' is kept due to default-keep-list.
+Structlog processor 'StackInfoRenderer' is evicted because no configuration kept it.
+Structlog processor 'set_exc_info' is evicted because no configuration kept it.
+Structlog processor 'TimeStamper' is evicted because no configuration kept it.
+Structlog processor 'ConsoleRenderer' is evicted because no configuration kept it.
+================================================================================
+..................FFFFFF..F.F....F................................... [ 69/168]
+..................................................................... [138/168]
+...................F..........                                        [168/168]
+=================================== FAILURES ===================================
+_ test_expected_variant_shares__rollout_applied__returns_rollout_split[control_remainder] _
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>, allocations = {'variant_a': 50}
+rollout_percentage = 100.0, expected_shares = {'control': 0.5, 'variant_a': 0.5}
+
+    @pytest.mark.parametrize(
+        "allocations, rollout_percentage, expected_shares",
+        [
+            ({"variant_a": 50}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+            (
+                {"variant_a": 30, "variant_b": 20},
+                10.0,
+                {"variant_a": 0.3, "variant_b": 0.2, "control": 0.5},
+            ),
+            (
+                {"variant_a": 50, "variant_b": 50},
+                100.0,
+                {"variant_a": 0.5, "variant_b": 0.5},
+            ),
+            ({"variant_a": 50, "variant_b": 0}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+        ],
+        ids=["control_remainder", "partial_rollout", "fully_allocated", "zero_weight"],
+    )
+    @pytest.mark.django_db
+    def test_expected_variant_shares__rollout_applied__returns_rollout_split(
+        environment: Environment,
+        admin_user: FFAdminUser,
+        allocations: dict[str | None, int],
+        rollout_percentage: float,
+        expected_shares: dict[str, float],
+    ) -> None:
+        # Given an experiment whose first rollout zeroed the environment default's
+        # allocations, so its split lives on the rollout override only
+        experiment = _split_experiment(
+            environment, allocations, admin_user, rollout_percentage=rollout_percentage
+        )
+        default_state = FeatureState.objects.get(
+            environment=environment,
+            feature=experiment.feature,
+            feature_segment__isnull=True,
+            identity__isnull=True,
+        )
+        assert {
+            mv.percentage_allocation
+            for mv in default_state.multivariate_feature_state_values.all()
+        } == {0}
+    
+        # When
+        shares = services._expected_variant_shares(experiment)
+    
+        # Then the rollout's split is tested, control taking any remainder and
+        # variants with no share left out
+>       assert shares == pytest.approx(expected_shares)
+E       AssertionError: assert {'control': 1...riant_a': 0.0} == approx({'vari....5 ± 5.0e-07})
+E         
+E         comparison failed. Mismatched elements: 2 / 2:
+E         Max absolute difference: 0.5
+E         Max relative difference: 1.0
+E         Index     | Obtained | Expected     
+E         variant_a | 0.0      | 0.5 ± 5.0e-07
+E         control   | 1.0      | 0.5 ± 5.0e-07
+
+tests/unit/experimentation/test_services.py:1688: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<time> [info     ] flag.updated                   environment__id=19 feature__id=4 organisation__id=19 project__id=19 segment_overrides__created__segment__ids=[] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+<time> [info     ] flag.updated                   environment__id=19 feature__id=4 organisation__id=19 project__id=19 segment_overrides__created__segment__ids=[1] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+_ test_expected_variant_shares__rollout_applied__returns_rollout_split[partial_rollout] _
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>
+allocations = {'variant_a': 30, 'variant_b': 20}, rollout_percentage = 10.0
+expected_shares = {'control': 0.5, 'variant_a': 0.3, 'variant_b': 0.2}
+
+    @pytest.mark.parametrize(
+        "allocations, rollout_percentage, expected_shares",
+        [
+            ({"variant_a": 50}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+            (
+                {"variant_a": 30, "variant_b": 20},
+                10.0,
+                {"variant_a": 0.3, "variant_b": 0.2, "control": 0.5},
+            ),
+            (
+                {"variant_a": 50, "variant_b": 50},
+                100.0,
+                {"variant_a": 0.5, "variant_b": 0.5},
+            ),
+            ({"variant_a": 50, "variant_b": 0}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+        ],
+        ids=["control_remainder", "partial_rollout", "fully_allocated", "zero_weight"],
+    )
+    @pytest.mark.django_db
+    def test_expected_variant_shares__rollout_applied__returns_rollout_split(
+        environment: Environment,
+        admin_user: FFAdminUser,
+        allocations: dict[str | None, int],
+        rollout_percentage: float,
+        expected_shares: dict[str, float],
+    ) -> None:
+        # Given an experiment whose first rollout zeroed the environment default's
+        # allocations, so its split lives on the rollout override only
+        experiment = _split_experiment(
+            environment, allocations, admin_user, rollout_percentage=rollout_percentage
+        )
+        default_state = FeatureState.objects.get(
+            environment=environment,
+            feature=experiment.feature,
+            feature_segment__isnull=True,
+            identity__isnull=True,
+        )
+        assert {
+            mv.percentage_allocation
+            for mv in default_state.multivariate_feature_state_values.all()
+        } == {0}
+    
+        # When
+        shares = services._expected_variant_shares(experiment)
+    
+        # Then the rollout's split is tested, control taking any remainder and
+        # variants with no share left out
+>       assert shares == pytest.approx(expected_shares)
+E       AssertionError: assert {'control': 1...riant_b': 0.0} == approx({'vari....5 ± 5.0e-07})
+E         
+E         comparison failed. Mismatched elements: 3 / 3:
+E         Max absolute difference: 0.5
+E         Max relative difference: 1.0
+E         Index     | Obtained | Expected     
+E         variant_a | 0.0      | 0.3 ± 3.0e-07
+E         variant_b | 0.0      | 0.2 ± 2.0e-07
+E         control   | 1.0      | 0.5 ± 5.0e-07
+
+tests/unit/experimentation/test_services.py:1688: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<time> [info     ] flag.updated                   environment__id=20 feature__id=5 organisation__id=20 project__id=20 segment_overrides__created__segment__ids=[] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+<time> [info     ] flag.updated                   environment__id=20 feature__id=5 organisation__id=20 project__id=20 segment_overrides__created__segment__ids=[2] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+_ test_expected_variant_shares__rollout_applied__returns_rollout_split[fully_allocated] _
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>
+allocations = {'variant_a': 50, 'variant_b': 50}, rollout_percentage = 100.0
+expected_shares = {'variant_a': 0.5, 'variant_b': 0.5}
+
+    @pytest.mark.parametrize(
+        "allocations, rollout_percentage, expected_shares",
+        [
+            ({"variant_a": 50}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+            (
+                {"variant_a": 30, "variant_b": 20},
+                10.0,
+                {"variant_a": 0.3, "variant_b": 0.2, "control": 0.5},
+            ),
+            (
+                {"variant_a": 50, "variant_b": 50},
+                100.0,
+                {"variant_a": 0.5, "variant_b": 0.5},
+            ),
+            ({"variant_a": 50, "variant_b": 0}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+        ],
+        ids=["control_remainder", "partial_rollout", "fully_allocated", "zero_weight"],
+    )
+    @pytest.mark.django_db
+    def test_expected_variant_shares__rollout_applied__returns_rollout_split(
+        environment: Environment,
+        admin_user: FFAdminUser,
+        allocations: dict[str | None, int],
+        rollout_percentage: float,
+        expected_shares: dict[str, float],
+    ) -> None:
+        # Given an experiment whose first rollout zeroed the environment default's
+        # allocations, so its split lives on the rollout override only
+        experiment = _split_experiment(
+            environment, allocations, admin_user, rollout_percentage=rollout_percentage
+        )
+        default_state = FeatureState.objects.get(
+            environment=environment,
+            feature=experiment.feature,
+            feature_segment__isnull=True,
+            identity__isnull=True,
+        )
+        assert {
+            mv.percentage_allocation
+            for mv in default_state.multivariate_feature_state_values.all()
+        } == {0}
+    
+        # When
+        shares = services._expected_variant_shares(experiment)
+    
+        # Then the rollout's split is tested, control taking any remainder and
+        # variants with no share left out
+>       assert shares == pytest.approx(expected_shares)
+E       AssertionError: assert {'control': 1...riant_b': 0.0} == approx({'vari....5 ± 5.0e-07})
+E         
+E         Impossible to compare mappings with different sizes.
+E         Lengths: 2 and 3
+
+tests/unit/experimentation/test_services.py:1688: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<time> [info     ] flag.updated                   environment__id=21 feature__id=6 organisation__id=21 project__id=21 segment_overrides__created__segment__ids=[] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+<time> [info     ] flag.updated                   environment__id=21 feature__id=6 organisation__id=21 project__id=21 segment_overrides__created__segment__ids=[3] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+_ test_expected_variant_shares__rollout_applied__returns_rollout_split[zero_weight] _
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>
+allocations = {'variant_a': 50, 'variant_b': 0}, rollout_percentage = 100.0
+expected_shares = {'control': 0.5, 'variant_a': 0.5}
+
+    @pytest.mark.parametrize(
+        "allocations, rollout_percentage, expected_shares",
+        [
+            ({"variant_a": 50}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+            (
+                {"variant_a": 30, "variant_b": 20},
+                10.0,
+                {"variant_a": 0.3, "variant_b": 0.2, "control": 0.5},
+            ),
+            (
+                {"variant_a": 50, "variant_b": 50},
+                100.0,
+                {"variant_a": 0.5, "variant_b": 0.5},
+            ),
+            ({"variant_a": 50, "variant_b": 0}, 100.0, {"variant_a": 0.5, "control": 0.5}),
+        ],
+        ids=["control_remainder", "partial_rollout", "fully_allocated", "zero_weight"],
+    )
+    @pytest.mark.django_db
+    def test_expected_variant_shares__rollout_applied__returns_rollout_split(
+        environment: Environment,
+        admin_user: FFAdminUser,
+        allocations: dict[str | None, int],
+        rollout_percentage: float,
+        expected_shares: dict[str, float],
+    ) -> None:
+        # Given an experiment whose first rollout zeroed the environment default's
+        # allocations, so its split lives on the rollout override only
+        experiment = _split_experiment(
+            environment, allocations, admin_user, rollout_percentage=rollout_percentage
+        )
+        default_state = FeatureState.objects.get(
+            environment=environment,
+            feature=experiment.feature,
+            feature_segment__isnull=True,
+            identity__isnull=True,
+        )
+        assert {
+            mv.percentage_allocation
+            for mv in default_state.multivariate_feature_state_values.all()
+        } == {0}
+    
+        # When
+        shares = services._expected_variant_shares(experiment)
+    
+        # Then the rollout's split is tested, control taking any remainder and
+        # variants with no share left out
+>       assert shares == pytest.approx(expected_shares)
+E       AssertionError: assert {'control': 1...riant_b': 0.0} == approx({'vari....5 ± 5.0e-07})
+E         
+E         Impossible to compare mappings with different sizes.
+E         Lengths: 2 and 3
+
+tests/unit/experimentation/test_services.py:1688: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<time> [info     ] flag.updated                   environment__id=22 feature__id=7 organisation__id=22 project__id=22 segment_overrides__created__segment__ids=[] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+<time> [info     ] flag.updated                   environment__id=22 feature__id=7 organisation__id=22 project__id=22 segment_overrides__created__segment__ids=[4] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+____ test_expected_variant_shares__all_variants_zero_weight__returns_empty _____
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>
+
+    @pytest.mark.django_db
+    def test_expected_variant_shares__all_variants_zero_weight__returns_empty(
+        environment: Environment,
+        admin_user: FFAdminUser,
+    ) -> None:
+        # Given a rollout that sends its whole cohort to control
+        experiment = _split_experiment(
+            environment, {"variant_a": 0, "variant_b": 0}, admin_user
+        )
+    
+        # When / Then there is no split to test
+>       assert services._expected_variant_shares(experiment) == {}
+E       AssertionError: assert {'control': 1...riant_b': 0.0} == {}
+E         
+E         Left contains 3 more items:
+E         {'control': 1.0, 'variant_a': 0.0, 'variant_b': 0.0}
+E         Use -v to get more diff
+
+tests/unit/experimentation/test_services.py:1702: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<time> [info     ] flag.updated                   environment__id=23 feature__id=8 organisation__id=23 project__id=23 segment_overrides__created__segment__ids=[] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+<time> [info     ] flag.updated                   environment__id=23 feature__id=8 organisation__id=23 project__id=23 segment_overrides__created__segment__ids=[5] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+___________ test_expected_variant_shares__no_rollout__returns_empty ____________
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+
+    @pytest.mark.django_db
+    def test_expected_variant_shares__no_rollout__returns_empty(
+        environment: Environment,
+    ) -> None:
+        # Given an experiment with no rollout, whose feature splits traffic by
+        # default; no identity is in the experiment
+        feature = _multivariate_feature(environment, {"variant_a": 30, "variant_b": 20})
+        experiment = Experiment.objects.create(
+            environment=environment,
+            feature=feature,
+            name="exp",
+            hypothesis="h",
+            status=ExperimentStatus.RUNNING,
+        )
+    
+        # When / Then the environment default's split isn't tested
+>       assert services._expected_variant_shares(experiment) == {}
+E       AssertionError: assert {'control': 0...riant_b': 0.2} == {}
+E         
+E         Left contains 3 more items:
+E         {'control': 0.5, 'variant_a': 0.3, 'variant_b': 0.2}
+E         Use -v to get more diff
+
+tests/unit/experimentation/test_services.py:1721: AssertionError
+______ test_expected_variant_shares__overallocated_options__returns_empty ______
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>
+log = <pytest_structlog.StructuredLogCapture object at 0x7753bd8d5c70>
+
+    @pytest.mark.django_db
+    def test_expected_variant_shares__overallocated_options__returns_empty(
+        environment: Environment,
+        admin_user: FFAdminUser,
+        log: StructuredLogCapture,
+    ) -> None:
+        # Given a rollout override whose options were pushed past 100% in total
+        experiment = _split_experiment(
+            environment, {"variant_a": 50, "variant_b": 50}, admin_user
+        )
+        MultivariateFeatureStateValue.objects.filter(
+            feature_state__feature_segment__segment_id=experiment.rollout_segment_id,
+            multivariate_feature_option__key="variant_a",
+        ).update(percentage_allocation=70)
+    
+        # When / Then control's share would be negative, so SRM is skipped and logged
+>       assert services._expected_variant_shares(experiment) == {}
+E       AssertionError: assert {'control': 1...riant_b': 0.0} == {}
+E         
+E         Left contains 3 more items:
+E         {'control': 1.0, 'variant_a': 0.0, 'variant_b': 0.0}
+E         Use -v to get more diff
+
+tests/unit/experimentation/test_services.py:1771: AssertionError
+--------------------------- Captured structlog call ----------------------------
+{'organisation__id': 27, 'project__id': 27, 'environment__id': 27, 'feature__id': 12, 'segment_overrides__created__segment__ids': [], 'segment_overrides__updated__segment__ids': [], 'segment_overrides__deleted__segment__ids': [], 'event': 'flag.updated', 'level': 'info'}
+{'organisation__id': 27, 'project__id': 27, 'environment__id': 27, 'feature__id': 12, 'segment_overrides__created__segment__ids': [8], 'segment_overrides__updated__segment__ids': [], 'segment_overrides__deleted__segment__ids': [], 'event': 'flag.updated', 'level': 'info'}
+____ test_expected_variant_shares__no_live_rollout_override__returns_empty _____
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>
+
+    @pytest.mark.django_db
+    def test_expected_variant_shares__no_live_rollout_override__returns_empty(
+        environment: Environment,
+        admin_user: FFAdminUser,
+    ) -> None:
+        # Given a keyed split whose rollout override is gone, as after completion
+        experiment = _split_experiment(environment, {"variant_a": 50}, admin_user)
+        FeatureState.objects.filter(
+            feature_segment__segment_id=experiment.rollout_segment_id,
+        ).delete()
+    
+        # When / Then
+>       assert services._expected_variant_shares(experiment) == {}
+E       AssertionError: assert {'control': 1...riant_a': 0.0} == {}
+E         
+E         Left contains 2 more items:
+E         {'control': 1.0, 'variant_a': 0.0}
+E         Use -v to get more diff
+
+tests/unit/experimentation/test_services.py:1811: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<time> [info     ] flag.updated                   environment__id=29 feature__id=14 organisation__id=29 project__id=29 segment_overrides__created__segment__ids=[] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+<time> [info     ] flag.updated                   environment__id=29 feature__id=14 organisation__id=29 project__id=29 segment_overrides__created__segment__ids=[9] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+____ test_compute_results_summary__experiment__queries_warehouse_and_builds ____
+
+environment = <Environment: Project Test Project - Environment Test Environment>
+admin_user = <FFAdminUser: admin@example.com>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7753be393310>
+
+    @pytest.mark.django_db
+    def test_compute_results_summary__experiment__queries_warehouse_and_builds(
+        environment: Environment,
+        admin_user: FFAdminUser,
+        mocker: MockerFixture,
+    ) -> None:
+        # Given a running experiment rolled out 50/50 to one keyed variant, with
+        # one attached metric
+        experiment = _split_experiment(environment, {"variant_a": 50}, admin_user)
+        feature = experiment.feature
+        metric = Metric.objects.create(
+            environment=environment,
+            name="Purchases",
+            aggregation=MetricAggregation.OCCURRENCE,
+            direction=MetricDirection.UP,
+            definition={"version": 1, "event": "purchase"},
+        )
+        ExperimentMetric.objects.create(
+            experiment=experiment,
+            metric=metric,
+            expected_direction=ExpectedDirection.INCREASE,
+        )
+        expected_specs = [
+            _spec(
+                metric_id=metric.id,
+                event="purchase",
+                aggregation=MetricAggregation.OCCURRENCE,
+            )
+        ]
+        aggregates = _aggregates(
+            specs=expected_specs,
+            exposure_counts={"control": 1000, "variant_a": 1000},
+            metric_stats={
+                metric.id: {
+                    "control": VariantStats(n=1000, sum=100.0, sum_squares=100.0),
+                    "variant_a": VariantStats(n=1000, sum=140.0, sum_squares=140.0),
+                }
+            },
+        )
+        window_start = datetime(2026, 6, 1, tzinfo=timezone.utc)
+        window_end = datetime(2026, 6, 10, tzinfo=timezone.utc)
+        mock_gather = mocker.patch(
+            "experimentation.warehouses.flagsmith.get_results_aggregates",
+            return_value=replace(
+                aggregates,
+                exposure_buckets=[
+                    ExposureBucket("control", window_start, first_exposed_identities=1000)
+                ],
+                conversion_buckets={
+                    metric.id: [
+                        ConversionBucket("control", window_start, converted_identities=100)
+                    ]
+                },
+            ),
+        )
+    
+        # When
+        summary = services.compute_results_summary(
+            experiment,
+            window_start=window_start,
+            window_end=window_end,
+        )
+    
+        # Then the warehouse is read once for the experiment's metric specs,
+        # bucketed by day because the window is longer than 72 hours
+        mock_gather.assert_called_once_with(
+            environment_key=environment.api_key,
+            feature_name=feature.name,
+            window_start=window_start,
+            window_end=window_end,
+            specs=expected_specs,
+            granularity="day",
+        )
+        # And the summary carries the metric result with an SRM verdict from the
+        # configured 50/50 split, plus both chart series
+>       assert summary.srm_p_value == pytest.approx(1.0)
+E       assert None == 1.0 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 1.0 ± 1.0e-06
+
+tests/unit/experimentation/test_services.py:1966: AssertionError
+----------------------------- Captured stdout call -----------------------------
+<time> [info     ] flag.updated                   environment__id=34 feature__id=19 organisation__id=34 project__id=34 segment_overrides__created__segment__ids=[] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+<time> [info     ] flag.updated                   environment__id=34 feature__id=19 organisation__id=34 project__id=34 segment_overrides__created__segment__ids=[10] segment_overrides__deleted__segment__ids=[] segment_overrides__updated__segment__ids=[]
+________ test_build_results_summary__exposures_outside_split__srm_zero _________
+
+    def test_build_results_summary__exposures_outside_split__srm_zero() -> None:
+        # Given identities exposed to a variant the split gives no traffic
+        aggregates = _aggregates(
+            [], {"control": 5000, "variant_a": 5000, "variant_b": 3}, {}
+        )
+    
+        # When
+        summary = services.build_results_summary(
+            aggregates,
+            expected_shares={"control": 0.5, "variant_a": 0.5},
+        )
+    
+        # Then random assignment can't explain them, so the mismatch is certain
+>       assert summary.srm_p_value == 0.0
+E       AssertionError: assert 1.0 == 0.0
+E        +  where 1.0 = ResultsSummary(srm_p_value=1.0, metrics=[], exposures_timeseries=ExposuresTimeseries(granularity='day', points=[])).srm_p_value
+
+tests/unit/experimentation/test_services.py:1328: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__rollout_applied__returns_rollout_split[control_remainder]
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__rollout_applied__returns_rollout_split[partial_rollout]
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__rollout_applied__returns_rollout_split[fully_allocated]
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__rollout_applied__returns_rollout_split[zero_weight]
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__all_variants_zero_weight__returns_empty
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__no_rollout__returns_empty
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__overallocated_options__returns_empty
+FAILED tests/unit/experimentation/test_services.py::test_expected_variant_shares__no_live_rollout_override__returns_empty
+FAILED tests/unit/experimentation/test_services.py::test_compute_results_summary__experiment__queries_warehouse_and_builds
+FAILED tests/unit/experimentation/test_services.py::test_build_results_summary__exposures_outside_split__srm_zero
+10 failed, 158 passed in 149.71s (0:02:29)

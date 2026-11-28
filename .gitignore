@@ -1,0 +1,5 @@
+.run/
+node_modules/
+.env
+.env.*
+.headcount-watch/

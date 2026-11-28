@@ -1,0 +1,13 @@
+========================== pytest-structlog settings ===========================
+Plugin pytest-structlog is operating in keep mode.
+Structlog processor 'merge_contextvars' is kept due to default-keep-list.
+Structlog processor 'add_log_level' is kept due to default-keep-list.
+Structlog processor 'StackInfoRenderer' is evicted because no configuration kept it.
+Structlog processor 'set_exc_info' is evicted because no configuration kept it.
+Structlog processor 'TimeStamper' is evicted because no configuration kept it.
+Structlog processor 'ConsoleRenderer' is evicted because no configuration kept it.
+================================================================================
+..................................................................... [ 69/188]
+..................................................................... [138/188]
+..................................................                    [188/188]
+188 passed in 144.93s (0:02:24)

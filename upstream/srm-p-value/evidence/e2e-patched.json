@@ -1,0 +1,85 @@
+{
+ "patched": true,
+ "n": 300,
+ "cases": [
+  {
+   "case": "A",
+   "desc": "split 30/70, every assigned exposure sent",
+   "servedByFlagsmith": {
+    "control": 206,
+    "treatment": 94
+   },
+   "exposureEventsSent": 300,
+   "exposuresCounted": {
+    "control": 206,
+    "treatment": 94
+   },
+   "excluded": 0,
+   "configuredShares": {
+    "treatment": 0.3,
+    "control": 0.7
+   },
+   "srm_p_value": 0.6142946646634824,
+   "independent": {
+    "p": 0.6142946646634991,
+    "stat": 0.25396825396825395,
+    "df": 1
+   },
+   "agrees": true
+  },
+  {
+   "case": "B",
+   "desc": "split 50/50, 60% of treatment exposures dropped",
+   "servedByFlagsmith": {
+    "treatment": 154,
+    "control": 146
+   },
+   "exposureEventsSent": 209,
+   "exposuresCounted": {
+    "control": 146,
+    "treatment": 63
+   },
+   "excluded": 0,
+   "configuredShares": {
+    "treatment": 0.5,
+    "control": 0.5
+   },
+   "srm_p_value": 9.399129949084157e-9,
+   "independent": {
+    "p": 9.399129949083738e-9,
+    "stat": 32.961722488038276,
+    "df": 1
+   },
+   "agrees": true
+  },
+  {
+   "case": "C",
+   "desc": "split 50/0/50, 3 exposures claim the zero-share variant b",
+   "servedByFlagsmith": {
+    "a": 136,
+    "control": 164
+   },
+   "exposureEventsSent": 303,
+   "exposuresCounted": {
+    "a": 136,
+    "b": 3,
+    "control": 164
+   },
+   "excluded": 0,
+   "configuredShares": {
+    "a": 0.5,
+    "b": 0,
+    "control": 0.5
+   },
+   "srm_p_value": 0,
+   "independent": {
+    "p": 0,
+    "stat": null,
+    "df": 1,
+    "note": "exposures in a variant with no share"
+   },
+   "agrees": true
+  }
+ ],
+ "flagsmithVersion": "2.295.2"
+}

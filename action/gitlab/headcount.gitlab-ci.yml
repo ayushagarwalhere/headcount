@@ -1,0 +1,113 @@
+# Headcount for GitLab CI.
+#
+# Include it and extend the hidden job:
+#
+#   include:
+#     - remote: https://raw.githubusercontent.com/ayushagarwalhere/headcount/v1/action/gitlab/headcount.gitlab-ci.yml
+#
+#   headcount:
+#     extends: .headcount
+#     variables:
+#       HEADCOUNT_TEST_COMMAND: npx playwright test tests/e2e/checkout.spec.mjs
+#
+# Requirements:
+#   - A runner that allows privileged containers, for the docker:dind service (gitlab.com's
+#     shared Linux runners do; a self-managed runner needs `privileged = true` in config.toml).
+#   - The app's tests follow the Headcount tracer protocol (see the README).
+#
+# The job runs in the Playwright image (Node and browsers included) with a docker-in-docker
+# service for the throwaway Flagsmith. The Flagsmith port is published on the `docker` service,
+# so HEADCOUNT_HOST points there; the recording proxy and the app run inside the job container.
+# The pre-migrated database image is cached as headcount-image/db.tar, built once by
+# `headcount prepare` and loaded on later runs, so runs skip Flagsmith's migrations.
+#
+# GitLab has no workflow-command annotations: the verdict is the job status (exit 0 pass,
+# 1 an arm is not counted, 2 the check could not run) and the summary is a job artifact.
+
+.headcount:
+  image: mcr.microsoft.com/playwright:v1.65.1-noble
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ''
+    HEADCOUNT_HOST: docker
+    HEADCOUNT_BIND: 0.0.0.0
+    HEADCOUNT_EXPERIMENT: .headcount/experiment.json
+    HEADCOUNT_TEST_COMMAND: npx playwright test
+    HEADCOUNT_MIN_PER_ARM: '15'
+    HEADCOUNT_REF: v1
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      changes:
+        - '**/*.{js,mjs,ts,tsx,jsx,py,go,rb,java,kt,swift}'
+        - .headcount/**
+  cache:
+    key: headcount-flagsmith-db-2.295.2-v1
+    paths:
+      - headcount-image/
+    when: always
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq docker.io docker-compose-v2 git >/dev/null
+    - git clone --depth 1 --branch "$HEADCOUNT_REF" https://github.com/ayushagarwalhere/headcount.git /opt/headcount
+    - mkdir -p headcount-image
+    - |
+      if [ -f headcount-image/db.tar ]; then
+        docker load -i headcount-image/db.tar
+      else
+        node /opt/headcount/action/bin/headcount.mjs prepare
+        docker save headcount/flagsmith-db:2.295.2 -o headcount-image/db.tar
+      fi
+    - npm ci
+  script:
+    - git fetch --depth=50 origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" || true
+    - >
+      node /opt/headcount/action/bin/headcount.mjs run
+      --experiment "$HEADCOUNT_EXPERIMENT"
+      --test-command "$HEADCOUNT_TEST_COMMAND"
+      --min-per-arm "$HEADCOUNT_MIN_PER_ARM"
+      --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+      --summary headcount-summary.md
+      --out-dir headcount-run
+  artifacts:
+    when: always
+    paths:
+      - headcount-summary.md
+      - headcount-run/
+    expose_as: Headcount summary
+
+# The static pre-flight, as its own fast job (no Docker, no browsers): extend it next to the
+# full check so lint answers in seconds while `.headcount` boots Flagsmith.
+#
+#   headcount-lint:
+#     extends: .headcount-lint
+#
+# It fails on lint errors; add `allow_failure: true` to keep it advisory and let the full check
+# decide. The findings are in the job log and in headcount-lint.md.
+.headcount-lint:
+  image: node:22-bookworm-slim
+  variables:
+    HEADCOUNT_EXPERIMENT: .headcount/experiment.json
+    HEADCOUNT_LINT_SRC: ''
+    HEADCOUNT_REF: v1
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      changes:
+        - '**/*.{js,mjs,cjs,ts,tsx,jsx}'
+        - .headcount/**
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git >/dev/null
+    - git clone --depth 1 --branch "$HEADCOUNT_REF" https://github.com/ayushagarwalhere/headcount.git /opt/headcount
+  script:
+    - git fetch --depth=50 origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" || true
+    - >
+      node /opt/headcount/action/bin/headcount.mjs lint
+      --experiment "$HEADCOUNT_EXPERIMENT"
+      --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+      ${HEADCOUNT_LINT_SRC:+--src "$HEADCOUNT_LINT_SRC"}
+      --summary headcount-lint.md
+  artifacts:
+    when: always
+    paths:
+      - headcount-lint.md

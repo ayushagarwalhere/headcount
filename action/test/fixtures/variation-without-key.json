@@ -1,0 +1,4245 @@
+{
+ "name": "variation-without-key",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": null,
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "value:show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-2",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-1",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-2",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-1",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-1",
+   "arm": "control"
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-2",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-4",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-3",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-3",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-4",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-6",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-5",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-6",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-5",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-7",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-7",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-8",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-8",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-9",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-9",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-10",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-10",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-11",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-11",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-12",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-12",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-13",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-13",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-14",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-14",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-15",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-15",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-16",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-16",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-17",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-17",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-18",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-18",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-19",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-19",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-20",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-20",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-21",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-21",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-23",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-23",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-22",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-22",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-25",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-25",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-24",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-24",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-26",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-26",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-27",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-27",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-27",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-29",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-29",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-28",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-28",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-30",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-30",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-32",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-32",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-33",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-33",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-31",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-31",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-34",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-34",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-34",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-35",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-35",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-36",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-36",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-36",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-37",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-37",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-38",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-38",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-39",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-39",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-40",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-40",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-41",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-41",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-42",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-43",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-43",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-43",
+   "arm": "control"
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-42",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-44",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-44",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-45",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-45",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-46",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-47",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-46",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-47",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-48",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-49",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-48",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-49",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-50",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-51",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-51",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-bvariat5ae-50",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-bvariat5ae-52",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-bvariat5ae-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-bvariat5ae-52",
+   "arm": "control"
+  }
+ ],
+ "tracerPrefix": "hc-bvariat5ae-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "": 27,
+        "control": 25
+       }
+      }
+     ],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {
+       "": {
+        "n": 27,
+        "sum": 22,
+        "sum_squares": 22
+       },
+       "control": {
+        "n": 25,
+        "sum": 17,
+        "sum_squares": 17
+       }
+      },
+      "inference": {
+       "": null
+      },
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [
+        {
+         "bucket": "redacted",
+         "converted_identities": {
+          "": 22,
+          "control": 17
+         }
+        }
+       ],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "": 27,
+        "control": 25
+       }
+      }
+     ],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [
+   "$flag_exposure",
+   "checkout_completed"
+  ],
+  "variations": [
+   {
+    "key": null,
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 578,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-1",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 574,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-2",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 5336,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-3",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 7600,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-4",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 17142,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-6",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 20082,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-5",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 31635,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-7",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 57294,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-8",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 66636,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-9",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 92214,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-10",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 104009,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-11",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 122858,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-12",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 126729,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-13",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 135462,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-14",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 144558,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-15",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 162160,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-16",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 178543,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-17",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 202306,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-18",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 222193,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-19",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 238121,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-20",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 242756,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-21",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 264542,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-23",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 271247,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-22",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 286699,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-25",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 312022,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-24",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 332814,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-26",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 337015,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-27",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 354643,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-29",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 373000,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-28",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 407572,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-30",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 456751,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-32",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 515267,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-33",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 525310,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-31",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 542196,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-34",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 551196,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-35",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 574028,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-36",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 601523,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-37",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 609794,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-38",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 626012,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-39",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 641520,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-40",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 651091,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-41",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 672881,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-43",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 673024,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-42",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 684735,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-44",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 691217,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-45",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 694477,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-46",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 698490,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-47",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 701387,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-48",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 701936,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-49",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 707086,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-51",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 708069,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-50",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": null,
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 721805,
+    "status": 200,
+    "identifier": "hc-bvariat5ae-52",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 74,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 4969,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 7300,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 16207,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 19758,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 31235,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 57009,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 66201,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 91352,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 103727,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 122305,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 126363,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 134852,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 144110,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 161804,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 177601,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 202043,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 221470,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 237308,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 242398,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 263520,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 270454,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 286330,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 311402,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 332560,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 336721,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 352374,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 372196,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 406945,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 456022,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 514096,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 525030,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 541758,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 550843,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 573630,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 601210,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 609417,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 625412,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 641048,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 650720,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 672451,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 672705,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 684409,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 690911,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 694144,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 698111,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 700963,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 701548,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 706768,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 707752,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 721403,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": [
+   {
+    "kind": "batch",
+    "at": 906,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-2",
+      "value": "control",
+      "timestamp": "+0ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 904,
+    "status": 202,
+    "bytes": 220,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-1",
+      "value": null,
+      "timestamp": "+0ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1024,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-2",
+      "value": null,
+      "timestamp": "+132ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1026,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-1",
+      "value": null,
+      "timestamp": "+132ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 5533,
+    "status": 202,
+    "bytes": 220,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-3",
+      "value": null,
+      "timestamp": "+4635ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 5638,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-3",
+      "value": null,
+      "timestamp": "+4743ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 7814,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-4",
+      "value": "control",
+      "timestamp": "+6917ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 17351,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-6",
+      "value": "control",
+      "timestamp": "+16451ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 17451,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-6",
+      "value": null,
+      "timestamp": "+16560ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 20281,
+    "status": 202,
+    "bytes": 220,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-5",
+      "value": null,
+      "timestamp": "+19385ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 20356,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-5",
+      "value": null,
+      "timestamp": "+19466ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 31848,
+    "status": 202,
+    "bytes": 220,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-7",
+      "value": null,
+      "timestamp": "+30951ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 31919,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-7",
+      "value": null,
+      "timestamp": "+31027ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 57616,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-8",
+      "value": "control",
+      "timestamp": "+56717ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 66851,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-9",
+      "value": "control",
+      "timestamp": "+65952ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 66955,
+    "status": 202,
+    "bytes": 195,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-9",
+      "value": null,
+      "timestamp": "+66061ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 92413,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-10",
+      "value": "control",
+      "timestamp": "+91515ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 92514,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-10",
+      "value": null,
+      "timestamp": "+91624ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 104330,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-11",
+      "value": null,
+      "timestamp": "+103429ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 104435,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-11",
+      "value": null,
+      "timestamp": "+103540ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 123042,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-12",
+      "value": "control",
+      "timestamp": "+122145ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 127060,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-13",
+      "value": "control",
+      "timestamp": "+126162ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 127163,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-13",
+      "value": null,
+      "timestamp": "+126273ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 135660,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-14",
+      "value": "control",
+      "timestamp": "+134763ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 135734,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-14",
+      "value": null,
+      "timestamp": "+134839ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 144773,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-15",
+      "value": null,
+      "timestamp": "+143877ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 144847,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-15",
+      "value": null,
+      "timestamp": "+143955ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 162359,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-16",
+      "value": "control",
+      "timestamp": "+161461ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 178762,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-17",
+      "value": "control",
+      "timestamp": "+177864ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 179213,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-17",
+      "value": null,
+      "timestamp": "+178291ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 202606,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-18",
+      "value": "control",
+      "timestamp": "+201709ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 202679,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-18",
+      "value": null,
+      "timestamp": "+201786ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 222389,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-19",
+      "value": null,
+      "timestamp": "+221493ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 222525,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-19",
+      "value": null,
+      "timestamp": "+221619ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 238562,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-20",
+      "value": null,
+      "timestamp": "+237659ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 243056,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-21",
+      "value": "control",
+      "timestamp": "+242159ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 243174,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-21",
+      "value": null,
+      "timestamp": "+242284ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 265233,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-23",
+      "value": "control",
+      "timestamp": "+264311ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 265726,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-23",
+      "value": null,
+      "timestamp": "+264823ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 271457,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-22",
+      "value": null,
+      "timestamp": "+270558ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 271577,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-22",
+      "value": null,
+      "timestamp": "+270686ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 287020,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-25",
+      "value": "control",
+      "timestamp": "+286123ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 287122,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-25",
+      "value": null,
+      "timestamp": "+286233ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 312216,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-24",
+      "value": "control",
+      "timestamp": "+311321ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 332998,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-26",
+      "value": "control",
+      "timestamp": "+332103ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 333120,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-26",
+      "value": null,
+      "timestamp": "+332230ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 337197,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-27",
+      "value": "control",
+      "timestamp": "+336302ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 337321,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-27",
+      "value": null,
+      "timestamp": "+336431ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 354916,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-29",
+      "value": "control",
+      "timestamp": "+353999ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 355196,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-29",
+      "value": null,
+      "timestamp": "+354286ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 373180,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-28",
+      "value": null,
+      "timestamp": "+372285ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 407765,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-30",
+      "value": null,
+      "timestamp": "+406867ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 407886,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-30",
+      "value": null,
+      "timestamp": "+406995ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 457077,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-32",
+      "value": "control",
+      "timestamp": "+456182ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 515790,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-33",
+      "value": "control",
+      "timestamp": "+514857ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 516703,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-33",
+      "value": null,
+      "timestamp": "+515802ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 525492,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-31",
+      "value": null,
+      "timestamp": "+524596ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 525616,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-31",
+      "value": null,
+      "timestamp": "+524726ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 542525,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-34",
+      "value": null,
+      "timestamp": "+541629ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 542629,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-34",
+      "value": null,
+      "timestamp": "+541739ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 551529,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-35",
+      "value": null,
+      "timestamp": "+550631ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 551664,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-35",
+      "value": null,
+      "timestamp": "+550769ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 574260,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-36",
+      "value": null,
+      "timestamp": "+573363ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 601725,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-37",
+      "value": null,
+      "timestamp": "+600828ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 601809,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-37",
+      "value": null,
+      "timestamp": "+600920ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 610106,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-38",
+      "value": "control",
+      "timestamp": "+609209ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 610184,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-38",
+      "value": null,
+      "timestamp": "+609293ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 626322,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-39",
+      "value": null,
+      "timestamp": "+625426ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 626393,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-39",
+      "value": null,
+      "timestamp": "+625502ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 641740,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-40",
+      "value": "control",
+      "timestamp": "+640842ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 651292,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-41",
+      "value": null,
+      "timestamp": "+650393ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 651400,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-41",
+      "value": null,
+      "timestamp": "+650508ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 673090,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-43",
+      "value": "control",
+      "timestamp": "+672190ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 673210,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-43",
+      "value": null,
+      "timestamp": "+672320ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 673222,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-42",
+      "value": null,
+      "timestamp": "+672324ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 673327,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-42",
+      "value": null,
+      "timestamp": "+672437ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 684916,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-44",
+      "value": null,
+      "timestamp": "+684021ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 691400,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-45",
+      "value": null,
+      "timestamp": "+690505ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 691479,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-45",
+      "value": null,
+      "timestamp": "+690590ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 694668,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-46",
+      "value": null,
+      "timestamp": "+693772ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 694746,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-46",
+      "value": null,
+      "timestamp": "+693855ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 698820,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-47",
+      "value": null,
+      "timestamp": "+697923ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 698892,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-47",
+      "value": null,
+      "timestamp": "+698002ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 701758,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-48",
+      "value": null,
+      "timestamp": "+700860ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 702119,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-49",
+      "value": null,
+      "timestamp": "+701223ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 702189,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-49",
+      "value": null,
+      "timestamp": "+701299ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 707302,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-51",
+      "value": null,
+      "timestamp": "+706405ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 707372,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-51",
+      "value": null,
+      "timestamp": "+706482ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 708270,
+    "status": 202,
+    "bytes": 221,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-50",
+      "value": null,
+      "timestamp": "+707372ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 708345,
+    "status": 202,
+    "bytes": 196,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": "hc-bvariat5ae-50",
+      "value": null,
+      "timestamp": "+707455ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 722001,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-bvariat5ae-52",
+      "value": "control",
+      "timestamp": "+721105ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   }
+  ]
+ },
+ "patch": "Subject: Re-export the experiment after the variation was recreated through the API\n\ndiff --git a/.headcount/experiment.json b/.headcount/experiment.json\n--- a/.headcount/experiment.json\n+++ b/.headcount/experiment.json\n@@ -5,7 +5,7 @@\n     \"description\": \"Offer PayPal at checkout\",\n     \"control_value\": \"card-only\",\n     \"variations\": [\n-      { \"key\": \"show-paypal\", \"value\": \"show-paypal\" }\n+      { \"key\": null, \"value\": \"show-paypal\" }\n     ]\n   },\n   \"experiment\": {\n@@ -15,7 +15,7 @@\n       \"enabled\": true,\n       \"rollout_percentage\": 10,\n       \"value\": { \"type\": \"string\", \"value\": \"card-only\" },\n-      \"split\": { \"show-paypal\": 50 },\n+      \"split\": { \"value:show-paypal\": 50 },\n       \"audience\": { \"match\": \"any\", \"segments\": [\"PayPal markets\"] }\n     }\n   },\n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "unkeyed-variation"
+  ]
+ }
+}

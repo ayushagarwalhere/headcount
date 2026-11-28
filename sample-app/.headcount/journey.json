@@ -1,0 +1,19 @@
+{
+  "start": "node service/checkout-api.mjs",
+  "ready": "http://127.0.0.1:8320/health",
+  "settle_ms": 12000,
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8320/checkout-options?user={tracer}&country=GB",
+      "arm": "$.variant"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8320/orders",
+      "json": { "user": "{tracer}" },
+      "when": "n % 4 != 0",
+      "events": { "checkout_completed": 1 }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Subject: Report PayPal orders with their own completion event
+
+diff --git a/public/app.mjs b/public/app.mjs
+--- a/public/app.mjs
++++ b/public/app.mjs
+@@ -64,7 +64,8 @@
+     return;
+   }
+   const order = await res.json();
+-  flagsmith.trackEvent(CONVERSION_EVENT);
++  // PayPal orders report their own completion event for the PayPal dashboard.
++  flagsmith.trackEvent(method === 'paypal' ? 'checkoutCompleted' : CONVERSION_EVENT);
+   // Send the conversion before the shopper can close the tab.
+   await flagsmith.flushEvents();
+   $('#order-number').textContent = order.number;

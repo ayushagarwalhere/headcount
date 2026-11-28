@@ -1,0 +1,4524 @@
+{
+ "name": "logout-before-conversion",
+ "spec": {
+  "version": 1,
+  "feature": {
+   "name": "paypal_button",
+   "description": "Offer PayPal at checkout",
+   "control_value": "card-only",
+   "variations": [
+    {
+     "key": "show-paypal",
+     "value": "show-paypal"
+    }
+   ]
+  },
+  "experiment": {
+   "name": "PayPal button at checkout",
+   "hypothesis": "Offering PayPal at checkout will increase checkout completion by at least 10% within 30 days.",
+   "rollout": {
+    "enabled": true,
+    "rollout_percentage": 10,
+    "value": {
+     "type": "string",
+     "value": "card-only"
+    },
+    "split": {
+     "show-paypal": 50
+    },
+    "audience": {
+     "match": "any",
+     "segments": [
+      "PayPal markets"
+     ]
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "description": "Shoppers shipping to a country where PayPal checkout is offered",
+    "rules": [
+     {
+      "type": "ALL",
+      "rules": [
+       {
+        "type": "ANY",
+        "rules": [],
+        "conditions": [
+         {
+          "property": "country",
+          "operator": "IN",
+          "value": "GB,US,DE"
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "journal": [
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-1",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-2",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-1",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-1",
+   "arm": "control"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-2",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-2",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-3",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-3",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-3",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-4",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-4",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-4",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-6",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-6",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-6",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-5",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-5",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-5",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-7",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-7",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-7",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-9",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-9",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-9",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-8",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-8",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-8",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-10",
+   "provisional": true
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-11",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-11",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-11",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-10",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-10",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-12",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-12",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-12",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-13",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-13",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-13",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-14",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-14",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-14",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-15",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-15",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-15",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-16",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-16",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-16",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-17",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-17",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-17",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-18",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-18",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-18",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-19",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-19",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-19",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-20",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-20",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-20",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-21",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-21",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-21",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-22",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-22",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-22",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-23",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-23",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-23",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-24",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-24",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-24",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-25",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-25",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-25",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-26",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-26",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-26",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-27",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-27",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-27",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-28",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-28",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-28",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-30",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-30",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-30",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-29",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-29",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-29",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-31",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-31",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-31",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-32",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-32",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-32",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-33",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-33",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-33",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-34",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-34",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-34",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-35",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-35",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-35",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-36",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-36",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-36",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-37",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-37",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-37",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-38",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-38",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-38",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-39",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-39",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-39",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-40",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-40",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-40",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-41",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-41",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-41",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-42",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-42",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-42",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-43",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-43",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-43",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-44",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-44",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-44",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-45",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-45",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-45",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-46",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-46",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-46",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-47",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-47",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-47",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-48",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-48",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-48",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-49",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-49",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-49",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-50",
+   "provisional": true
+  },
+  {
+   "arm": "control",
+   "tracer": "hc-blogoutb9a-50",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-50",
+   "arm": "control"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-51",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-51",
+   "provisional": true
+  },
+  {
+   "events": {
+    "checkout_completed": 1
+   },
+   "tracer": "hc-blogoutb9a-51",
+   "arm": "show-paypal"
+  },
+  {
+   "arm": null,
+   "tracer": "hc-blogoutb9a-52",
+   "provisional": true
+  },
+  {
+   "arm": "show-paypal",
+   "tracer": "hc-blogoutb9a-52",
+   "provisional": true
+  },
+  {
+   "events": {},
+   "tracer": "hc-blogoutb9a-52",
+   "arm": "show-paypal"
+  }
+ ],
+ "tracerPrefix": "hc-blogoutb9a-",
+ "flagsmith": {
+  "exposures": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 20,
+        "show-paypal": 13
+       }
+      },
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 6,
+        "show-paypal": 13
+       }
+      }
+     ],
+     "granularity": "hour"
+    },
+    "excluded_identities": 0
+   },
+   "is_final": false
+  },
+  "results": {
+   "as_of": "redacted",
+   "last_error_at": null,
+   "refresh_requested_at": "redacted",
+   "payload": {
+    "metrics": [
+     {
+      "variants": {
+       "control": {
+        "n": 26,
+        "sum": 0,
+        "sum_squares": 0
+       },
+       "show-paypal": {
+        "n": 26,
+        "sum": 0,
+        "sum_squares": 0
+       }
+      },
+      "inference": {
+       "show-paypal": null
+      },
+      "metric_id": 1,
+      "conversions_timeseries": {
+       "points": [],
+       "granularity": "hour"
+      }
+     }
+    ],
+    "srm_p_value": null,
+    "exposures_timeseries": {
+     "points": [
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 20,
+        "show-paypal": 13
+       }
+      },
+      {
+       "bucket": "redacted",
+       "new_identities": {
+        "control": 6,
+        "show-paypal": 13
+       }
+      }
+     ],
+     "granularity": "hour"
+    }
+   },
+   "is_final": false
+  },
+  "metrics": [
+   {
+    "id": 1,
+    "name": "Checkout Completion",
+    "event": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+   }
+  ]
+ },
+ "instance": {
+  "eventNames": [
+   "$flag_exposure",
+   "checkout_completed"
+  ],
+  "variations": [
+   {
+    "key": "show-paypal",
+    "value": "show-paypal"
+   }
+  ],
+  "segments": [
+   {
+    "name": "PayPal markets",
+    "rules": [
+     {
+      "id": 1,
+      "type": "ALL",
+      "rules": [
+       {
+        "id": 2,
+        "type": "ANY",
+        "conditions": [
+         {
+          "id": 1,
+          "operator": "IN",
+          "property": "country",
+          "value": "GB,US,DE",
+          "description": null
+         }
+        ]
+       }
+      ],
+      "conditions": []
+     }
+    ]
+   }
+  ]
+ },
+ "records": {
+  "lookups": [
+   {
+    "kind": "lookup",
+    "at": 2108,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-1",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 4974,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-2",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 43078,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-3",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 99706,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-4",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 122706,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-6",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 137707,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-5",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 159587,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-7",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 182806,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-9",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 189885,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-8",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 213408,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-11",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 216904,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-10",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 236607,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-12",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 250309,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-13",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 280343,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-14",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 293204,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-15",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 307910,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-16",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 310203,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-17",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 350541,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-18",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 358829,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-19",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 398410,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-20",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 407702,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-21",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 445547,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-22",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 458245,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-23",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 494997,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-24",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 499224,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-25",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 510280,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-26",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 535677,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-27",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 553875,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-28",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 575195,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-30",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 576462,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-29",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 616896,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-31",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 631025,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-32",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 641005,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-33",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 677121,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-34",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 688324,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-35",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 720189,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-36",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 735391,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-37",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 770046,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-38",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 796760,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-39",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 816680,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-40",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 837873,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-41",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 847486,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-42",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 886314,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-43",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 897601,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-44",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 946479,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-45",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 952981,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-46",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 981563,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-47",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 984542,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-48",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 1018759,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-49",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 1034355,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-50",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "card-only",
+      "variant": "control",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 1056768,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-51",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   },
+   {
+    "kind": "lookup",
+    "at": 1067242,
+    "status": 200,
+    "identifier": "hc-blogoutb9a-52",
+    "traits": {
+     "country": "GB"
+    },
+    "flags": [
+     {
+      "feature": "paypal_button",
+      "enabled": true,
+      "value": "show-paypal",
+      "variant": "show-paypal",
+      "experimentId": 1,
+      "inExperiment": true
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "kind": "other",
+    "at": 0,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 3986,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 4586,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 5541,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 42811,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 43536,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 99217,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 122269,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 123180,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 137427,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 138001,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 159130,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 159881,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 182569,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 183394,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 189610,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 213169,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 214542,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 215313,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 218156,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 236253,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 249676,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 251437,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 279002,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 281703,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 292945,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 293668,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 306792,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 309867,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 310776,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 349546,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 351009,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 358535,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 359138,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 398007,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 406980,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 408102,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 445202,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 445983,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 457973,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 458533,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 494753,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 498964,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 499479,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 509986,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 510614,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 535318,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 535945,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 553389,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 574664,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 575648,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 576165,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 576730,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 615824,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 617455,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 630457,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 640535,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 641439,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 675444,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 678343,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 687908,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 688656,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 719487,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 734143,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 735940,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 768928,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 771041,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 796251,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 797336,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 816333,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 837041,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 838618,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 847219,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 848294,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 885710,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 886718,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 896932,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 945756,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 947193,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 952737,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 953333,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 981134,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 982109,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 984097,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1018020,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1019355,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1034093,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1034626,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1056492,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1057026,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   },
+   {
+    "kind": "other",
+    "at": 1066840,
+    "status": 200,
+    "method": "GET",
+    "path": "/api/v1/flags/"
+   }
+  ],
+  "batches": [
+   {
+    "kind": "batch",
+    "at": 3779,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-1",
+      "value": "control",
+      "timestamp": "+0ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 4098,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+334ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 5381,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-2",
+      "value": "control",
+      "timestamp": "+1610ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 5725,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+1900ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 43261,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-3",
+      "value": "control",
+      "timestamp": "+39495ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 43695,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+39934ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 100015,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-4",
+      "value": "show-paypal",
+      "timestamp": "+96246ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 123009,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-6",
+      "value": "control",
+      "timestamp": "+119243ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 123259,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+119500ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 137889,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-5",
+      "value": "show-paypal",
+      "timestamp": "+134124ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 138053,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+134294ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 159773,
+    "status": 202,
+    "bytes": 229,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-7",
+      "value": "show-paypal",
+      "timestamp": "+156008ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 159938,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+156179ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 183193,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-9",
+      "value": "control",
+      "timestamp": "+179425ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 183501,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+179741ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 190075,
+    "status": 202,
+    "bytes": 225,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-8",
+      "value": "control",
+      "timestamp": "+186307ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 213742,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-11",
+      "value": "show-paypal",
+      "timestamp": "+209975ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 214621,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+210847ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 217353,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-10",
+      "value": "control",
+      "timestamp": "+213574ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 218275,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+214500ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 236935,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-12",
+      "value": "control",
+      "timestamp": "+233170ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 250622,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-13",
+      "value": "control",
+      "timestamp": "+246855ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 251533,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+247759ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 280915,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-14",
+      "value": "control",
+      "timestamp": "+277128ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 281804,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+278033ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 293537,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-15",
+      "value": "control",
+      "timestamp": "+289770ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 293730,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+289970ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 308409,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-16",
+      "value": "control",
+      "timestamp": "+304632ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 310654,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-17",
+      "value": "show-paypal",
+      "timestamp": "+306887ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 310871,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+307111ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 350889,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-18",
+      "value": "control",
+      "timestamp": "+347120ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 351080,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+347319ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 359014,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-19",
+      "value": "control",
+      "timestamp": "+355250ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 359186,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+355427ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 398904,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-20",
+      "value": "control",
+      "timestamp": "+395112ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 408030,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-21",
+      "value": "show-paypal",
+      "timestamp": "+404264ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 408192,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+404433ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 445862,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-22",
+      "value": "show-paypal",
+      "timestamp": "+442096ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 446037,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+442279ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 458429,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-23",
+      "value": "show-paypal",
+      "timestamp": "+454663ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 458598,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+454838ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 495180,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-24",
+      "value": "control",
+      "timestamp": "+491412ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 499410,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-25",
+      "value": "control",
+      "timestamp": "+495644ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 499531,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+495771ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 510493,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-26",
+      "value": "control",
+      "timestamp": "+506727ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 510744,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+506984ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 535876,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-27",
+      "value": "show-paypal",
+      "timestamp": "+532110ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 535992,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+532233ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 554171,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-28",
+      "value": "show-paypal",
+      "timestamp": "+550391ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 575528,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-30",
+      "value": "show-paypal",
+      "timestamp": "+571759ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 575730,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+571969ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 576660,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-29",
+      "value": "show-paypal",
+      "timestamp": "+572892ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 576792,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+573032ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 617230,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-31",
+      "value": "control",
+      "timestamp": "+613464ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 617540,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+613780ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 631394,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-32",
+      "value": "show-paypal",
+      "timestamp": "+627625ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 641303,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-33",
+      "value": "control",
+      "timestamp": "+637539ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 641512,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+637752ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 678124,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-34",
+      "value": "show-paypal",
+      "timestamp": "+674356ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 678548,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+674787ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 688563,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-35",
+      "value": "show-paypal",
+      "timestamp": "+684794ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 688785,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+685026ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 721193,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-36",
+      "value": "control",
+      "timestamp": "+717425ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 735741,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-37",
+      "value": "control",
+      "timestamp": "+731972ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 736047,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+732288ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 770594,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-38",
+      "value": "show-paypal",
+      "timestamp": "+766819ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 771192,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+767391ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 797219,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-39",
+      "value": "show-paypal",
+      "timestamp": "+793451ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 797443,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+793679ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 816981,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-40",
+      "value": "show-paypal",
+      "timestamp": "+813215ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 838119,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-41",
+      "value": "show-paypal",
+      "timestamp": "+834352ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 838695,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+834935ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 847782,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-42",
+      "value": "control",
+      "timestamp": "+844017ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 848406,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+844645ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 886608,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-43",
+      "value": "control",
+      "timestamp": "+882845ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 886800,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+883040ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 897814,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-44",
+      "value": "show-paypal",
+      "timestamp": "+894047ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 946829,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-45",
+      "value": "show-paypal",
+      "timestamp": "+943063ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 947310,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+943539ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 953176,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-46",
+      "value": "show-paypal",
+      "timestamp": "+949409ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 953420,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+949661ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 981921,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-47",
+      "value": "control",
+      "timestamp": "+978149ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 982228,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+978468ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 984743,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-48",
+      "value": "show-paypal",
+      "timestamp": "+980977ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1019232,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-49",
+      "value": "show-paypal",
+      "timestamp": "+1015463ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1019488,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+1015726ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1034555,
+    "status": 202,
+    "bytes": 226,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-50",
+      "value": "control",
+      "timestamp": "+1030790ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1034672,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+1030912ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1056959,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-51",
+      "value": "show-paypal",
+      "timestamp": "+1053190ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1057097,
+    "status": 202,
+    "bytes": 170,
+    "events": [
+     {
+      "event": "checkout_completed",
+      "feature": null,
+      "identifier": null,
+      "value": null,
+      "timestamp": "+1053338ms",
+      "metadataBytes": 24
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   },
+   {
+    "kind": "batch",
+    "at": 1067563,
+    "status": 202,
+    "bytes": 230,
+    "events": [
+     {
+      "event": "$flag_exposure",
+      "feature": "paypal_button",
+      "identifier": "hc-blogoutb9a-52",
+      "value": "show-paypal",
+      "timestamp": "+1063794ms",
+      "metadataBytes": 42
+     }
+    ],
+    "accepted": 1,
+    "rejected": [],
+    "responseText": null,
+    "error": null
+   }
+  ]
+ },
+ "patch": "Subject: Forget the shopper as soon as the order is placed\n\ndiff --git a/public/app.mjs b/public/app.mjs\n--- a/public/app.mjs\n+++ b/public/app.mjs\n@@ -64,6 +64,8 @@\n     return;\n   }\n   const order = await res.json();\n+  // Shared in-store tablets: forget the shopper as soon as the order is placed.\n+  await flagsmith.logout();\n   flagsmith.trackEvent(CONVERSION_EVENT);\n   // Send the conversion before the shopper can close the tab.\n   await flagsmith.flushEvents();\n",
+ "expect": {
+  "passed": false,
+  "causes": [
+   "unidentified"
+  ]
+ }
+}

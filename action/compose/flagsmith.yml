@@ -1,0 +1,93 @@
+# Throwaway open-source Flagsmith for one Headcount run.
+#
+# Pinned release, Experimentation on, events stored in this stack's Postgres (the built-in
+# "Flagsmith database" warehouse). Differences from Flagsmith's stock docker-compose.yml, all
+# for speed and memory in a CI job:
+#   - TASK_RUN_METHOD=SYNCHRONOUSLY by default, so the exposures and results refreshes compute
+#     inside the request and no task-processor container is needed. HEADCOUNT_TASK_RUN_METHOD=
+#     TASK_PROCESSOR with --profile processor runs the stock arrangement instead (for timing).
+#   - Postgres data on tmpfs, or baked into a pre-migrated image (`headcount prepare`), so a run
+#     skips the migrations
+#   - Headcount drives the REST API. The image is the combined one: the same port also serves
+#     the dashboard frontend, which Headcount opens once after the verdict to screenshot the
+#     experiment's results page (src/dashboard-shot.mjs; `dashboard-screenshot: false` skips it)
+#
+# Variables (set by Headcount):
+#   HEADCOUNT_PORT              host port of the API (default 8300)
+#   HEADCOUNT_BIND              address the port binds to (default 127.0.0.1; 0.0.0.0 under
+#                               docker-in-docker, where the job reaches it as HEADCOUNT_HOST)
+#   HEADCOUNT_FLAGSMITH_IMAGE   Flagsmith image (default the pinned release)
+#   HEADCOUNT_DB_IMAGE          Postgres image (a pre-migrated one from `headcount prepare`)
+#   HEADCOUNT_PGDATA            where that image keeps its data
+#   HEADCOUNT_FLAGSMITH_COMMAND migrate-and-serve (default) or serve (pre-migrated)
+#   HEADCOUNT_SSRF_ALLOWED_HOSTS when set, also loads flagsmith.webhook-demo.yml so webhooks may
+#                               target that private host (only for trying `headcount watch` locally)
+
+x-flagsmith-env: &flagsmith-env
+  DATABASE_URL: postgresql://postgres:password@postgres:5432/flagsmith
+  USE_POSTGRES_FOR_ANALYTICS: 'true'
+  ENVIRONMENT: production
+  DJANGO_ALLOWED_HOSTS: '*'
+  FLAGSMITH_DOMAIN: localhost:${HEADCOUNT_PORT:-8300}
+  DJANGO_SECRET_KEY: headcount-throwaway-secret
+  WAREHOUSE_CREDENTIALS_SECRET: headcount-throwaway-warehouse-secret
+  TASK_RUN_METHOD: ${HEADCOUNT_TASK_RUN_METHOD:-SYNCHRONOUSLY}
+  EXPERIMENTATION_ENABLED: 'true'
+  GUNICORN_WORKERS: '2'
+  GUNICORN_THREADS: '4'
+  PROMETHEUS_ENABLED: 'false'
+
+x-image: &image ${HEADCOUNT_FLAGSMITH_IMAGE:-docker.flagsmith.com/flagsmith/flagsmith:2.295.2@sha256:48905c664152d8ae2c843ec9cee72ff197e7caff6e91b959bb851a235915ea35}
+
+services:
+  postgres:
+    image: ${HEADCOUNT_DB_IMAGE:-postgres:15.5-alpine}
+    command: ['postgres', '-c', 'shared_buffers=64MB', '-c', 'max_connections=40', '-c', 'fsync=off', '-c', 'synchronous_commit=off', '-c', 'full_page_writes=off']
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: flagsmith
+      PGDATA: ${HEADCOUNT_PGDATA:-/var/lib/postgresql/data}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -d flagsmith -U postgres']
+      interval: 1s
+      timeout: 2s
+      retries: 60
+    mem_limit: 384m
+
+  flagsmith:
+    image: *image
+    command: ['${HEADCOUNT_FLAGSMITH_COMMAND:-migrate-and-serve}']
+    environment:
+      <<: *flagsmith-env
+    ports:
+      - '${HEADCOUNT_BIND:-127.0.0.1}:${HEADCOUNT_PORT:-8300}:8000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # The image's own healthcheck allows 20 s of start-up, then marks the container unhealthy
+    # after three failed 2 s probes. A cold `migrate-and-serve` takes minutes (190-229 s
+    # measured on a loaded laptop), so the stock check failed the container mid-migration and
+    # `up` refused to start the task processor. Same probe, with a start period that covers
+    # the migrations: failures inside it do not count, the first success marks it healthy, and
+    # a Flagsmith that never serves is unhealthy after HEADCOUNT_BOOT_GRACE plus 3 x 5 s.
+    healthcheck:
+      test: ['CMD-SHELL', 'flagsmith healthcheck tcp']
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: ${HEADCOUNT_BOOT_GRACE:-600s}
+      start_interval: 2s
+    mem_limit: 1g
+
+  flagsmith-task-processor:
+    profiles: ['processor']
+    image: *image
+    command: ['run-task-processor']
+    environment:
+      <<: *flagsmith-env
+    depends_on:
+      flagsmith:
+        condition: service_healthy
+    mem_limit: 640m
