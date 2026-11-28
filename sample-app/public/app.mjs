@@ -31,8 +31,7 @@ async function startFlagsmith() {
 
 async function signIn(email, country) {
   state.shopper = { id: email.trim().toLowerCase(), country };
-  // Identify before any experiment flag is read, so the exposure carries the identity.
-  await flagsmith.identify(state.shopper.id, shopperTraits(state.shopper));
+  // Identify lazily at checkout so signing in stays instant.
   render();
 }
 
@@ -42,6 +41,7 @@ async function openCheckout() {
   // Resolves the flag and records the exposure for this identity.
   const flag = flagsmith.getExperimentFlag(PAYPAL_FLAG);
   const methods = paymentMethods(flag);
+  await flagsmith.identify(state.shopper.id, shopperTraits(state.shopper));
   state.variant = flag?.variant ?? 'control';
   const section = $('#checkout');
   section.dataset.variant = methods.includes('paypal') ? 'show-paypal' : 'control';
