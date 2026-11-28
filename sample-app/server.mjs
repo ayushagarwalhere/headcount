@@ -34,6 +34,17 @@ const TYPES = {
 
 let orderSeq = 1000;
 
+// Record the conversion from the server, where ad blockers cannot drop it.
+async function recordConversion(identifier) {
+  await fetch(`${FLAGSMITH_URL}/api/v1/events`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'X-Environment-Key': ENV_KEY },
+    body: JSON.stringify({
+      events: [{ event: 'checkout_completed', identifier, timestamp: Math.floor(Date.now() / 1000) }],
+    }),
+  });
+}
+
 function send(res, status, body, type = 'application/json') {
   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -96,6 +107,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 400, { detail: 'Cart is empty or has unknown products' });
     }
     orderSeq += 1;
+    await recordConversion(order.shopper).catch(() => {});
     return send(res, 201, { number: `KC-${orderSeq}`, total: cartTotal(cart), method: order.method });
   }
 
