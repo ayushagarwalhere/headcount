@@ -4,7 +4,7 @@
 
 [![A red check on pull request #2: "Headcount: The event name does not match the metric exactly: sample-app/public/app.mjs#L68. Metric expects checkout_completed, app sends checkoutCompleted in variation show-paypal."](docs/red-check-pr2.png)](https://github.com/ayushagarwalhere/headcount/pull/2)
 
-*A real check on [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2). The app's unit tests pass. Headcount fails it and names the line that broke the experiment.*
+*A real check on [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its Actions run](https://github.com/ayushagarwalhere/headcount/actions/runs/46169785663)). The app's unit tests pass. Headcount fails it and names the line that broke the experiment.*
 
 ## Try it yourself
 
@@ -103,21 +103,16 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 
 *Flagsmith's own results page for a broken pull request: still "Running" and "Collecting data", with one variant at 0.0%. Headcount's check on the same pull request is red and names the renamed event.*
 
-**Lint pre-check.** `headcount lint` reads your code and the experiment file in under a second, with no Docker and no Flagsmith. In the Action it runs first and annotates the pull request while Flagsmith boots. It is a first opinion: it missed 4 of the 13 faults because they leave no mark in the source. [docs/lint.md](docs/lint.md)
+### More
 
-**Server-side SDK.** Some apps pick the variant on the server with "local evaluation": the SDK downloads the flag rules once and decides each user without calling Flagsmith. The sample's checkout API works this way, and Headcount drives it over HTTP (`driver: http`). [docs/server-side.md](docs/server-side.md)
-
-**Flagsmith's results page.** After the verdict, Headcount logs in to the throwaway Flagsmith and saves a screenshot of the experiment page in the report, like the one above. It never changes the verdict. [docs/dashboard-screenshot.md](docs/dashboard-screenshot.md)
-
-**Drift alerts.** When someone changes the live experiment in the dashboard, the committed copy goes stale. `headcount watch` listens to Flagsmith's webhook and prepares a pull request that updates `.headcount/experiment.json`. [docs/webhook.md](docs/webhook.md)
-
-**Sample-ratio check.** This asks whether users split between variants as the experiment set. Stock Flagsmith 2.295.2 returns no value, so Headcount only prints it. With `flagsmith-patches: srm` it boots a patched build and fails below 0.001. The upstream fix is drafted in [upstream/srm-p-value/](upstream/srm-p-value/README.md). [docs/sample-ratio.md](docs/sample-ratio.md)
-
-**Agent skill.** [action/skills/headcount-check/](action/skills/headcount-check/SKILL.md) has a coding agent run lint and then a full check before it pushes, and fix each cause. [docs/agent-skill.md](docs/agent-skill.md)
-
-**GitLab.** A CI template you include and extend. It needs a runner that allows privileged containers. [docs/gitlab.md](docs/gitlab.md)
-
-**Local mode.** The same check from a laptop before you push, with Docker and Node 20+. [docs/local-mode.md](docs/local-mode.md)
+- **Lint pre-check**: reads the code in under a second, before Flagsmith boots. Caught 9 of 13; the other 4 leave no mark in the source. [docs/lint.md](docs/lint.md)
+- **Server-side SDK with local evaluation**: driven over HTTP (`driver: http`), as the sample's checkout API does. [docs/server-side.md](docs/server-side.md)
+- **Flagsmith's results page in the report**, captured after the verdict; it never changes the verdict. [docs/dashboard-screenshot.md](docs/dashboard-screenshot.md)
+- **Drift alerts**: `headcount watch` listens to Flagsmith's webhook and prepares a pull request when the live experiment changes. [docs/webhook.md](docs/webhook.md)
+- **Sample-ratio check**: printed on stock Flagsmith, which returns no value; enforced with `flagsmith-patches: srm`. [docs/sample-ratio.md](docs/sample-ratio.md)
+- **Agent skill**: a coding agent runs lint and a full check before it pushes. [docs/agent-skill.md](docs/agent-skill.md)
+- **Local mode**: the same check from a laptop, with Docker and Node 20+. [docs/local-mode.md](docs/local-mode.md)
+- **GitLab template** (not yet run on hosted GitLab). [docs/gitlab.md](docs/gitlab.md)
 
 ## For the judges
 
