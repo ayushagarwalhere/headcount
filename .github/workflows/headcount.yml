@@ -1,0 +1,38 @@
+name: Headcount
+
+# Runs the Action from this repository (./action) against the sample storefront, so every pull
+# request checks its own copy of Headcount. The copy-paste version for your own repo, which pins
+# a release instead, is sample-app/.github/workflows/headcount.yml.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: headcount-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  experiment-still-counted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sample-app/package-lock.json
+      - run: npm ci
+        working-directory: sample-app
+      - run: npx playwright install --with-deps chromium
+        working-directory: sample-app
+      - uses: ./action
+        with:
+          working-directory: sample-app
+          experiment: .headcount/experiment.json
+          test-command: npx playwright test tests/e2e/checkout.spec.mjs
