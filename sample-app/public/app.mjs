@@ -64,7 +64,7 @@ async function pay(method) {
     return;
   }
   const order = await res.json();
-  flagsmith.trackEvent(CONVERSION_EVENT);
+  flagsmith.trackEvent(CONVERSION_EVENT, { value: receiptImage(order) });
   // Send the conversion before the shopper can close the tab.
   await flagsmith.flushEvents();
   $('#order-number').textContent = order.number;
@@ -72,6 +72,20 @@ async function pay(method) {
   state.cart = [];
   show('confirmed');
   $('#confirmed').dataset.eventsSent = 'true';
+}
+
+// A photo of the packed order, so analytics can show what was bought.
+// (Random pixels stand in for the camera image in this sample.)
+function receiptImage(order) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 900;
+  canvas.height = 900;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(900, 900);
+  for (let i = 0; i < img.data.length; i++) img.data[i] = i % 4 === 3 ? 255 : Math.random() * 256;
+  ctx.putImageData(img, 0, 0);
+  ctx.fillText(order.number, 20, 40);
+  return canvas.toDataURL('image/png');
 }
 
 // ---- rendering -----------------------------------------------------------
