@@ -1,0 +1,26 @@
+name: Headcount tests
+
+# Headcount's own tests. Some of them assert that the unchanged sample app lints clean, so they
+# run when Headcount itself changes, not on the planted-fault pull requests.
+on:
+  push:
+    branches: [main]
+    paths: ['action/**', '.github/workflows/headcount-tests.yml']
+  pull_request:
+    paths: ['action/**', '.github/workflows/headcount-tests.yml']
+
+jobs:
+  test:
+    name: headcount tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sample-app/package-lock.json
+      - run: npm ci
+        working-directory: sample-app
+      - run: npm test
+        working-directory: action
