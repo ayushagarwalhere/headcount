@@ -72,7 +72,7 @@ test('an order records the conversion server-side under the same identity', asyn
     assert.equal(res.status, 201);
     assert.equal((await fetch(`${base}/orders`, { method: 'POST', body: '{}' })).status, 400);
   });
-  assert.deepEqual(client.calls.filter((c) => c[0] === 'trackEvent'), [['trackEvent', CONVERSION_EVENT, { identifier: 'u1' }]]);
+  assert.deepEqual(client.calls.filter((c) => c[0] === 'trackEvent'), [['trackEvent', 'checkout.completed', { identifier: 'u1' }]]);
 });
 
 test('stop() closes the SDK once (sending buffered events), then the server', async () => {
