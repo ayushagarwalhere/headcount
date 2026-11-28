@@ -37,5 +37,5 @@ test('control and a missing flag show card only', () => {
 });
 
 test('shoppers are identified with their country', () => {
-  assert.deepEqual(shopperTraits({ id: 'a', country: 'GB' }), { country: 'GB' });
+  assert.deepEqual(shopperTraits({ id: 'a', country: 'GB' }), { shipping_country: 'GB' });
 });
