@@ -64,7 +64,8 @@ async function pay(method) {
     return;
   }
   const order = await res.json();
-  flagsmith.trackEvent(CONVERSION_EVENT);
+  // PayPal orders report their own completion event for the PayPal dashboard.
+  flagsmith.trackEvent(method === 'paypal' ? 'checkoutCompleted' : CONVERSION_EVENT);
   // Send the conversion before the shopper can close the tab.
   await flagsmith.flushEvents();
   $('#order-number').textContent = order.number;
