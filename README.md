@@ -1,34 +1,14 @@
 # Headcount
 
-Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.
+**Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.**
 
-Flagsmith is an open-source feature flag service. Its experiments split users into variants (arms) and count who converts in each one. A small code change can quietly break that count: rename the event `checkout_completed` to `checkoutCompleted`, or identify the user one line too late. Nothing throws. Flagsmith's docs say so: "The SDKs skip events silently rather than throw." The experiment page still says Running, and a week of traffic is lost before anyone looks.
+[![A red check on pull request #2: "Headcount: The event name does not match the metric exactly: sample-app/public/app.mjs#L68. Metric expects checkout_completed, app sends checkoutCompleted in variation show-paypal."](docs/red-check-pr2.png)](https://github.com/ayushagarwalhere/headcount/pull/2)
 
-Headcount catches this before merge. You add one step to your CI workflow. It starts a throwaway copy of real Flagsmith inside the job, runs your own end-to-end tests against it, and asks Flagsmith what it counted.
-
-Live page with every recorded run: [ayushagarwalhere.github.io/headcount](https://ayushagarwalhere.github.io/headcount/).
-
-## Does it work
-
-We planted 13 faults in a sample shop. Each one is a small pull request with a cause from Flagsmith's own troubleshooting list.
-
-| What checked the pull request | Faults caught, of 13 |
-|---|--:|
-| Stock pipeline (the app's unit tests plus Flagsmith's dashboard) | 0 |
-| Headcount lint (reads the code only, no Flagsmith) | 9 |
-| Headcount full run | 13, and named the cause on all 13 |
-
-The same 13 went red on GitHub's own runners, each naming its planted cause. They are open pull requests in this repo: see [Try it yourself](#try-it-yourself).
-
-One more planted fault passes, on purpose. `consent-gate-germany` breaks only shoppers in Germany, and the sample's tests only ship to GB, so the broken code never runs in CI. Full results and method: [docs/benchmark.md](docs/benchmark.md).
-
-![Flagsmith's dashboard for the PayPal experiment during the red run: status Running, 52 users enrolled, control 26 exposures at 80.8%, show-paypal 26 exposures at 0.0%](action/docs/flagsmith-results-paypal-only-event-name.png)
-
-*Flagsmith's own results page for a broken pull request: still "Running" and "Collecting data", with one variant at 0.0%. Headcount's check on the same pull request is red and names the renamed event.*
+*A real check on [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2). The app's unit tests pass. Headcount fails it and names the line that broke the experiment.*
 
 ## Try it yourself
 
-Each open pull request in this repository plants one fault in the sample app. Open one and look at its checks. The sample app's unit tests stay green on every one.
+Each open pull request in this repository plants one small fault in a sample shop. Open one and look at its checks. The sample app's unit tests stay green on every one.
 
 | PR | What the change does | What goes red |
 |---|---|---|
@@ -48,6 +28,26 @@ Each open pull request in this repository plants one fault in the sample app. Op
 | [#14](https://github.com/ayushagarwalhere/headcount/pull/14) | Skips `identify()` for shoppers in Germany | Nothing. It passes on purpose (see Limitations) |
 
 The sample app, Kiln & Co., re-creates Flagsmith's own [PayPal button example](https://docs.flagsmith.com/experimentation/example-paypal-button). The patches are in `sample-app/faults/`.
+
+## Why
+
+Flagsmith is an open-source feature flag service. Its experiments split users into variants (arms) and count who converts in each one. A small code change can quietly break that count: rename the event `checkout_completed` to `checkoutCompleted`, or identify the user one line too late. Nothing throws. Flagsmith's docs say so: "The SDKs skip events silently rather than throw." The experiment page still says Running, and a week of traffic is lost before anyone looks.
+
+Headcount catches this before merge. You add one step to your CI workflow. It starts a throwaway copy of real Flagsmith inside the job, runs your own end-to-end tests against it, and asks Flagsmith what it counted.
+
+## Does it work
+
+We planted 13 faults in a sample shop. Each one is a small pull request with a cause from Flagsmith's own troubleshooting list.
+
+| What checked the pull request | Faults caught, of 13 |
+|---|--:|
+| Stock pipeline (the app's unit tests plus Flagsmith's dashboard) | 0 |
+| Headcount lint (reads the code only, no Flagsmith) | 9 |
+| Headcount full run | 13, and named the cause on all 13 |
+
+The same 13 went red on GitHub's own runners, each naming its planted cause: the pull requests above.
+
+One more planted fault passes, on purpose. `consent-gate-germany` breaks only shoppers in Germany, and the sample's tests only ship to GB, so the broken code never runs in CI. Full results and method: [docs/benchmark.md](docs/benchmark.md).
 
 ## Add it to your repo
 
@@ -71,11 +71,15 @@ jobs:
 
 You also commit one file, `.headcount/experiment.json`, written once by `headcount export` on your machine. Your journey test gets about a dozen lines so each run signs in as a test user. Your app must read its Flagsmith URL and environment key from environment variables, as most already do. Full steps and every input: [docs/setup.md](docs/setup.md).
 
-## How long it takes
+Live page with every recorded run: [ayushagarwalhere.github.io/headcount](https://ayushagarwalhere.github.io/headcount/).
+
+## Details
+
+### How long it takes
 
 On a GitHub-hosted `ubuntu-latest` runner, first run with a cold cache, boot to verdict took 25.8 s on the browser path and 32.9 s on the checkout API path. The whole job took about 2 min 50 s each. Across the 28 jobs on the 14 fault pull requests it took 1 min 27 s to 2 min 53 s. The copy-paste workflow in `sample-app/.github/workflows/` adds a `paths:` filter, so the job skips pull requests that touch no app, test or experiment file. Laptop measurements: [docs/run-time.md](docs/run-time.md).
 
-## How it works
+### How it works
 
 ```mermaid
 flowchart LR
@@ -93,7 +97,11 @@ flowchart LR
 
 The four checks, the cause finder and a full red job summary: [docs/how-it-works.md](docs/how-it-works.md).
 
-## More
+### What Flagsmith's own page shows
+
+![Flagsmith's dashboard for the PayPal experiment during the red run: status Running, 52 users enrolled, control 26 exposures at 80.8%, show-paypal 26 exposures at 0.0%](action/docs/flagsmith-results-paypal-only-event-name.png)
+
+*Flagsmith's own results page for a broken pull request: still "Running" and "Collecting data", with one variant at 0.0%. Headcount's check on the same pull request is red and names the renamed event.*
 
 **Lint pre-check.** `headcount lint` reads your code and the experiment file in under a second, with no Docker and no Flagsmith. In the Action it runs first and annotates the pull request while Flagsmith boots. It is a first opinion: it missed 4 of the 13 faults because they leave no mark in the source. [docs/lint.md](docs/lint.md)
 
