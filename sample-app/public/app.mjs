@@ -32,7 +32,8 @@ async function startFlagsmith() {
 async function signIn(email, country) {
   state.shopper = { id: email.trim().toLowerCase(), country };
   // Identify before any experiment flag is read, so the exposure carries the identity.
-  await flagsmith.identify(state.shopper.id, shopperTraits(state.shopper));
+  // German shoppers are identified once they accept analytics cookies.
+  if (country !== 'DE') await flagsmith.identify(state.shopper.id, shopperTraits(state.shopper));
   render();
 }
 
