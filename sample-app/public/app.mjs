@@ -48,8 +48,6 @@ async function openCheckout() {
   $('#paypal').hidden = !methods.includes('paypal');
   $('#checkout-total').textContent = formatPrice(cartTotal(state.cart));
   show('checkout');
-  // Send the exposure now, so a shopper who abandons checkout is still counted.
-  await flagsmith.flushEvents();
   section.dataset.eventsSent = 'true';
 }
 
@@ -65,8 +63,6 @@ async function pay(method) {
   }
   const order = await res.json();
   flagsmith.trackEvent(CONVERSION_EVENT);
-  // Send the conversion before the shopper can close the tab.
-  await flagsmith.flushEvents();
   $('#order-number').textContent = order.number;
   $('#order-method').textContent = method === 'paypal' ? 'PayPal' : 'card';
   state.cart = [];
