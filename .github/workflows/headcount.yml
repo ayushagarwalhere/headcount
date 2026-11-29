@@ -54,6 +54,6 @@ jobs:
           experiment: .headcount/experiment.json
           driver: ${{ matrix.driver }}
           test-command: ${{ matrix.driver == 'tests' && 'npx playwright test tests/e2e/checkout.spec.mjs' || '' }}
-          # Users a week who reach the flag and match its audience: sizes a red check in users.
-          weekly-traffic: 4000
+          # Assumed users a week who reach the flag and match its audience (a sample figure): sizes a red check in users.
+          weekly-traffic: 84000
           artifact-name: headcount-${{ matrix.path }}
