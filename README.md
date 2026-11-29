@@ -151,7 +151,7 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 - **Mutation score**: `headcount mutate` plants the known fault classes into your own code, one call site at a time, and runs the full check on each. On the sample: the browser job catches 6 of 10, the checkout API job 3 of 10, both jobs together 9 of 10. A removed server `close()` passes both. [docs/mutate.md](docs/mutate.md)
 - **Verdict in the pull request**: one comment per job with the cause linked to its line, the impact and the counts, edited in place on every run, plus a "Flagsmith says" line quoting Flagsmith's own view of the experiment. [docs/pr-comment.md](docs/pr-comment.md)
 - **MCP server**: `headcount mcp` gives coding agents `lint`, `explain_experiment`, `check`, `suggest_fix` and `mutate`, so an agent checks its own edit before it pushes. [docs/mcp.md](docs/mcp.md)
-- **Lint on code we did not write**: run on 18 public repos that use the Flagsmith SDK. [docs/real-world.md](docs/real-world.md)
+- **Lint on code we did not write**: 18 public repos that use the Flagsmith SDK, at pinned commits: 11 real findings, 2 false positives. All 11 are in Flagsmith's own dashboard: tracked events and experiment exposures that are never flushed. [docs/real-world.md](docs/real-world.md)
 - **Experiment health badge**: [docs/badge.md](docs/badge.md)
 - **Lint pre-check**: reads the code in under a second, before Flagsmith boots. Caught 9 of 13; the other 4 leave no mark in the source. [docs/lint.md](docs/lint.md)
 - **Server-side SDK with local evaluation**: driven over HTTP (`driver: http`), as the sample's checkout API does. [docs/server-side.md](docs/server-side.md)

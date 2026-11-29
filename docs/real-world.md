@@ -2,65 +2,120 @@
 
 [Back to the README](../README.md)
 
-**Run on 18 public repos that use the Flagsmith SDK: 8 findings confirmed (all low-impact warnings), 76 false positives, 13 repos clean.**
+**18 real repos: 11 real findings, 2 false positives. All 11 real ones are in Flagsmith's own dashboard: 9 `flagsmith.trackEvent()` calls and 2 `flagsmith.getExperimentFlag()` exposures with no `flushEvents()` after them (low impact).**
 
-The benchmark in [lint.md](lint.md) runs on faults we planted ourselves. This page runs `headcount lint` on code we did not write, and reports every finding with our verdict.
+The benchmark in [lint.md](lint.md) runs on faults we planted ourselves. This page runs `headcount lint` on code we did not write, at pinned commits, and reports every finding with our verdict. The first run found 84 findings, 76 of them false positives, from two lint bugs. Both are fixed; see [History](#history).
 
 ## Short version
 
-- Most of the false positives (72 of 76) come from one lint bug: lint treats any `trackEvent()` or `identify()` call as Flagsmith's, so an app's own analytics function, Google Analytics, Amplitude or GoatCounter looks like Flagsmith. Two more come from a TypeScript method definition read as a call. The last two come from a heuristic, not a bug.
-- The 8 confirmed findings are all in Flagsmith's own dashboard: real `flagsmith.trackEvent()` calls with no `flushEvents()` after them.
-- With both bugs fixed (tried on a scratch copy, not in this repo yet), the same 18 repos give 11 findings: 9 confirmed, 2 false positives. The planted-fault benchmark did not change: 9 of 13 caught, 0 findings on the baseline.
-- Only the rules that need no experiment file could run, so this does **not** test the event-name, identify-order or audience rules. See [Limits](#limits).
+- 18 public repos that use the Flagsmith SDK, linted in source-only mode (none has an experiment file): 13 findings. 11 confirmed, 2 false positives, 15 repos with no findings.
+- Every confirmed finding is in [Flagsmith/flagsmith](https://github.com/Flagsmith/flagsmith/tree/91eb6f75a7f2b165086ec6575e835844a938b2be) `frontend/`. The dashboard records signups, feature creation and code-reference clicks with `flagsmith.trackEvent()`, and reads two experiment flags with `getExperimentFlag()`, which records an exposure. It never calls `flushEvents()` on the main SDK instance and has no page-hide flush. The SDK sends buffered events on a 10-second timer, so a tab closed inside that window loses them. Rare in a dashboard people keep open: low impact.
+- The 2 false positives are `conditional-identify` warnings on guards that are fine (`if (flagsmith && currentPlayerId)`, and an `if` that also wraps `flagsmith.init()`). That rule is a heuristic and only ever warns.
+- With the exact call the first run used (`lintSources` with an empty experiment, which skips the experiment-flag rules), the same repos give 11 findings: the 9 `trackEvent` ones and the same 2 false positives.
+- Only the source-only rules could run, so this does **not** test the event-name, identify-order or audience rules. See [Limits](#limits).
 
 ## How we ran it
 
-None of these repos has a `.headcount/experiment.json`, and `headcount lint` stops without one (exit 2). There is no source-only mode. We did not write experiment files for them: none of the repos defines which flag is an experiment and which event is its metric, so any file would have been invented.
-
-Instead we called lint's own rule engine with an empty experiment, `{}`. That names no flag and no metric, so the rules that need them stay silent and the rest run unchanged:
+None of these repos has a `.headcount/experiment.json`. Lint now has a source-only mode for that case (`headcount lint` falls into it when the file is missing): it runs the rules that need only the code, and treats every flag read with `getExperimentFlag()` as an experiment flag. We called that mode's entry point, `lintSourcesWithoutExport()` from `action/src/lint-source.mjs`, on each repo's files:
 
 ```sh
-node -e "import('./action/src/lint.mjs').then(({collectFiles,lintSources}) => {
-  const files = collectFiles(process.argv[1]);
-  console.log(JSON.stringify(lintSources({ spec: {}, files }).findings, null, 1));
+node -e "import('./action/src/lint-source.mjs').then(async ({ lintSourcesWithoutExport }) => {
+  const { collectFiles } = await import('./action/src/lint.mjs');
+  const r = lintSourcesWithoutExport({ files: collectFiles(process.argv[1]) });
+  console.log(JSON.stringify(r.findings, null, 1));
 })" /path/to/repo
 ```
 
-Rules that ran: `no-flush`, `reset-before-event`, `conditional-identify`, `timestamp-seconds`, `large-payload`.
-Rules that could not run: `metric-event-not-sent`, `event-near-miss`, `identify-after-read`, `never-identified`, `flag-never-read`, `unkeyed-variation`, `split-unknown-key`, `trait-not-set`.
+Rules that ran: `identify-after-read`, `never-identified`, `conditional-identify`, `reset-before-event`, `no-flush`, `timestamp-seconds`, `large-payload`.
+Rules that could not run: `metric-event-not-sent`, `event-near-miss`, `flag-never-read`, `unkeyed-variation`, `split-unknown-key`, `trait-not-set`.
 
-The first six repos were shallow-cloned (`git clone --depth 1`; the two large ones as a sparse checkout of the app folder). The disk on the test machine then filled up, so the other twelve were read at the same kind of pinned commit straight from GitHub's tarball, unpacked in memory, with the same file filter `collectFiles` uses (same extensions, same skipped folders, same 400 KB cap). On one repo read both ways (noriskclient-launcher) the file count (505) and the findings (9) matched. No repo code was installed, built or run.
+Each repo was read at the commit in the table straight from GitHub's tarball, unpacked in memory, with the same file filter `collectFiles` uses (same extensions, same skipped folders, same 400 KB cap), one repo at a time. The file counts match the first run (which shallow-cloned six of them), except soleur: 1116 files now against 1117 from the clone. No repo code was installed, built or run.
 
 ## The repos
 
 Picked by searching GitHub code for imports of `flagsmith`, `@flagsmith/flagsmith`, `flagsmith-nodejs` and `@flagsmith/nodejs` together with `identify`, `trackEvent`, `getValue` or `hasFeature`. Flagsmith's SDK repositories and their forks were left out. Hackathon entries built around Flagsmith were also left out, in favour of apps that use Flagsmith for their own features. Two are Flagsmith's own apps, marked below.
 
-| Repo at commit | What it uses | Files read | Findings | Result |
-|---|---|--:|--:|---|
-| [NoRiskClient/noriskclient-launcher @ 629f45c](https://github.com/NoRiskClient/noriskclient-launcher/tree/629f45cc1aca750a2dc3cff2fbe0dffb11bd8b2f) | JS client: `init` with identity, `getValue` | 505 | 9 | 9 false positives |
-| [ronniechong/train-tracker @ 00325bb](https://github.com/ronniechong/train-tracker/tree/00325bb2132ac158fae78562baf6b8886cb2913e) | JS client flags | 75 | 19 | 19 false positives |
-| [Flagsmith/flagsmith @ 91eb6f7](https://github.com/Flagsmith/flagsmith/tree/91eb6f75a7f2b165086ec6575e835844a938b2be), `frontend/` only (**Flagsmith's own dashboard**) | JS client: `identify`, `setTrait`, `trackEvent`, `flushEvents` | 1196 | 54 | 8 confirmed, 46 false positives |
-| [flickit-platform/flickit-frontend @ a373a4b](https://github.com/flickit-platform/flickit-frontend/tree/a373a4b515f1cd1084b27f2e36e1a5eb95a58986) | JS client: `identify`, `hasFeature` | 487 | 1 | 1 false positive |
-| [charltona/daily-dungeon @ 86b8fb4](https://github.com/charltona/daily-dungeon/tree/86b8fb4869de0850c6dd29df4e15d6036af08f1d) | JS client: `identify` | 136 | 1 | 1 false positive |
-| [Flagsmith/flagsmith-js-examples @ 33deba9](https://github.com/Flagsmith/flagsmith-js-examples/tree/33deba9e243a82c0fe51eab63abe227e78351ab0) (**Flagsmith's example apps**) | JS client: `identify`, `getValue`, `setTrait`, `logout` | 147 | 0 | clean |
-| [WasiqB/ultra-reporter-app @ 38a98a6](https://github.com/WasiqB/ultra-reporter-app/tree/38a98a6c0d9bbd34f96866cb260470e5ab59b3cc) | JS client, Next.js middleware: `hasFeature` | 100 | 0 | clean |
-| [jikig-ai/soleur @ 7225f81](https://github.com/jikig-ai/soleur/tree/7225f81cbef33634f7b4dfa65a27043dc787e4ec), `apps/web-platform/` only | Node SDK: `getIdentityFlags` | 1117 | 0 | clean |
-| [surgioproject/surgio @ c9d1ed3](https://github.com/surgioproject/surgio/tree/c9d1ed3d1d8190049fcee546066d5af5f5faeab0) | Node SDK | 240 | 0 | clean |
-| [Chimedeck/chimedeck @ ec9c55d](https://github.com/Chimedeck/chimedeck/tree/ec9c55dbc7228e9c2bd4a44e3a578c6864223c94) | server-side Flagsmith provider | 1374 | 0 | clean |
-| [threefoldtech/threefold_connect_wallet @ e52dbe3](https://github.com/threefoldtech/threefold_connect_wallet/tree/e52dbe3784dd58f2c0b2406df9ad694770426b19) | JS client: `init`, `getValue` | 87 | 0 | clean |
-| [keizai-tools/keizai-ui @ 5734882](https://github.com/keizai-tools/keizai-ui/tree/5734882183b975de29bc65df80bd948057048675) | JS client, React `useFlags` | 192 | 0 | clean |
-| [wedaa-tech/wda-server @ 49e08e6](https://github.com/wedaa-tech/wda-server/tree/49e08e6b666ffda568026ac95808dd15174ceef7) | Node SDK | 50 | 0 | clean |
-| [holypower777/global-chat @ 3c39896](https://github.com/holypower777/global-chat/tree/3c3989610f60aec01b4529e435207de23053dd84) | JS client, React provider | 228 | 0 | clean |
-| [SamagraX-Stencil/stencil-web @ 3b40e27](https://github.com/SamagraX-Stencil/stencil-web/tree/3b40e27235dea9c7e81229bb336482db79afac1c) | JS client (its Flagsmith code is commented out) | 612 | 0 | clean |
-| [AaronCoorahua/Galaxy-Marketplace-Example-App @ 679cd9d](https://github.com/AaronCoorahua/Galaxy-Marketplace-Example-App/tree/679cd9d72d8c5c0944933902224ae046d35745aa) | JS client and Node SDK | 64 | 0 | clean |
-| [powr-soen-490/powr @ 0b35187](https://github.com/powr-soen-490/powr/tree/0b3518756e00d8ddb1c1f135914776bc4edd3df6) | JS client, React `useFlags` | 51 | 0 | clean |
-| [cleydyr/biblivre @ 35af8a2](https://github.com/cleydyr/biblivre/tree/35af8a2e5acab7570f095fd205c0683aa2022810) | JS client, React `useFlags` | 580 | 0 | clean |
+| Repo at commit | What it uses | Files read | First run | Now | Result now |
+|---|---|--:|--:|--:|---|
+| [Flagsmith/flagsmith @ 91eb6f7](https://github.com/Flagsmith/flagsmith/tree/91eb6f75a7f2b165086ec6575e835844a938b2be), `frontend/common` and `frontend/web` only (**Flagsmith's own dashboard**) | JS client: `identify`, `setTrait`, `trackEvent`, `getExperimentFlag` | 1196 | 54 | 11 | 11 confirmed |
+| [flickit-platform/flickit-frontend @ a373a4b](https://github.com/flickit-platform/flickit-frontend/tree/a373a4b515f1cd1084b27f2e36e1a5eb95a58986) | JS client: `identify`, `hasFeature` | 487 | 1 | 1 | 1 false positive |
+| [charltona/daily-dungeon @ 86b8fb4](https://github.com/charltona/daily-dungeon/tree/86b8fb4869de0850c6dd29df4e15d6036af08f1d) | JS client: `identify` | 136 | 1 | 1 | 1 false positive |
+| [NoRiskClient/noriskclient-launcher @ 629f45c](https://github.com/NoRiskClient/noriskclient-launcher/tree/629f45cc1aca750a2dc3cff2fbe0dffb11bd8b2f) | JS client: `init` with identity, `getValue` | 505 | 9 | 0 | none |
+| [ronniechong/train-tracker @ 00325bb](https://github.com/ronniechong/train-tracker/tree/00325bb2132ac158fae78562baf6b8886cb2913e) | JS client flags | 75 | 19 | 0 | none |
+| [Flagsmith/flagsmith-js-examples @ 33deba9](https://github.com/Flagsmith/flagsmith-js-examples/tree/33deba9e243a82c0fe51eab63abe227e78351ab0) (**Flagsmith's example apps**) | JS client: `identify`, `getValue`, `setTrait`, `logout` | 147 | 0 | 0 | none |
+| [WasiqB/ultra-reporter-app @ 38a98a6](https://github.com/WasiqB/ultra-reporter-app/tree/38a98a6c0d9bbd34f96866cb260470e5ab59b3cc) | JS client, Next.js middleware: `hasFeature` | 100 | 0 | 0 | none |
+| [jikig-ai/soleur @ 7225f81](https://github.com/jikig-ai/soleur/tree/7225f81cbef33634f7b4dfa65a27043dc787e4ec), `apps/web-platform/` only | Node SDK: `getIdentityFlags` | 1116 | 0 | 0 | none |
+| [surgioproject/surgio @ c9d1ed3](https://github.com/surgioproject/surgio/tree/c9d1ed3d1d8190049fcee546066d5af5f5faeab0) | Node SDK | 240 | 0 | 0 | none |
+| [Chimedeck/chimedeck @ ec9c55d](https://github.com/Chimedeck/chimedeck/tree/ec9c55dbc7228e9c2bd4a44e3a578c6864223c94) | server-side Flagsmith provider | 1374 | 0 | 0 | none |
+| [threefoldtech/threefold_connect_wallet @ e52dbe3](https://github.com/threefoldtech/threefold_connect_wallet/tree/e52dbe3784dd58f2c0b2406df9ad694770426b19) | JS client: `init`, `getValue` | 87 | 0 | 0 | none |
+| [keizai-tools/keizai-ui @ 5734882](https://github.com/keizai-tools/keizai-ui/tree/5734882183b975de29bc65df80bd948057048675) | JS client, React `useFlags` | 192 | 0 | 0 | none |
+| [wedaa-tech/wda-server @ 49e08e6](https://github.com/wedaa-tech/wda-server/tree/49e08e6b666ffda568026ac95808dd15174ceef7) | Node SDK | 50 | 0 | 0 | none |
+| [holypower777/global-chat @ 3c39896](https://github.com/holypower777/global-chat/tree/3c3989610f60aec01b4529e435207de23053dd84) | JS client, React provider | 228 | 0 | 0 | none |
+| [SamagraX-Stencil/stencil-web @ 3b40e27](https://github.com/SamagraX-Stencil/stencil-web/tree/3b40e27235dea9c7e81229bb336482db79afac1c) | JS client (its Flagsmith code is commented out) | 612 | 0 | 0 | none |
+| [AaronCoorahua/Galaxy-Marketplace-Example-App @ 679cd9d](https://github.com/AaronCoorahua/Galaxy-Marketplace-Example-App/tree/679cd9d72d8c5c0944933902224ae046d35745aa) | JS client and Node SDK | 64 | 0 | 0 | none |
+| [powr-soen-490/powr @ 0b35187](https://github.com/powr-soen-490/powr/tree/0b3518756e00d8ddb1c1f135914776bc4edd3df6) | JS client, React `useFlags` | 51 | 0 | 0 | none |
+| [cleydyr/biblivre @ 35af8a2](https://github.com/cleydyr/biblivre/tree/35af8a2e5acab7570f095fd205c0683aa2022810) | JS client, React `useFlags` | 580 | 0 | 0 | none |
 
-"Clean" here means only that the five rules above found nothing. In most of these repos they had little to look at: no Flagsmith `trackEvent`, and no `identify` inside a condition.
+"None" here means only that the rules above found nothing. In most of these repos they had little to look at: no Flagsmith `trackEvent`, no `getExperimentFlag`, and no `identify` inside a condition.
 
 ## Every finding
 
-We opened each cited line and judged it ourselves.
+We opened each cited line at the pinned commit and judged it ourselves.
+
+| Repo | Rule | Line | Verdict | Why |
+|---|---|---|---|---|
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/common/stores/account-store.js:263](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/common/stores/account-store.js#L263) | Confirmed (low impact) | `flagsmith.trackEvent('new_signup', ...)` after an OAuth/SAML signup, no flush after it. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/common/stores/account-store.js:305](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/common/stores/account-store.js#L305) | Confirmed (low impact) | `flagsmith.trackEvent('new_signup', ...)` after an email signup, same pattern. The first run hid it behind an `API.trackEvent` later in the same function. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/common/stores/feature-list-store.ts:194](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/common/stores/feature-list-store.ts#L194) | Confirmed (low impact) | `flagsmith.trackEvent('feature_created', ...)`, and `first_feature_created` at line 185 in the same function; no flush after either. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/web/components/feature-page/FeatureNavTab/CodeReferences/FeatureCodeReferencesContainer.tsx:51](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/web/components/feature-page/FeatureNavTab/CodeReferences/FeatureCodeReferencesContainer.tsx#L51) | Confirmed (low impact) | `flagsmith.trackEvent('code_references_view', ...)`, no flush. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/web/components/feature-page/FeatureNavTab/CodeReferences/components/CodeReferenceItem.tsx:34](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/web/components/feature-page/FeatureNavTab/CodeReferences/components/CodeReferenceItem.tsx#L34) | Confirmed (low impact) | `flagsmith.trackEvent('code_references_click_permalink', ...)` on a permalink click, no flush. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/web/components/feature-page/FeatureNavTab/CodeReferences/components/RepoCodeReferencesSection.tsx:50](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/web/components/feature-page/FeatureNavTab/CodeReferences/components/RepoCodeReferencesSection.tsx#L50) | Confirmed (low impact) | `flagsmith.trackEvent('code_references_expand_repo', ...)`, no flush. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/web/components/modals/CreateSegmentSourcesModal/CreateSegmentSourcesModal.tsx:102](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/web/components/modals/CreateSegmentSourcesModal/CreateSegmentSourcesModal.tsx#L102) | Confirmed (low impact) | `flagsmith.trackEvent(event, ...)`, no flush. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/web/components/modals/create-feature/tabs/UsageTab.tsx:50](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/web/components/modals/create-feature/tabs/UsageTab.tsx#L50) | Confirmed (low impact) | `flagsmith.trackEvent('code_references_click_docs', ...)` on a docs link click, no flush. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/web/components/pages/onboarding/OnboardingRolloutQuest/trackRolloutInterest.ts:17](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/web/components/pages/onboarding/OnboardingRolloutQuest/trackRolloutInterest.ts#L17) | Confirmed (low impact) | `flagsmith.trackEvent(event, ...)`, no flush. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/common/useSignupExperiment.ts:27](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/common/useSignupExperiment.ts#L27) | Confirmed (low impact) | `flagsmith.getExperimentFlag('signup_corporate_only')` on the signup page buffers a `$flag_exposure` event; no flush after it. New in source-only mode, which treats this flag as an experiment flag. |
+| Flagsmith/flagsmith | `no-flush` (warning) | [frontend/common/utils/onboardingEntry.ts:30](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/common/utils/onboardingEntry.ts#L30) | Confirmed (low impact) | `flagsmith.getExperimentFlag('onboarding_quickstart_flow')` buffers an exposure; no flush after it. Also new in source-only mode. |
+| flickit-platform/flickit-frontend | `conditional-identify` (warning) | [src/App.tsx:83](https://github.com/flickit-platform/flickit-frontend/blob/a373a4b515f1cd1084b27f2e36e1a5eb95a58986/src/App.tsx#L83) | False positive | The same `if` also gates `flagsmith.init()`: with no Flagsmith config there is no SDK, so nobody is left anonymous in Flagsmith. |
+| charltona/daily-dungeon | `conditional-identify` (warning) | [packages/client/src/App.tsx:84](https://github.com/charltona/daily-dungeon/blob/86b8fb4869de0850c6dd29df4e15d6036af08f1d/packages/client/src/App.tsx#L84) | False positive | The guard is `flagsmith && currentPlayerId`: there is no one to identify until a player signs in. |
+
+### Why the dashboard findings hold
+
+We read the code behind them, not only the cited lines:
+
+- The dashboard starts the SDK with `enableEvents: Project.flagsmithAnalytics` and no `flushInterval` ([config-store.js:44](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/common/stores/config-store.js#L44)), and pins `@flagsmith/flagsmith` 12.1.0.
+- In that SDK, `trackEvent()` and the exposure from `getExperimentFlag()` only push to an in-memory buffer. The buffer is sent by `setInterval(flush, 10000)` or when it holds 1000 events (`event-processor.ts`, `DEFAULT_FLUSH_INTERVAL = 10000`), in 12.1.0 and in the current client. Neither version listens for `pagehide`, `visibilitychange` or `beforeunload`.
+- The only `flushEvents()` in `frontend/` is on a separate instance in the warehouse test-event button (`sendWarehouseTestEvent.ts`). That is why lint reports these as warnings, not errors.
+
+So an event recorded less than 10 seconds before the tab closes, or before a full page load, is lost. In a dashboard people keep open that is uncommon, so the impact is small.
+
+## The three fixes
+
+All in `action/src/lint.mjs`, each with a regression test in `action/test/lint-false-positives.test.mjs` that fails without it.
+
+1. **Who is the SDK** (the first run's 72 false positives). Lint took the receiver of every `trackEvent`/`identify`/`init` call for the SDK, and every call with no receiver too, so an app's own analytics helper, Google Analytics or Amplitude looked like Flagsmith. Now, per file, the SDK is a name imported from a module whose path contains `flagsmith`, assigned from `createFlagsmithInstance()`, `new Flagsmith(...)`, `require()` of such a module or `useFlagsmith()`, or literally `flagsmith`. A call with no receiver counts only when its name was imported from such a module. Escape hatch: a receiver the experiment flag is read through (`client.getExperimentFlag(FLAG)`) is the SDK in that file, whatever it is called.
+2. **TypeScript method definitions** (the first run's other 2 false positives). `trackEvent(data: {...}): void {` was read as a call, because lint only skipped `name(...) {` with the `{` right after `)`. A `)` followed by `: Type {` where the name starts a class or object member is now a definition too. A ternary `c ? f(x) : y` or `case f(x):` is still a call.
+3. **Event names through a constants object** (from a pull request, not from these repos). With `export const EVENTS = { CHECKOUT_COMPLETED: 'checkout_completed' }` in `lib/events.mjs` and `const CONVERSION_EVENT = EVENTS.CHECKOUT_COMPLETED` in another module, `trackEvent(CONVERSION_EVENT)` was a name lint could not read, so it warned that the metric event is never sent. Lint now follows a constant to the expression it was set from, including a member of a const object literal (nested, or wrapped in `Object.freeze`) in the same file or an imported one. A camelCase value there is reported as a near miss, at the line in `lib/events.mjs` that sets it.
+
+The planted-fault benchmark did not change: 9 of 13 caught with the experiment file and 0 findings on the unchanged app, 5 of 13 in source-only mode with 0 findings on the unchanged app, and the consent-gate case still gets its warning.
+
+Fix 1 has a cost. Lint no longer follows wrappers, such as an app's own `analytics.identify()` that calls `flagsmith.identify()` inside. That is usually fine, because the wrapper's inner `flagsmith.identify()` call is still found. It misses a receiver-less `identify()` taken from an SDK object under another name, unless it is destructured from `useFlagsmith()` or imported from a Flagsmith module.
+
+Not fixed: `conditional-identify` could skip a guard that tests the identifier it passes (`if (user) identify(user.email)`) or that also wraps `flagsmith.init()`. It is a warning and never fails a build, but on these repos it was right 0 times out of 2.
+
+## Limits
+
+- Only the source-only rules ran. The ones that catch the most in the benchmark (event-name, audience traits) need the experiment export, and these repos have none. This page says nothing about how those rules do on real code.
+- `timestamp-seconds`, `large-payload`, `identify-after-read`, `never-identified` and `reset-before-event` did not fire anywhere after the fixes, so we learned nothing about them either way.
+- 18 repos, picked by code search. Few public apps call Flagsmith's `trackEvent` or `getExperimentFlag` yet, so most of the repos with no findings gave the rules little to check.
+- Verdicts are our own reading of the code. We did not run any of these apps.
+- `Flagsmith/flagsmith` and `jikig-ai/soleur` were read from subfolders only (`frontend/common`, `frontend/web`, `apps/web-platform`).
+- One loose match caused no finding: in soleur, an Inngest `triggers: { event: ... }` is recorded as an event sent to Flagsmith, because the file mentions `/events`. With a real export it would only appear in the "events no metric counts" list.
+
+## History
+
+The first run used the same 18 repos at the same commits, before source-only mode existed, with `lintSources({ spec: {}, files })`: **84 findings, 8 confirmed, 76 false positives, 13 repos clean.** 72 false positives came from fix 1's bug (the app's own `trackEvent` in noriskclient-launcher and train-tracker, the dashboard's Google Analytics / Amplitude wrapper `API.trackEvent`, Amplitude's `identify`), 2 from fix 2's bug (the dashboard's `api.ts`), and 2 were the `conditional-identify` warnings that remain. The 8 confirmed were 8 of the 9 dashboard `trackEvent` findings above.
+
+### First run: every finding
 
 | Repo | Rule | Line | Verdict | Why |
 |---|---|---|---|---|
@@ -148,30 +203,3 @@ We opened each cited line and judged it ourselves.
 | Flagsmith/flagsmith | `no-flush` (warning) | [frontend/web/project/api.ts:295](https://github.com/Flagsmith/flagsmith/blob/91eb6f75a7f2b165086ec6575e835844a938b2be/frontend/web/project/api.ts#L295) | False positive | This line is the method definition `trackEvent(data: {...}): void {`, read as a call. |
 | flickit-platform/flickit-frontend | `conditional-identify` (warning) | [src/App.tsx:83](https://github.com/flickit-platform/flickit-frontend/blob/a373a4b515f1cd1084b27f2e36e1a5eb95a58986/src/App.tsx#L83) | False positive | The same `if` also gates `flagsmith.init()`: with no Flagsmith config there is no SDK, so nobody is left anonymous in Flagsmith. |
 | charltona/daily-dungeon | `conditional-identify` (warning) | [packages/client/src/App.tsx:84](https://github.com/charltona/daily-dungeon/blob/86b8fb4869de0850c6dd29df4e15d6036af08f1d/packages/client/src/App.tsx#L84) | False positive | The guard is `flagsmith && currentPlayerId`: there is no one to identify until a player signs in. |
-
-## What the false positives teach
-
-1. **Lint takes any `trackEvent` or `identify` for Flagsmith's** (72 of 76). Apps name their own analytics helpers `trackEvent` (noriskclient-launcher, train-tracker, the dashboard's `API.trackEvent`), and other SDKs have an `identify` (Amplitude). Lint marks the receiver of every `trackEvent`/`identify`/`init` call as "the SDK", and counts any call with no receiver as the SDK too. On the dashboard, one real `flushEvents()` elsewhere made lint report its 42 `API.trackEvent` findings as warnings instead of errors, but it still reported them. Fix described below.
-2. **A TypeScript method definition with a return type reads as a call** (2 of 76). `trackEvent(data: {...}): void {` in the dashboard's `api.ts` was taken as a `trackEvent` call. That made a `no-flush` warning on the definition, and a `reset-before-event` error tying `flagsmith.logout()` in `API.reset()` to this "call" in a different method.
-3. **`conditional-identify` fires on guards that are fine** (2 of 76, plus the `API.identify` case that fix 1 also removes). `if (user)`, `if (flagsmith && currentPlayerId)`, and `if (envKey && apiUrl) { flagsmith.init(); flagsmith.identify() }` are normal code: either there is nobody to identify yet, or Flagsmith is not set up at all. It is a warning and never fails a build, but in our sample it was right 0 times out of 3.
-4. **The one confirmed pattern is real but small.** Flagsmith's JS SDK sends tracked events on a 10-second timer and has no `pagehide` or `visibilitychange` handler (we read `event-processor.ts` in `flagsmith-js-client`). The dashboard calls `flagsmith.trackEvent()` for signups, feature creation and code-reference clicks, and never flushes after them. A user who closes the tab within 10 seconds loses that event. In a dashboard people keep open, that is rare, so we call these confirmed but low impact. They are warnings, not errors, because the dashboard does flush in one other place.
-
-## The fixes (proposed, not applied here)
-
-Both are in `action/src/lint.mjs`. We applied them to a scratch copy only. With them, lint's unit tests pass (26 pass, 1 skipped), the planted-fault benchmark does not change, and the 18 repos go from 84 findings to 11.
-
-1. **SDK detection** (`lintSources`, the "Who is the SDK" block, which builds `sdkReceivers` and `isSdk`). Today every receiver of `trackEvent`/`identify`/`init` goes into `sdkReceivers`, and `isSdk` returns true for every call with no receiver. Instead, per file, count as the SDK only names that are (a) imported from a module whose path contains `flagsmith`, (b) assigned from `createFlagsmithInstance()` or `new Flagsmith(...)`, or (c) literally `flagsmith` (the script-tag global, or a parameter with that name, as the sample app's helpers use). A call with no receiver counts only if its own name was imported from such a module. This affects `no-flush`, `reset-before-event`, `conditional-identify` and `trait-not-set`. It removed 72 false positives and no true ones.
-2. **Method definitions** (`findCalls`). It skips `name(...) {` as a definition only when `{` follows `)` straight away. Also treat it as a definition when there is no receiver, `)` is followed by `:` and a type and then `{`, and the name starts a class or object member (after `{`, `,`, `;`, `}` or `async`/`static`/`get`/`set`/access modifiers). It removed 2 false positives.
-
-Not a bug, but worth a look: `conditional-identify` could skip a guard that tests the identifier it passes (`if (user) identify(user.email)`) or that also wraps `flagsmith.init()`. We did not try this.
-
-Fix 1 has a cost. Lint would no longer follow wrappers, such as an app's own `analytics.identify()` that calls `flagsmith.identify()` inside. That is usually fine, because the wrapper's inner `flagsmith.identify()` call is still found. It would miss a receiver-less `identify()` taken from a hook (`const { identify } = useFlagsmith()`).
-
-## Limits
-
-- Only 5 of the 13 rules ran. The ones that catch the most in the benchmark (event-name, identify-order, audience traits) need the experiment export, and these repos have none. This page says nothing about how those rules do on real code.
-- `timestamp-seconds` and `large-payload` never fired anywhere, so we learned nothing about them either way.
-- 18 repos, picked by code search. Few public apps call Flagsmith's `trackEvent` yet, so most of the 13 clean repos gave the rules little to check.
-- Verdicts are our own reading of the code. We did not run any of these apps.
-- `Flagsmith/flagsmith` and `jikig-ai/soleur` were read from a subfolder only (`frontend/common`, `frontend/web`, `apps/web-platform`).
-- We noticed one more loose match that caused no finding: in soleur, an Inngest `triggers: { event: ... }` was recorded as an event sent to Flagsmith, because the file mentions `/events`. With a real export it would only appear in the "events no metric counts" list.
