@@ -21,6 +21,7 @@ const VERSION = (() => {
 const HELP = `${c.bold('headcount')} ${VERSION}  Will this pull request break your experiment?
 
 ${c.bold('Usage')}
+  headcount init       set Headcount up in this repository in one command (headcount init --help)
   headcount run    --test-command "npm run e2e" [options]
   headcount export --api <url> --environment <env key> --experiment <name or id> [--check]
   headcount prepare    build the pre-migrated database image (speeds up every later run)
@@ -75,6 +76,8 @@ ${c.bold('export')}  Read the live experiment through the Admin API into .headco
 `;
 
 export async function main(argv) {
+  // `init` writes the workflow, experiment file and tracer helper into an app; see src/init.mjs.
+  if (argv[0] === 'init') return (await import('./init.mjs')).initCommand(argv.slice(1));
   // `lint` has its own options and needs no Docker; see src/lint.mjs.
   if (argv[0] === 'lint') return (await import('./lint.mjs')).lintCommand(argv.slice(1));
   // `watch` runs a webhook receiver; see src/webhook.mjs.

@@ -4,6 +4,24 @@
 
 A tracer is a test user Headcount creates, one per run of your journey test. An arm is one variant of the experiment.
 
+## Quick start: headcount init
+
+At the root of your repository:
+
+```sh
+npx -y github:ayushagarwalhere/headcount#v1 init --dry-run   # see what it would do
+npx -y github:ayushagarwalhere/headcount#v1 init             # or: init --lint-only
+```
+
+It reads your app (package.json, Playwright and the journey spec, the flag read with `getExperimentFlag()`, the events sent with `trackEvent()`, an existing `.headcount/experiment.json`) and then:
+
+- writes `.github/workflows/headcount.yml`: the full check below, with your spec as the test command, or with `--lint-only` the lint-only job with SARIF upload to code scanning ([lint-quickstart.md](lint-quickstart.md));
+- runs the export into `.headcount/experiment.json` when you pass `--api` and `--env` with `FLAGSMITH_ADMIN_API_KEY` set, or prints the exact `export` command to run (the admin key stays on your machine; CI never sees it);
+- copies the tracer helper next to your journey spec and prints the lines to add to the test;
+- ends with a checklist and the next command.
+
+It never overwrites a file that differs; it prints the diff and you rerun with `--yes`. Exit 0 done, 1 something left undone, 2 could not run. `init --help` lists every option. The steps below are what it does, by hand.
+
 ## The job
 
 The whole job, as the sample app runs it:
