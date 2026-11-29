@@ -8,11 +8,20 @@
 
 On [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its Actions run](https://github.com/ayushagarwalhere/headcount/actions/runs/46169785663)) the app's unit tests pass and Flagsmith's dashboard still says Running. Headcount's check says **every show-paypal conversion in the run went uncounted: 0 of 25**, and names the line that did it.
 
+**A check that fixes.** On [pull request #15](https://github.com/ayushagarwalhere/headcount/pull/15), a refactor moved event names into one module and wrote `checkoutCompleted`. Headcount went red, posted a one-click suggestion on the exact line, the suggestion was committed, and the check went green.
+
+| Red, with the line named | One-click suggestion | Green after the fix |
+|---|---|---|
+| ![Run failed on both jobs](docs/loop-1-red.png) | ![Suggested change on events.mjs line 4](docs/loop-2-suggestion.png) | ![Run passed after the suggestion was applied](docs/loop-3-green.png) |
+
+
 Give it your traffic and it sizes the loss. With the sample's assumed 84,000 users a week reaching the flag, that is **about 4,200 show-paypal users a week (about 600 a day)** whose conversions Flagsmith would not count (10% rollout x 50% split x 100% lost; [docs/impact.md](docs/impact.md)).
 
 The PR comment states the loss in users a week, so a product manager can read the result without reading the code. The real cost is the decision, not the count. In that run Flagsmith itself reported **show-paypal converting at 0.0% against control at 70.0%** (test users, so the rates are synthetic, but the zero is real). A team reading that result does not wait longer; it ships control and drops PayPal, whatever PayPal actually does.
 
 **On code we didn't write:** we ran `headcount lint` on 18 public repos that use Flagsmith. It found 11 real problems, every one in Flagsmith's own dashboard: 9 tracked events and 2 experiment exposures that are never flushed, so some are lost when the tab closes. Reported as [Flagsmith issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184), with a fix: [pull request #9191](https://github.com/Flagsmith/flagsmith/pull/9191). 15 of the 18 repos came back clean, with 2 false positives. [docs/real-world.md](docs/real-world.md)
+
+**CI never receives a production Flagsmith key.** You run `headcount export` once on your machine and commit `.headcount/experiment.json`, which holds no keys; CI only talks to the throwaway Flagsmith it boots itself.
 
 **Who it is for.** Any team running a Flagsmith experiment. Developers get the broken line and a one-click fix on the pull request; product managers read the loss in users a week in the same comment; nobody has to open Flagsmith to find out. Adopting it costs one CI step and one committed file, and CI never holds a production key.
 
@@ -20,7 +29,11 @@ The PR comment states the loss in users a week, so a product manager can read th
 
 **Two tiers.**
 - **Every Flagsmith user:** `npx headcount-ci lint` reads your code in about a second (the first run fetches the package in a few seconds): no tests, no Docker, no Flagsmith. It catches 9 of 13 planted faults with your experiment export, 5 of 13 without. [docs/lint-quickstart.md](docs/lint-quickstart.md)
-- **Teams with end-to-end tests:** the full check boots real Flagsmith in CI, catches 13 of 13 and names the line. It needs tests that drive your app: Playwright journeys for a browser app, or a short HTTP journey file for a server-side one ([docs/server-side.md](docs/server-side.md)). Teams without either get the lint tier only.
+- **Teams with end-to-end tests:** the full check boots real Flagsmith in CI, catches 13 of 13 and names the line. It needs tests that drive your app: Playwright journeys for a browser app, or a short HTTP journey file for a server-side one ([docs/server-side.md](docs/server-side.md)). Teams without either get the lint tier only. The full check needs a **Linux runner with Docker** (GitHub's `ubuntu-latest` works); that is a real constraint of booting Flagsmith in CI.
+
+**Live vs recorded evidence.**
+- **Live on GitHub, open them now:** the 16 pull requests here and their checks, [headcount-example](https://github.com/ayushagarwalhere/headcount-example) and its code scanning alert, the hosted runner times (boot to verdict 25.8 s and 32.9 s), and the posts on Flagsmith's repository.
+- **Recorded locally, re-runnable:** the 13-fault benchmark table, the lint benchmark, the mutation score and the laptop run times. Each comes from a script in `sample-app/faults/` that you can run again (`node faults/bench.mjs`); the records themselves are not committed.
 
 ## Try it yourself: 14 live pull requests
 
@@ -44,12 +57,6 @@ Each open pull request in this repository plants one small fault in a sample sho
 | [#14](https://github.com/ayushagarwalhere/headcount/pull/14) | Skips `identify()` for shoppers in Germany | Nothing. It passes on purpose (see Limitations) |
 
 The sample app, Kiln & Co., re-creates Flagsmith's own [PayPal button example](https://docs.flagsmith.com/experimentation/example-paypal-button). The patches are in `sample-app/faults/`.
-
-**A check that fixes.** On [pull request #15](https://github.com/ayushagarwalhere/headcount/pull/15), a refactor moved event names into one module and wrote `checkoutCompleted`. Headcount went red, posted a one-click suggestion on the exact line, the suggestion was committed, and the check went green.
-
-| Red, with the line named | One-click suggestion | Green after the fix |
-|---|---|---|
-| ![Run failed on both jobs](docs/loop-1-red.png) | ![Suggested change on events.mjs line 4](docs/loop-2-suggestion.png) | ![Run passed after the suggestion was applied](docs/loop-3-green.png) |
 
 **What only Headcount does:** names the broken line in your diff, suggests the fix, and keeps the experiment and the code in step both ways (a rollout changed in Flagsmith's dashboard becomes a pull request through `headcount watch`, [docs/webhook.md](docs/webhook.md)).
 
