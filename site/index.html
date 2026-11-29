@@ -245,6 +245,25 @@ table.results th:first-child, table.results td:first-child { padding-left: 6px; 
 .wl.tray { background: transparent; border: 0; color: var(--ink-2); font-weight: 400; white-space: nowrap; }
 .wheel-static ~ .controls .seg, .wheel-static ~ .controls #hc-replay { display: none; }
 @media (max-width: 639px) { .wl { font-size: 10px; padding: 1px 3px; min-width: 13px; } .wl.tray { transform: translate(-60%, 40%); } }
+
+/* Palette shared with the demo film: bordo #6C151E, green #0F3D3A, cream #F5DABF. */
+:root {
+  --paper: #F5DABF; --paper-2: #EDCCAB; --ink: #0F3D3A; --ink-2: #2F5A55; --rule: #D9B99A; --mark: #4E6F6A;
+  --pass: #0F3D3A; --fail: #6C151E; --info: #0F3D3A; --brass-text: #6C151E; --stamp-ink: #F5DABF;
+  --seg-0: #0F3D3A; --seg-1: #2F5A55; --seg-2: #4E6F6A; --seg-3: #7C8F86; --seg-4: #A9AE9F;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F3D3A; --paper-2: #134843; --ink: #F5DABF; --ink-2: #D9C3AA; --rule: #2A5A55; --mark: #BFAF9A;
+    --pass: #F5DABF; --fail: #E07A85; --info: #F5DABF; --brass-text: #F5DABF; --stamp-ink: #0F3D3A;
+    --seg-0: #F5DABF; --seg-1: #D9C3AA; --seg-2: #BFAF9A; --seg-3: #8FA39B; --seg-4: #5F7F78;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F3D3A; --paper-2: #134843; --ink: #F5DABF; --ink-2: #D9C3AA; --rule: #2A5A55; --mark: #BFAF9A;
+  --pass: #F5DABF; --fail: #E07A85; --info: #F5DABF; --brass-text: #F5DABF; --stamp-ink: #0F3D3A;
+  --seg-0: #F5DABF; --seg-1: #D9C3AA; --seg-2: #BFAF9A; --seg-3: #8FA39B; --seg-4: #5F7F78;
+}
 /* Landing page, on top of report.css (same tokens, same fonts). */
 .landing { padding-bottom: var(--s-7); }
 .lnav { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-5) 0 var(--s-4); border-bottom: 1px solid var(--rule); }
