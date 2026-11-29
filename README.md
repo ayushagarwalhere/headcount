@@ -98,6 +98,10 @@ One more planted fault passes, on purpose. `consent-gate-germany` breaks only sh
 
 It works from another repository with one step. [headcount-example](https://github.com/ayushagarwalhere/headcount-example) (a GitHub template: "Use this template" gives you a working setup) is just the shop, a plain README and a workflow whose only Headcount line is `uses: ayushagarwalhere/headcount/action@v1`. Its [pull request #1](https://github.com/ayushagarwalhere/headcount-example/pull/1) renames the event to camelCase: unit tests pass, Headcount fails it ([the run](https://github.com/ayushagarwalhere/headcount-example/actions/runs/46264986487)), names `public/lib/store.mjs` line 5 and suggests the fix.
 
+Lint findings also go into GitHub's own code scanning as SARIF, so they appear where teams already look. On the same pull request, GitHub's security bot shows the finding under the changed line ([workflow](https://github.com/ayushagarwalhere/headcount-example/blob/main/.github/workflows/headcount-lint.yml)):
+
+![GitHub code scanning on headcount-example pull request #1: headcount-lint, A metric event is never sent, Error, under public/lib/store.mjs line 5](docs/code-scanning.png)
+
 If your repo already runs Playwright in CI, the last step below is the only new one. It needs a Linux runner with Docker (`ubuntu-latest`).
 
 ```yaml
