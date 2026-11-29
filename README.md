@@ -2,7 +2,7 @@
 
 **Flagsmith as the test oracle: a unit test for your experiment.** Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.
 
-> Your coding agent renamed `checkout_completed`. Your tests passed. Headcount didn't.
+> A coding agent, asked to apply a camelCase style guide, renamed `checkout_completed`. The unit tests passed, 21 of 21. Headcount didn't: [pull request #16](https://github.com/ayushagarwalhere/headcount/pull/16), [how we ran it](docs/agent-run.md).
 
 ![Left: Flagsmith's own dashboard for the experiment says Running, with show-paypal at 0.0%. Right: Headcount's check on the same pull request is red and names sample-app/public/app.mjs line 68.](docs/hero.png)
 
