@@ -105,6 +105,8 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 
 ### More
 
+- **One-click fixes**: when the cause is an exact edit of a line the pull request added (an event name, a trait key or its case, a timestamp in seconds), Headcount comments a suggestion block on that line. Needs `permissions: pull-requests: write`. [docs/suggestions.md](docs/suggestions.md)
+- **Impact in users**: set `weekly-traffic` and a red check also says about how many users a week each failing variant would leave uncounted, from the committed rollout and split. [docs/impact.md](docs/impact.md)
 - **Lint pre-check**: reads the code in under a second, before Flagsmith boots. Caught 9 of 13; the other 4 leave no mark in the source. [docs/lint.md](docs/lint.md)
 - **Server-side SDK with local evaluation**: driven over HTTP (`driver: http`), as the sample's checkout API does. [docs/server-side.md](docs/server-side.md)
 - **Flagsmith's results page in the report**, captured after the verdict; it never changes the verdict. [docs/dashboard-screenshot.md](docs/dashboard-screenshot.md)
