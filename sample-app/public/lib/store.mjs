@@ -1,8 +1,10 @@
 // Pure store logic shared by the browser app and the unit tests.
 
+import { EVENTS } from './events.mjs';
+
 export const PAYPAL_FLAG = 'paypal_button';
 export const PAYPAL_VARIATION = 'show-paypal';
-export const CONVERSION_EVENT = 'checkout_completed';
+export const CONVERSION_EVENT = EVENTS.CHECKOUT_COMPLETED;
 
 export const PRODUCTS = [
   { id: 'mug', name: 'Kiln mug', detail: 'Stoneware, 350 ml, ash glaze', price: 2400, tone: '#b5835a' },
