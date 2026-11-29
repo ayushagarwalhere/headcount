@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
@@ -331,6 +331,35 @@ test('--open-pr runs git in a separate worktree and gh pr create (fake exec; nev
 
   const skip = await openPullRequest({ repoRoot: '/repo', proposal: p, proposalDir: dir, exec: async () => ({ code: 0, output: 'https://github.example/o/r/pull/1\n' }) });
   assert.equal(skip.status, 'exists', 'an open pull request for the same content is not opened twice');
+});
+
+test('--open-pr gives git a fresh empty worktree folder each time and removes it, even when the add fails', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'hc-watch-'));
+  const p = buildProposal({ committedText, committed, live: liveAfter() });
+  const { dir } = writeProposal(p, out);
+  // What an interrupted run (or a faked one) used to leave at the old fixed path.
+  const stale = join(tmpdir(), `headcount-pr-${p.sha}`);
+  mkdirSync(join(stale, '.headcount'), { recursive: true });
+  writeFileSync(join(stale, '.headcount', 'experiment.json'), '{}');
+  const folders = [];
+  const exec = (failAdd) => async (cmd, args) => {
+    if (cmd === 'git' && args.includes('worktree') && args.includes('add')) {
+      const path = args[args.length - 2];
+      folders.push(path);
+      if (!existsSync(path) || readdirSync(path).length) return { code: 128, output: `fatal: '${path}' already exists` };
+      if (failAdd) return { code: 128, output: 'fatal: invalid reference: origin/main' };
+    }
+    if (cmd === 'gh' && args[1] === 'create') return { code: 0, output: 'https://github.example/o/r/pull/2\n' };
+    return { code: 0, output: '' };
+  };
+  const r = await openPullRequest({ repoRoot: '/repo', proposal: p, proposalDir: dir, exec: exec(false) });
+  assert.equal(r.status, 'opened');
+  await assert.rejects(openPullRequest({ repoRoot: '/repo', proposal: p, proposalDir: dir, exec: exec(true) }), /worktree failed/);
+  assert.equal(folders.length, 2);
+  assert.notEqual(folders[0], stale);
+  assert.notEqual(folders[0], folders[1], 'each attempt gets its own folder');
+  for (const f of folders) assert.equal(existsSync(f), false, `${f} is removed afterwards`);
+  rmSync(stale, { recursive: true, force: true });
 });
 
 // ---- receiver over HTTP ------------------------------------------------------------------------

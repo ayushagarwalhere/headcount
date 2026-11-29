@@ -22,7 +22,7 @@
 
 import { createServer } from 'node:http';
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, appendFileSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync, appendFileSync, copyFileSync } from 'node:fs';
 import { join, resolve, relative, dirname, basename, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
@@ -618,10 +618,12 @@ export async function openPullRequest({ repoRoot, proposal, proposalDir, base = 
   };
   const existing = await exec('gh', ['pr', 'list', '--head', proposal.branch, '--state', 'open', '--json', 'url', '--jq', '.[0].url'], { cwd: repoRoot });
   if (existing.code === 0 && String(existing.output).trim()) return { status: 'exists', url: String(existing.output).trim() };
-  const worktree = join(tmpdir(), `headcount-pr-${proposal.sha}`);
   await must('git', ['-C', repoRoot, 'fetch', 'origin', base]);
-  await must('git', ['-C', repoRoot, 'worktree', 'add', '-B', proposal.branch, worktree, `origin/${base}`]);
+  // A fresh empty folder each time: a fixed name per proposal collides with one left by an
+  // interrupted run, and `git worktree add` refuses a path that already has files in it.
+  const worktree = mkdtempSync(join(tmpdir(), `headcount-pr-${proposal.sha}-`));
   try {
+    await must('git', ['-C', repoRoot, 'worktree', 'add', '-B', proposal.branch, worktree, `origin/${base}`]);
     const target = join(worktree, proposal.file);
     mkdirSync(dirname(target), { recursive: true });
     copyFileSync(join(proposalDir, proposal.file), target);
@@ -634,6 +636,7 @@ export async function openPullRequest({ repoRoot, proposal, proposalDir, base = 
     return { status: 'opened', url };
   } finally {
     await exec('git', ['-C', repoRoot, 'worktree', 'remove', '--force', worktree]);
+    rmSync(worktree, { recursive: true, force: true });
   }
 }
 
