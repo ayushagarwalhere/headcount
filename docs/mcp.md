@@ -15,7 +15,7 @@ Most clients take a JSON block like this in their MCP server settings:
   "mcpServers": {
     "headcount": {
       "command": "npx",
-      "args": ["-y", "github:ayushagarwalhere/headcount", "mcp"]
+      "args": ["-y", "headcount-ci", "mcp"]
     }
   }
 }
@@ -34,7 +34,7 @@ From a checkout of this repository, or with the package installed as a dev depen
 }
 ```
 
-If your MCP client takes a command line instead of JSON, the command is `npx -y github:ayushagarwalhere/headcount mcp`. **Do not use `npx headcount`:** the npm package named `headcount` is someone else's.
+If your MCP client takes a command line instead of JSON, the command is `npx headcount-ci mcp`. **Do not use `npx headcount`:** the npm package named `headcount` is someone else's.
 
 Every tool takes `cwd`, the absolute path of the app's repository (the folder with `.headcount/experiment.json`), so one server works for every repository on the machine. `check` and `mutate` need Docker the same way `headcount run` does; the other tools need only Node 20+.
 

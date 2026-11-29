@@ -16,7 +16,7 @@ Lint is a first opinion. The full run is the verdict.
 In your app's folder:
 
 ```sh
-npx -y github:ayushagarwalhere/headcount#v1 lint
+npx headcount-ci lint
 ```
 
 The `v1` tag points at the current release, so `#v1` works the same way. Inside the GitHub Action (`ayushagarwalhere/headcount/action@v1`) lint runs from the checkout; `lint: only` gives you the lint tier alone in CI.
@@ -27,10 +27,10 @@ Exit codes: 0 no errors, 1 errors found, 2 could not run. `--help` lists every o
 
 On the sample app (17 source files), lint itself reports 160 to 300 ms. A whole lint process measured 250 to 370 ms on an idle machine (the table in [lint.md](lint.md)); on a heavily loaded one it took 1 to 3 seconds, as much as starting Node did there.
 
-The first `npx` call also has to fetch the repository from GitHub. Measured from a fresh folder against `#v1`: 69 s for the first call and 30 s for a repeat (lint itself 52 ms), depending on the network; and `npx` fetches it again for each `github:` call. To pay that once, install it as a dev dependency:
+The first `npx` call also has to fetch the repository from GitHub. Measured from a fresh folder with the npm package: 9 s for the first `npx headcount-ci lint` and 5 s for a repeat (lint itself is about 50 ms). To pay that once, install it as a dev dependency:
 
 ```sh
-npm install --save-dev github:ayushagarwalhere/headcount#v1
+npm install --save-dev headcount-ci
 npx headcount lint
 ```
 
@@ -139,7 +139,7 @@ jobs:
 `if: always()` uploads the findings even when lint fails the job. The path is relative to the Action's `working-directory`; if you set one, prefix it in `sarif_file`. Paths inside the SARIF are relative to the repository root. Without the Action:
 
 ```sh
-npx -y github:ayushagarwalhere/headcount#v1 lint --format sarif > headcount-lint.sarif
+npx headcount-ci lint --format sarif > headcount-lint.sarif
 ```
 
 Code scanning needs GitHub Advanced Security on private repositories; public repositories have it.

@@ -16,10 +16,10 @@ The PR comment states the loss in users a week, so a product manager can read th
 
 **Who it is for.** Any team running a Flagsmith experiment. Developers get the broken line and a one-click fix on the pull request; product managers read the loss in users a week in the same comment; nobody has to open Flagsmith to find out. Adopting it costs one CI step and one committed file, and CI never holds a production key.
 
-**Set it up in one command:** `npx -y github:ayushagarwalhere/headcount#v1 init` at your repository root. It writes the workflow, copies the tracer helper next to your Playwright spec, and prints the export command and what is left (`--lint-only` for the no-Docker tier, `--dry-run` to preview). It never overwrites a file without `--yes`, and the Flagsmith admin key stays on your machine. [docs/setup.md](docs/setup.md#quick-start-headcount-init)
+**On npm as [headcount-ci](https://www.npmjs.com/package/headcount-ci).** **Set it up in one command:** `npx headcount-ci init` at your repository root. It writes the workflow, copies the tracer helper next to your Playwright spec, and prints the export command and what is left (`--lint-only` for the no-Docker tier, `--dry-run` to preview). It never overwrites a file without `--yes`, and the Flagsmith admin key stays on your machine. [docs/setup.md](docs/setup.md#quick-start-headcount-init)
 
 **Two tiers.**
-- **Every Flagsmith user:** `npx -y github:ayushagarwalhere/headcount lint` reads your code in under a second once installed: no tests, no Docker, no Flagsmith. It catches 9 of 13 planted faults with your experiment export, 5 of 13 without. [docs/lint-quickstart.md](docs/lint-quickstart.md)
+- **Every Flagsmith user:** `npx headcount-ci lint` reads your code in about a second (the first run fetches the package in a few seconds): no tests, no Docker, no Flagsmith. It catches 9 of 13 planted faults with your experiment export, 5 of 13 without. [docs/lint-quickstart.md](docs/lint-quickstart.md)
 - **Teams with end-to-end tests:** the full check boots real Flagsmith in CI, catches 13 of 13 and names the line. It needs tests that drive your app: Playwright journeys for a browser app, or a short HTTP journey file for a server-side one ([docs/server-side.md](docs/server-side.md)). Teams without either get the lint tier only.
 
 ## Try it yourself: 14 live pull requests

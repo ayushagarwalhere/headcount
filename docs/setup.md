@@ -9,8 +9,8 @@ A tracer is a test user Headcount creates, one per run of your journey test. An 
 At the root of your repository:
 
 ```sh
-npx -y github:ayushagarwalhere/headcount#v1 init --dry-run   # see what it would do
-npx -y github:ayushagarwalhere/headcount#v1 init             # or: init --lint-only
+npx headcount-ci init --dry-run   # see what it would do
+npx headcount-ci init             # or: init --lint-only
 ```
 
 It reads your app (package.json, Playwright and the journey spec, the flag read with `getExperimentFlag()`, the events sent with `trackEvent()`, an existing `.headcount/experiment.json`) and then:
@@ -50,7 +50,7 @@ The last step is the only new one if you already run Playwright. It needs a Linu
 
    ```sh
    export FLAGSMITH_ADMIN_TOKEN=...   # or FLAGSMITH_ADMIN_API_KEY; used here only
-   npx github:ayushagarwalhere/headcount export --api https://api.flagsmith.com \
+   npx headcount-ci export --api https://api.flagsmith.com \
      --environment <environment key> --experiment "PayPal button at checkout"
    git add .headcount/experiment.json
    ```
