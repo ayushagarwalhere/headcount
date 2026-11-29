@@ -94,6 +94,8 @@ One more planted fault passes, on purpose. `consent-gate-germany` breaks only sh
 
 ## Add it to your repo
 
+It works from another repository with one step. [headcount-example](https://github.com/ayushagarwalhere/headcount-example) is just the shop, a plain README and a workflow whose only Headcount line is `uses: ayushagarwalhere/headcount/action@v1`. Its [pull request #1](https://github.com/ayushagarwalhere/headcount-example/pull/1) renames the event to camelCase: unit tests pass, Headcount fails it ([the run](https://github.com/ayushagarwalhere/headcount-example/actions/runs/46264986487)), names `public/lib/store.mjs` line 5 and suggests the fix.
+
 If your repo already runs Playwright in CI, the last step below is the only new one. It needs a Linux runner with Docker (`ubuntu-latest`).
 
 ```yaml
