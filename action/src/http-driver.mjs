@@ -115,15 +115,22 @@ export async function startService(journey, env, { cwd } = {}) {
   if (journey.ready) await waitReady(journey.ready);
   return async () => {
     // SIGTERM lets a well-behaved service flush its SDK buffer, as it would on a deploy.
-    if (process.platform === 'win32') spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-    else {
+    if (process.platform === 'win32') {
+      await new Promise((r) => spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' }).on('exit', r).on('error', r));
+    } else {
       try {
         process.kill(-child.pid, 'SIGTERM');
       } catch {
         // already gone
       }
     }
+    // Give the service time to flush and exit, then wait until its port really stops answering
+    // (a loaded machine can keep it up past a fixed sleep), at most 10 s.
     await new Promise((r) => setTimeout(r, 1500));
+    if (journey.ready) {
+      const until = Date.now() + 10_000;
+      while (Date.now() < until && (await fetch(journey.ready).then(() => true, () => false))) await new Promise((r) => setTimeout(r, 250));
+    }
   };
 }
 
