@@ -68,6 +68,13 @@ export function loadDiff({ diffFile, base, cwd }) {
 export function findInDiff(lines, needles, { kinds = ['add', 'del'] } = {}) {
   const matches = (text) =>
     needles.some((n) => (n instanceof RegExp ? n.test(text) : n && text.includes(n)));
+  // A comment that mentions the name is not the change that broke counting: prefer code lines,
+  // and fall back to a comment only when no code line matches.
+  const isComment = (text) => /^\s*(\/\/|\/\*|\*|#|<!--)/.test(text);
+  for (const kind of kinds) {
+    const hit = lines.find((l) => l.kind === kind && matches(l.text) && !isComment(l.text));
+    if (hit) return hit;
+  }
   for (const kind of kinds) {
     const hit = lines.find((l) => l.kind === kind && matches(l.text));
     if (hit) return hit;
