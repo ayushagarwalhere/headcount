@@ -16,6 +16,7 @@ ${c.bold('Usage')}
   headcount prepare    build the pre-migrated database image (speeds up every later run)
   headcount lint       static pre-flight in seconds, no Docker (headcount lint --help)
   headcount watch      drift alerts from Flagsmith's organisation webhook (headcount watch --help)
+  headcount suggest    one-click fixes for a recorded red run (headcount suggest --help)
 
 ${c.bold('run')}  Boot open-source Flagsmith, recreate the experiment, drive the tests as tracers,
      and fail when Flagsmith stops counting an arm. Exit 0 pass, 1 fail, 2 could not run.
@@ -40,9 +41,14 @@ ${c.bold('run')}  Boot open-source Flagsmith, recreate the experiment, drive the
                          check that fails below 0.001 (runs at least 120 tracers)
   --no-dashboard-screenshot  skip the screenshot of Flagsmith's own results page (taken with
                          the app's Playwright, skipped with a note when it is not installed)
+  --weekly-traffic <n>   users a week who reach the experiment's flag in production (and match
+                         its audience); a red check then says how many users the PR affects
   --summary <file>       append the Markdown summary (the Action passes $GITHUB_STEP_SUMMARY)
   --annotate             print GitHub workflow-command annotations
   --json                 print the result as JSON instead of the report
+  --suggest              on a red check, print one-click fixes for causes on lines the change
+                         added; with --pr, --commit and --repo (and HEADCOUNT_GITHUB_TOKEN) they
+                         are posted as review comments (see also \`headcount suggest --help\`)
 
 ${c.bold('export')}  Read the live experiment through the Admin API into .headcount/experiment.json.
   --api <url>            Flagsmith API base, e.g. https://api.flagsmith.com
@@ -58,6 +64,8 @@ export async function main(argv) {
   if (argv[0] === 'lint') return (await import('./lint.mjs')).lintCommand(argv.slice(1));
   // `watch` runs a webhook receiver; see src/webhook.mjs.
   if (argv[0] === 'watch') return (await import('./webhook.mjs')).watchCli(argv.slice(1));
+  // `suggest` prints one-click fixes for a recorded run; see src/suggest.mjs.
+  if (argv[0] === 'suggest') return (await import('./suggest.mjs')).suggestCommand(argv.slice(1));
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
@@ -92,6 +100,12 @@ export async function main(argv) {
       'no-dashboard-screenshot': { type: 'boolean' },
       'task-mode': { type: 'string' },
       'flagsmith-patches': { type: 'string' },
+      'weekly-traffic': { type: 'string' },
+      suggest: { type: 'boolean' },
+      pr: { type: 'string' },
+      commit: { type: 'string' },
+      repo: { type: 'string' },
+      'working-directory': { type: 'string' },
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
     },
@@ -137,10 +151,18 @@ export async function main(argv) {
         taskMode: values['task-mode'] ?? 'sync',
         flagsmithPatches: values['flagsmith-patches'] ?? process.env.HEADCOUNT_FLAGSMITH_PATCHES ?? '',
         dashboardScreenshot: !values['no-dashboard-screenshot'],
+        weeklyTraffic: values['weekly-traffic'] ?? process.env.HEADCOUNT_WEEKLY_TRAFFIC,
       });
       await import('./report-html.mjs').then((m) => m.writeHtmlReport(result)).catch((err) => console.error(`headcount: report.html not written (${err.message})`));
+      // One-click fixes: printed, appended to the summary, and posted when a pull request is given.
+      const suggested = values.suggest
+        ? await import('./suggest.mjs')
+            .then((m) => m.suggestAfterRun(result, { cwd: values.cwd, base: values.base, diffFile: values['diff-file'] ? resolve(values['diff-file']) : undefined, workingDirectory: values['working-directory'], summaryFile: values.summary, post: Boolean(values.pr), pr: values.pr, commitId: values.commit, repo: values.repo }))
+            .catch((err) => (console.error(`headcount: suggestions skipped (${err.message})`), null))
+        : null;
       if (values.json) console.log(JSON.stringify({ passed: result.passed, rows: result.verdict.rows, causes: result.causes, timing: result.timing }, null, 1));
       else process.stdout.write(`${terminalReport(result)}\n`);
+      if (suggested?.suggestions.length && !values.json) process.stdout.write(`${(await import('./suggest.mjs')).suggestionsText(suggested.suggestions)}\n`);
       return result.passed ? 0 : 1;
     }
     if (command === 'prepare') {

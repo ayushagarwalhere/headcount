@@ -65,6 +65,18 @@ inputs:
     description: '`srm` boots the pinned Flagsmith with one patched file mounted (a draft upstream fix), so Flagsmith returns srm_p_value and the sample-ratio row becomes a fifth check that fails below 0.001. Runs at least 120 tracers. Empty (default) runs stock Flagsmith, where that row is informational.'
     required: false
     default: ''
+  weekly-traffic:
+    description: 'Users a week who reach the code that reads the experiment''s flag in production and match its audience segment, if it has one (for example `4000`). On a red check the summary then says about how many users a week in each failing arm would go uncounted: this number x the committed rollout x the arm''s split x the share the tracer run lost. Empty (default) adds no line. A value that is not a positive number adds a note and no line; it never fails the job. See docs/impact.md.'
+    required: false
+    default: ''
+  suggestions:
+    description: '`true` (default) posts a one-click fix (a review comment with a suggestion block) when a cause sits on a line the pull request added and the fix is an exact edit of that line; pull_request events only. Needs `permissions: pull-requests: write`; without it the fix is still shown in the job summary. `false` turns it off.'
+    required: false
+    default: 'true'
+  github-token:
+    description: Token for posting suggestion review comments.
+    required: false
+    default: ${{ github.token }}
 
 outputs:
   status:
@@ -165,8 +177,17 @@ runs:
         HC_TEST_COMMAND: ${{ inputs.test-command }}
         HC_BASE: ${{ inputs.base || (github.event_name == 'pull_request' && format('origin/{0}', github.base_ref)) || '' }}
         HC_FLAGSMITH_PATCHES: ${{ inputs.flagsmith-patches }}
+        # Read by the CLI as --weekly-traffic; an invalid value becomes a note, never a failure.
+        HEADCOUNT_WEEKLY_TRAFFIC: ${{ inputs.weekly-traffic }}
         # The summary names the artifact that carries flagsmith-results.png.
         HEADCOUNT_REPORT_ARTIFACT: ${{ inputs.artifact-name || format('headcount-report-{0}-{1}', github.job, github.run_attempt) }}
+        # One-click fix suggestions: review comments on the pull request head.
+        HC_SUGGEST: ${{ inputs.suggestions == 'true' && github.event_name == 'pull_request' }}
+        HC_PR: ${{ github.event.pull_request.number }}
+        HC_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        HC_REPO: ${{ github.repository }}
+        HC_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        HEADCOUNT_GITHUB_TOKEN: ${{ inputs.github-token }}
       run: |
         set +e
         args=(run --experiment "${{ inputs.experiment }}" --workers "${{ inputs.workers }}" --port "${{ inputs.port }}"
@@ -176,6 +197,7 @@ runs:
         if [ "${{ inputs.driver }}" = "http" ]; then args+=(--driver http); else args+=(--test-command "$HC_TEST_COMMAND"); fi
         if [ -n "$HC_BASE" ]; then args+=(--base "$HC_BASE"); fi
         if [ -n "$HC_FLAGSMITH_PATCHES" ]; then args+=(--flagsmith-patches "$HC_FLAGSMITH_PATCHES"); fi
+        if [ "$HC_SUGGEST" = "true" ]; then args+=(--suggest --pr "$HC_PR" --commit "$HC_HEAD_SHA" --repo "$HC_REPO" --working-directory "$HC_WORKING_DIRECTORY"); fi
         node "$GITHUB_ACTION_PATH/bin/headcount.mjs" "${args[@]}"
         code=$?
         if [ -f "$RUNNER_TEMP/headcount/report.html" ]; then
