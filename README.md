@@ -10,6 +10,8 @@ On [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its
 
 Give it your traffic and it sizes the loss. With the sample's assumed 84,000 users a week reaching the flag, that is **about 4,200 show-paypal users a week (about 600 a day)** whose conversions Flagsmith would not count (10% rollout x 50% split x 100% lost; [docs/impact.md](docs/impact.md)).
 
+The real cost is the decision, not the count. In that run Flagsmith itself reported **show-paypal converting at 0.0% against control at 70.0%** (test users, so the rates are synthetic, but the zero is real). A team reading that result does not wait longer; it ships control and drops PayPal, whatever PayPal actually does.
+
 **On code we didn't write:** we ran `headcount lint` on 18 public repos that use Flagsmith. It found 11 real problems, every one in Flagsmith's own dashboard: 9 tracked events and 2 experiment exposures that are never flushed, so some are lost when the tab closes. Reported as [Flagsmith issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184). 15 of the 18 repos came back clean, with 2 false positives. [docs/real-world.md](docs/real-world.md)
 
 **Two tiers.**
