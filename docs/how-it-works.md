@@ -97,3 +97,20 @@ Any team that runs a Flagsmith experiment and has end-to-end tests can add the c
 ## How it differs from sdk-spec
 
 Flagsmith's own [sdk-spec](https://github.com/Flagsmith/sdk-spec) also boots Flagsmith in CI and seeds it through the Admin API. It tests that the SDKs behave. Headcount tests that your app, after this pull request, still produces events the engine counts for your experiment, and it reads the results endpoints, which sdk-spec does not. A longer note for the Flagsmith team is in [note-for-flagsmith.md](../action/docs/note-for-flagsmith.md).
+
+## Flagsmith says
+
+Next to its own verdict, Headcount prints one line with the experiment's state as the throwaway Flagsmith reports it, so the oracle speaks for itself. For the `paypal-only-event-name` bench run:
+
+> **Flagsmith says:** running, rollout 100% on this CI instance (10% in your committed experiment). Checkout Completion: control 26 exposures, 21 converted (80.8%); show-paypal 26 exposures, 0 converted (0.0%), no chance to win yet (inference null).
+
+Flagsmith reports a running experiment with every PayPal exposure counted and zero conversions. Its dashboard calls that "Collecting data". Headcount's check fails it, because the tests fired 18 conversions in that arm.
+
+Where each part comes from, all read after the refresh and before teardown, with no extra request:
+
+- **Status and rollout**: `GET .../experiments/{id}/`, its `status` and `experiment_rollout.rollout_percentage`. The CI instance raises the rollout to 100% so every tracer is enrolled. The line prints both values, labelled: what this instance has, and what your committed experiment has.
+- **Exposures**: the `new_identities` in `GET .../exposures/`, summed per variant.
+- **Converted and rate**: `n` and `sum` per variant in `GET .../results/` for the first metric. The rate is `sum / n`, the same division the dashboard shows.
+- **Chance to win**: Flagsmith's `inference` per treatment. When it returns `lift` and `chance_to_win`, the line prints them. When it returns `null` (below its per-variant identity or conversion floor), the line says "no chance to win yet (inference null)". Flagsmith has no "winner" field, and Headcount does not make one up.
+
+The line appears in the terminal report, at the top of the job summary, in the verdict block of `report.html` and in the pull request comment. It is stored as `flagsmith` in `result.json`, and the experiment read is saved as `experiment` in `flagsmith-responses.json`. Recorded runs re-rendered with `report/render.mjs` show it too. A record without the experiment read takes the status from `dashboardStatus` in `result.json` and the instance rollout from the run's own "Rollout raised" note (`rolloutSource: "seeded"`), and says "status not in this record" when neither is there, rather than guess. The line never changes the verdict. The code is in [`action/src/flagsmith-state.mjs`](../action/src/flagsmith-state.mjs).

@@ -16,6 +16,7 @@ import { readJournal, dedupeJournal, buildSent } from '../src/driver.mjs';
 import { tracerFacts, otherExposures } from '../src/proxy.mjs';
 import { findCauses } from '../src/causes.mjs';
 import { parseUnifiedDiff } from '../src/diff.mjs';
+import { flagsmithState } from '../src/flagsmith-state.mjs';
 
 /** The steps run.mjs takes after the refresh: the same sent totals, the same verdict. */
 function judgeRecorded({ spec, journal, records, flagsmith, tracerPrefix }) {
@@ -37,7 +38,7 @@ export function resultFromRunDir(dir, { appDir } = {}) {
   const journal = readJournal(join(dir, 'journal.jsonl'));
   const records = existsSync(join(dir, 'proxy-records.json')) ? JSON.parse(readFileSync(join(dir, 'proxy-records.json'), 'utf8')) : null;
   const { verdict } = judgeRecorded({ spec, journal, records, flagsmith: fsData, tracerPrefix: `hc-${saved.run}-` });
-  return {
+  const out = {
     run: saved.run,
     passed: verdict.passed,
     spec,
@@ -52,15 +53,19 @@ export function resultFromRunDir(dir, { appDir } = {}) {
     tracersSent: saved.tracers,
     unfinishedJourneys: saved.unfinished,
     instance: fsData.instance ?? null,
+    experiment: fsData.experiment ?? null,
+    dashboardStatus: saved.dashboardStatus ?? null,
     paths: { journal: join(dir, 'journal.jsonl'), records: join(dir, 'proxy-records.json'), summary: join(dir, 'summary.md') },
   };
+  out.flagsmith = flagsmithState(out);
+  return out;
 }
 
 export function resultFromFixture(fx, extra = {}) {
   const { verdict, facts, judged } = judgeRecorded({ spec: fx.spec, journal: fx.journal, records: fx.records, flagsmith: fx.flagsmith, tracerPrefix: fx.tracerPrefix });
   const causes = extra.causes ?? (verdict.passed ? [] : findCauses({ spec: fx.spec, verdict, records: fx.records, facts, journal: judged, instance: fx.instance, diff: fx.patch ? parseUnifiedDiff(fx.patch) : [], tracerPrefix: fx.tracerPrefix }));
   const run = fx.tracerPrefix.replace(/^hc-/, '').replace(/-$/, '');
-  return {
+  const out = {
     run,
     passed: verdict.passed,
     spec: fx.spec,
@@ -76,8 +81,11 @@ export function resultFromFixture(fx, extra = {}) {
     journal: fx.journal,
     records: fx.records,
     tracerPrefix: fx.tracerPrefix,
+    experiment: fx.experiment ?? null,
     paths: {},
   };
+  out.flagsmith = flagsmithState(out);
+  return out;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
