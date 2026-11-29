@@ -6,7 +6,17 @@ import { prepareImage, FLAGSMITH_TAG } from './boot.mjs';
 import { run, terminalReport } from './run.mjs';
 import { exportCommand } from './export.mjs';
 
-const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+// action/package.json, or the root one when an install left it out; never fatal (lint must start).
+const VERSION = (() => {
+  for (const p of ['../package.json', '../../package.json']) {
+    try {
+      return JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8')).version;
+    } catch {
+      // try the next
+    }
+  }
+  return 'unknown';
+})();
 
 const HELP = `${c.bold('headcount')} ${VERSION}  Will this pull request break your experiment?
 
@@ -17,6 +27,9 @@ ${c.bold('Usage')}
   headcount lint       static pre-flight in seconds, no Docker (headcount lint --help)
   headcount watch      drift alerts from Flagsmith's organisation webhook (headcount watch --help)
   headcount suggest    one-click fixes for a recorded red run (headcount suggest --help)
+  headcount mutate     how many ways to break the experiment your tests catch (headcount mutate --help)
+  headcount badge      the experiment health badge for a recorded run (headcount badge --help)
+  headcount mcp        Model Context Protocol server on stdio for coding agents (headcount mcp --help)
 
 ${c.bold('run')}  Boot open-source Flagsmith, recreate the experiment, drive the tests as tracers,
      and fail when Flagsmith stops counting an arm. Exit 0 pass, 1 fail, 2 could not run.
@@ -49,6 +62,8 @@ ${c.bold('run')}  Boot open-source Flagsmith, recreate the experiment, drive the
   --suggest              on a red check, print one-click fixes for causes on lines the change
                          added; with --pr, --commit and --repo (and HEADCOUNT_GITHUB_TOKEN) they
                          are posted as review comments (see also \`headcount suggest --help\`)
+  --pr-comment           with --pr and --repo (and HEADCOUNT_GITHUB_TOKEN), keep one comment on
+                         the pull request with the verdict, edited in place on every run
 
 ${c.bold('export')}  Read the live experiment through the Admin API into .headcount/experiment.json.
   --api <url>            Flagsmith API base, e.g. https://api.flagsmith.com
@@ -66,6 +81,12 @@ export async function main(argv) {
   if (argv[0] === 'watch') return (await import('./webhook.mjs')).watchCli(argv.slice(1));
   // `suggest` prints one-click fixes for a recorded run; see src/suggest.mjs.
   if (argv[0] === 'suggest') return (await import('./suggest.mjs')).suggestCommand(argv.slice(1));
+  // `mutate` plants known faults in the app's own code and runs the check on each; see src/mutate.mjs.
+  if (argv[0] === 'mutate') return (await import('./mutate.mjs')).mutateCommand(argv.slice(1));
+  // `mcp` serves the checks to coding agents over the Model Context Protocol; see src/mcp.mjs.
+  if (argv[0] === 'mcp') return (await import('./mcp.mjs')).mcpCommand(argv.slice(1));
+  // `badge` writes the experiment health badge for a recorded run; see src/badge.mjs.
+  if (argv[0] === 'badge') return (await import('./badge.mjs')).badgeCommand(argv.slice(1));
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
@@ -106,6 +127,7 @@ export async function main(argv) {
       commit: { type: 'string' },
       repo: { type: 'string' },
       'working-directory': { type: 'string' },
+      'pr-comment': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
     },
@@ -160,6 +182,8 @@ export async function main(argv) {
             .then((m) => m.suggestAfterRun(result, { cwd: values.cwd, base: values.base, diffFile: values['diff-file'] ? resolve(values['diff-file']) : undefined, workingDirectory: values['working-directory'], summaryFile: values.summary, post: Boolean(values.pr), pr: values.pr, commitId: values.commit, repo: values.repo }))
             .catch((err) => (console.error(`headcount: suggestions skipped (${err.message})`), null))
         : null;
+      // The verdict as one sticky comment in the pull request conversation; never fails the job.
+      if (values['pr-comment'] && values.pr) await import('./pr-comment.mjs').then((m) => m.prCommentAfterRun(result, { pr: values.pr, commitId: values.commit, repo: values.repo, workingDirectory: values['working-directory'], suggestions: suggested?.outcome ?? null, summaryFile: values.summary })).catch((err) => console.error(`headcount: pull request comment skipped (${err.message})`));
       if (values.json) console.log(JSON.stringify({ passed: result.passed, rows: result.verdict.rows, causes: result.causes, timing: result.timing }, null, 1));
       else process.stdout.write(`${terminalReport(result)}\n`);
       if (suggested?.suggestions.length && !values.json) process.stdout.write(`${(await import('./suggest.mjs')).suggestionsText(suggested.suggestions)}\n`);
@@ -222,10 +246,14 @@ export async function main(argv) {
           join(dir, 'report.html'),
           errorReport({ message: known ? err.message : String(err?.message ?? err), hint: known ? err.hint : null, spec, run: values['run-id'] ?? '' }),
         );
+        // badge.svg says "no verdict" rather than keeping a previous run's colour.
+        (await import('./badge.mjs')).writeBadge(dir, null);
       } catch {
         // the HTML page is a convenience; the terminal and summary already carry the error
       }
     }
+    // Replace a stale pass or fail comment with "could not run" (not a verdict).
+    if (command === 'run' && values['pr-comment'] && values.pr) await import('./pr-comment.mjs').then((m) => m.prCommentAfterRun(null, { error: known ? err.message : String(err?.message ?? err), pr: values.pr, commitId: values.commit, repo: values.repo, summaryFile: values.summary })).catch(() => {});
     // A check that could not run must not look like an experiment failure on the pull request.
     if (values.summary && command === 'run') {
       const md = [

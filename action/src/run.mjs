@@ -27,6 +27,8 @@ import { terminalReport, markdownSummary, annotations } from './report.mjs';
 import { validateSpec } from './spec.mjs';
 import { captureDashboard } from './dashboard-shot.mjs';
 import { impactFor } from './impact.mjs';
+import { writeBadge } from './badge.mjs';
+import { flagsmithState } from './flagsmith-state.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -272,7 +274,12 @@ export async function run(opts) {
 
     // ---- judge ----
     // What the Flagsmith dashboard would show a person watching the experiment.
-    const dashboardStatus = (await seeded.client.getExperiment(seeded.envKey, seeded.experimentId).catch(() => ({}))).status ?? null;
+    const experimentRead = await seeded.client.getExperiment(seeded.envKey, seeded.experimentId).catch(() => ({}));
+    const dashboardStatus = experimentRead.status ?? null;
+    // Only what the "Flagsmith says" line reads (src/flagsmith-state.mjs); no timestamps.
+    const experimentState = experimentRead.status || experimentRead.experiment_rollout
+      ? { status: experimentRead.status ?? null, experiment_rollout: { rollout_percentage: experimentRead.experiment_rollout?.rollout_percentage ?? null } }
+      : null;
     const factsOpts = { feature: spec.feature.name, tracerPrefix };
     const facts = tracerFacts(proxy.records, factsOpts);
     const { sent, journal: judgedJournal } = buildSent(journal, facts, otherExposures(proxy.records, factsOpts));
@@ -327,6 +334,8 @@ export async function run(opts) {
     };
     // Impact in users (weekly-traffic): lines on a red check only; a bad value becomes a note.
     result.impact = impactFor(result, opts.weeklyTraffic);
+    result.experiment = experimentState;
+    result.flagsmith = flagsmithState(result);
     if (result.impact.note) notes.push(result.impact.note);
 
     // Flagsmith's own results page, before teardown. Never changes the verdict.
@@ -347,7 +356,7 @@ export async function run(opts) {
 
     writeFileSync(paths.records, JSON.stringify(proxy.records, null, 1));
     writeFileSync(join(outDir, 'experiment.json'), JSON.stringify(spec, null, 2));
-    writeFileSync(paths.flagsmith, JSON.stringify({ exposures: fsData.exposures, results: fsData.results, metrics: seeded.metrics, instance }, null, 1));
+    writeFileSync(paths.flagsmith, JSON.stringify({ exposures: fsData.exposures, results: fsData.results, metrics: seeded.metrics, instance, experiment: experimentState }, null, 1));
     const md = markdownSummary(result);
     writeFileSync(paths.summary, md);
     writeFileSync(
@@ -368,12 +377,15 @@ export async function run(opts) {
           flagsmithPatches: stack.patches ?? [],
           speed: { preMigrated: stack.preMigrated, taskMode: stack.taskMode },
           dashboardStatus,
+          flagsmith: result.flagsmith,
           dashboard: result.dashboard ? { status: result.dashboard.status, files: result.dashboard.files, note: result.dashboard.note } : null,
         },
         null,
         1,
       ),
     );
+    // badge.svg beside result.json: the verdict as a shareable badge; never fails the run.
+    writeBadge(outDir, verdict);
     if (opts.summaryFile) appendFileSync(opts.summaryFile, md);
     if (opts.annotate) {
       // GitHub annotations take paths from the repository root, not the working directory.

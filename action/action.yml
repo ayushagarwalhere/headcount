@@ -57,6 +57,10 @@ inputs:
     description: Comma-separated folders or files lint reads (default everything except node_modules, tests and build output).
     required: false
     default: ''
+  lint-sarif:
+    description: 'A path (for example `headcount-lint.sarif`) where lint also writes its findings as SARIF 2.1.0, for github/codeql-action/upload-sarif. Empty (default) writes none. See docs/lint-quickstart.md.'
+    required: false
+    default: ''
   dashboard-screenshot:
     description: '`true` (default) screenshots Flagsmith''s own results page for the experiment before teardown (flagsmith-results.png in the report artifact), using the app''s Playwright; skipped with a note when Playwright is not installed. Never changes the verdict. `false` skips it.'
     required: false
@@ -73,8 +77,12 @@ inputs:
     description: '`true` (default) posts a one-click fix (a review comment with a suggestion block) when a cause sits on a line the pull request added and the fix is an exact edit of that line; pull_request events only. Needs `permissions: pull-requests: write`; without it the fix is still shown in the job summary. `false` turns it off.'
     required: false
     default: 'true'
+  pr-comment:
+    description: '`true` (default) keeps one comment in the pull request conversation with the verdict (headline, cause with a link to the line, impact, per-variant counts, a link to the run), edited in place on every run; one comment per job leg, keyed on `artifact-name`. pull_request events only. Needs `permissions: pull-requests: write`; without it a note goes in the job summary and the job is unaffected. `false` turns it off.'
+    required: false
+    default: 'true'
   github-token:
-    description: Token for posting suggestion review comments.
+    description: Token for posting suggestion review comments and the pull request comment.
     required: false
     default: ${{ github.token }}
 
@@ -88,6 +96,9 @@ outputs:
   result:
     description: Path to the JSON result.
     value: ${{ steps.check.outputs.result }}
+  badge-path:
+    description: 'Path to badge.svg, the experiment health badge written beside the JSON result: `counted`, `not counted: <arm>` or `no verdict`. See docs/badge.md for publishing it from main.'
+    value: ${{ steps.check.outputs.badge }}
   lint-status:
     description: '`clean` (no lint errors), `findings` (lint errors) or `error` (lint could not run); empty when lint is off.'
     value: ${{ steps.lint.outputs.status }}
@@ -111,11 +122,13 @@ runs:
       env:
         HC_BASE: ${{ inputs.base || (github.event_name == 'pull_request' && format('origin/{0}', github.base_ref)) || '' }}
         HC_LINT_SRC: ${{ inputs.lint-src }}
+        HC_LINT_SARIF: ${{ inputs.lint-sarif }}
       run: |
         set +e
         args=(lint --experiment "${{ inputs.experiment }}" --summary "$GITHUB_STEP_SUMMARY" --annotate)
         if [ -n "$HC_BASE" ]; then args+=(--base "$HC_BASE"); fi
         if [ -n "$HC_LINT_SRC" ]; then args+=(--src "$HC_LINT_SRC"); fi
+        if [ -n "$HC_LINT_SARIF" ]; then args+=(--sarif "$HC_LINT_SARIF"); fi
         node "$GITHUB_ACTION_PATH/bin/headcount.mjs" "${args[@]}"
         code=$?
         case $code in
@@ -188,6 +201,9 @@ runs:
         HC_REPO: ${{ github.repository }}
         HC_WORKING_DIRECTORY: ${{ inputs.working-directory }}
         HEADCOUNT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        # Sticky verdict comment, one per leg (the marker key must not change between reruns).
+        HC_PR_COMMENT: ${{ inputs.pr-comment == 'true' && github.event_name == 'pull_request' }}
+        HEADCOUNT_COMMENT_LEG: ${{ inputs.artifact-name || format('{0}-{1}', github.job, inputs.driver) }}
       run: |
         set +e
         args=(run --experiment "${{ inputs.experiment }}" --workers "${{ inputs.workers }}" --port "${{ inputs.port }}"
@@ -198,12 +214,14 @@ runs:
         if [ -n "$HC_BASE" ]; then args+=(--base "$HC_BASE"); fi
         if [ -n "$HC_FLAGSMITH_PATCHES" ]; then args+=(--flagsmith-patches "$HC_FLAGSMITH_PATCHES"); fi
         if [ "$HC_SUGGEST" = "true" ]; then args+=(--suggest --pr "$HC_PR" --commit "$HC_HEAD_SHA" --repo "$HC_REPO" --working-directory "$HC_WORKING_DIRECTORY"); fi
+        if [ "$HC_PR_COMMENT" = "true" ]; then args+=(--pr-comment); if [ "$HC_SUGGEST" != "true" ]; then args+=(--pr "$HC_PR" --commit "$HC_HEAD_SHA" --repo "$HC_REPO" --working-directory "$HC_WORKING_DIRECTORY"); fi; fi
         node "$GITHUB_ACTION_PATH/bin/headcount.mjs" "${args[@]}"
         code=$?
         if [ -f "$RUNNER_TEMP/headcount/report.html" ]; then
           printf '\nFull report: download the `%s` artifact and open `report.html`.\n' "${{ inputs.artifact-name || format('headcount-report-{0}-{1}', github.job, github.run_attempt) }}" >> "$GITHUB_STEP_SUMMARY"
         fi
         echo "result=$RUNNER_TEMP/headcount/result.json" >> "$GITHUB_OUTPUT"
+        echo "badge=$RUNNER_TEMP/headcount/badge.svg" >> "$GITHUB_OUTPUT"
         case $code in
           0) echo "status=pass" >> "$GITHUB_OUTPUT"; echo "passed=true" >> "$GITHUB_OUTPUT" ;;
           1) echo "status=fail" >> "$GITHUB_OUTPUT"; echo "passed=false" >> "$GITHUB_OUTPUT" ;;
@@ -219,6 +237,7 @@ runs:
         path: |
           ${{ runner.temp }}/headcount/report.html
           ${{ runner.temp }}/headcount/flagsmith-*.png
+          ${{ runner.temp }}/headcount/badge.svg
         if-no-files-found: ignore
 
     - name: Upload the run record

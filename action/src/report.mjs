@@ -5,6 +5,7 @@ import { c, table, mark, formatDuration } from './ui.mjs';
 import { armHeadline, failingArms, metricVariants, CONTROL, SRM_UPSTREAM_NOTE } from './verdict.mjs';
 import { primaryCause } from './causes.mjs';
 import { dashboardSummaryLine, RESULTS_FILE } from './dashboard-shot.mjs';
+import { badgeState, BADGE_FILE, DOCS_URL as BADGE_DOCS } from './badge.mjs';
 
 const pct = (x) => (x == null ? '' : `${(x * 100).toFixed(1)}%`);
 const signedPct = (x) => (x == null ? '' : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
@@ -70,6 +71,7 @@ export function terminalReport(result) {
   out.push('');
   out.push(`${c.bold('Headcount')}  ${spec.experiment.name}  ${c.grey(`(${spec.feature.name})`)}   ${status}`);
   out.push(c.grey(`  Flagsmith ${result.flagsmithVersion} booted for this run · run ${result.run} · ${verdict.rows.find((r) => r.id === 'exposures') ? result.tracersSent : 0} tracers`));
+  if (result.flagsmith?.sentence) out.push(`  ${c.bold('Flagsmith says:')}${result.flagsmith.sentence.slice('Flagsmith says:'.length)}`);
   out.push('');
 
   out.push(c.bold("  Flagsmith's results"));
@@ -164,6 +166,7 @@ export function markdownSummary(result) {
   const icon = verdict.passed ? '✅' : '❌';
   md.push(`## ${icon} Headcount: ${verdict.passed ? 'every arm is still counted' : 'this pull request breaks the experiment'}`);
   md.push('');
+  if (result.flagsmith?.sentence) md.push(`**Flagsmith says:**${esc(result.flagsmith.sentence.slice('Flagsmith says:'.length))}`, '');
   md.push(
     `**${esc(spec.experiment.name)}** on flag \`${spec.feature.name}\`, checked against open-source Flagsmith ${result.flagsmithVersion} booted for this run, with ${result.tracersSent} tracer identities driven through the app's own tests.`,
   );
@@ -219,6 +222,7 @@ export function markdownSummary(result) {
   const shotLine = dashboardSummaryLine(result.dashboard, { artifact: result.dashboard?.artifact });
   if (shotLine) md.push(shotLine, '');
   md.push(`**Run time:** ${timingLine(timing)}.`);
+  md.push('', `**Badge:** \`${BADGE_FILE}\` beside report.html reads "${badgeState(verdict).message}". To show it in a README, [publish it from main](${BADGE_DOCS}).`);
   if (result.notes?.length) {
     md.push('');
     for (const n of result.notes) md.push(`> ${esc(n)}`);

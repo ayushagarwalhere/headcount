@@ -20,6 +20,7 @@ import { readJournal } from './driver.mjs';
 import { svgWheel } from '../report/svg.mjs';
 import { layout, stripeNotes, defaultMetric, wheelMetrics } from '../report/scene/geometry.mjs';
 import { dashboardSection, embeddable } from './dashboard-shot.mjs';
+import { badgeState, BADGE_FILE, DOCS_URL as BADGE_DOCS } from './badge.mjs';
 
 const ASSETS = new URL('../report/assets/', import.meta.url);
 const UPSTREAM_SRM = 'https://github.com/Flagsmith/flagsmith/issues/8798';
@@ -161,6 +162,8 @@ export function reportData(result, { source, benchTitle } = {}) {
     primaryCause: primaryCause(result.causes ?? [])?.id ?? null,
     failing: failingArms(verdict),
     headlines: Object.fromEntries(verdict.arms.map((a) => [a.label, armHeadline(verdict, a.label)])),
+    // The experiment's own state as Flagsmith returned it (src/flagsmith-state.mjs).
+    flagsmithSays: result.flagsmith?.sentence ? stripDates(result.flagsmith.sentence) : null,
     impact: result.impact?.lines?.length ? { lines: result.impact.lines.map((l) => l.line), footnote: result.impact.footnote } : null,
     results: resultsTable(result),
     timing: { boot: t.boot ?? null, seed: t.seed ?? null, drive: t.drive ?? null, settle: t.settle ?? null, refresh: t.refresh ?? null, total: t.total ?? null },
@@ -292,6 +295,7 @@ function verdictBlock(d) {
   </div>
   <h1 id="hc-h1">${h1}</h1>
   ${sub}
+  ${d.flagsmithSays ? `<p class="sub flagsmith-says"><strong>Flagsmith says:</strong>${esc(d.flagsmithSays.replace(/^Flagsmith says:/, ''))}</p>` : ''}
   ${cause}
 </section>`;
 }
@@ -508,8 +512,14 @@ function notesSection(d) {
 
 function footer(d) {
   const v = d.flagsmithVersion ? ` ${esc(d.flagsmithVersion)}` : '';
-  if (d.state === 'error') return '<footer class="foot"><p>Headcount stopped before Flagsmith was asked to count, so this page holds no count. Tracer identities are synthetic.</p></footer>';
-  return `<footer class="foot"><p>Every number on this page was returned by open-source Flagsmith${v} booted for run <span class="mono">${esc(d.run)}</span>, or recorded by Headcount's tracer driver. Tracer identities <span class="mono">hc-${esc(d.run)}-‹n›</span> are synthetic.</p></footer>`;
+  if (d.state === 'error') return '<footer class="foot"><p>Headcount stopped before Flagsmith was asked to count, so this page holds no count. Tracer identities are synthetic.</p>' + badgeLine(d) + '</footer>';
+  return `<footer class="foot"><p>Every number on this page was returned by open-source Flagsmith${v} booted for run <span class="mono">${esc(d.run)}</span>, or recorded by Headcount's tracer driver. Tracer identities <span class="mono">hc-${esc(d.run)}-‹n›</span> are synthetic.</p>${badgeLine(d)}</footer>`;
+}
+
+// Points at badge.svg beside the page: the same verdict as a badge for a README.
+function badgeLine(d) {
+  const message = badgeState(d.state === 'error' ? null : d).message;
+  return `<p class="badge-line">Badge: <a href="${BADGE_FILE}">${BADGE_FILE}</a> beside this page reads <span class="mono">${esc(message)}</span>. <a href="${BADGE_DOCS}">Publish it from main</a> to show it in a README.</p>`;
 }
 
 export function pageShell({ title, body, data, extraCss = '' }) {
