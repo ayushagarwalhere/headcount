@@ -4,6 +4,8 @@
 
 **18 real repos: 11 real findings, 2 false positives. All 11 real ones are in Flagsmith's own dashboard: 9 `flagsmith.trackEvent()` calls and 2 `flagsmith.getExperimentFlag()` exposures with no `flushEvents()` after them (low impact).**
 
+Reported to Flagsmith: [issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184).
+
 The benchmark in [lint.md](lint.md) runs on faults we planted ourselves. This page runs `headcount lint` on code we did not write, at pinned commits, and reports every finding with our verdict. The first run found 84 findings, 76 of them false positives, from two lint bugs. Both are fixed; see [History](#history).
 
 ## Short version

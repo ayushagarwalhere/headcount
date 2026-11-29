@@ -179,7 +179,7 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 | Developer tools | A merge gate for experiment instrumentation, plus the same check from a laptop. |
 | Easy for others to reuse | One step in an existing Playwright job, one committed file, a dozen lines in a test. |
 
-**Shared with the Flagsmith team.** [Show and tell discussion](https://github.com/Flagsmith/flagsmith/discussions/9182), [the sample-ratio fix offered on #9128](https://github.com/Flagsmith/flagsmith/issues/9128#issuecomment-7254077868), and [a docs pull request](https://github.com/Flagsmith/flagsmith/pull/9183) adding a "catch this in CI" tip to the experiment troubleshooting page.
+**Shared with the Flagsmith team.** [Show and tell discussion](https://github.com/Flagsmith/flagsmith/discussions/9182), [the sample-ratio fix offered on #9128](https://github.com/Flagsmith/flagsmith/issues/9128#issuecomment-7254077868), and [a docs pull request](https://github.com/Flagsmith/flagsmith/pull/9183) adding a "catch this in CI" tip to the experiment troubleshooting page. Headcount's lint also found tracked events and exposures that Flagsmith's own dashboard never flushes: [issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184).
 
 ## Limitations
 
