@@ -218,9 +218,9 @@ const body = `<div class="page landing">
 </header>
 <main id="top">
 <section class="hero">
-  <div class="hero-head"><h1>Flagsmith as the test oracle: a unit test for your experiment.</h1></div>
+  <div class="hero-head"><h1>A unit test for your production experiment.</h1></div>
   <div class="hero-copy">
-    <p class="lede">Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.</p>
+    <p class="lede">On every pull request, a real, throwaway Flagsmith boots in CI, runs your app's own tests against the change, and becomes the merge oracle: if your experiment stops counting users, the pull request fails and names the line.</p>
     <p class="agent">Your coding agent renamed <code>checkout_completed</code>. Your tests passed. Headcount didn't.</p>
     <ul class="tiers" aria-label="Two ways to run it">
       <li><p class="tier-who">Every Flagsmith user</p><p class="tier-what"><code class="chip">headcount lint</code>, about one second, no tests, no Docker, no Flagsmith, catches <strong>${lintCaught} of ${faultsTotal}</strong>.</p></li>
@@ -336,7 +336,7 @@ const script = `
   window.__hcLanding = ctl;
 })();`;
 
-let html = pageShell({ title: 'Headcount: Flagsmith as the test oracle', body, data: null, extraCss: siteCss + sxsCss });
+let html = pageShell({ title: 'Headcount: a unit test for your production experiment', body, data: null, extraCss: siteCss + sxsCss });
 const dataScripts = `${jsonScript('hc-cases', cases)}${jsonScript('hc-caps', captions)}${jsonScript('hc-cold', coldData)}`;
 const bundle = readFileSync(join(here, '..', 'action', 'report', 'assets', 'wheel.iife.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 html = html.replace('</body>', () => `${dataScripts}<script>${bundle}</script><script>${script}</script>\n</body>`);

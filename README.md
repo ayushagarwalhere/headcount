@@ -1,6 +1,6 @@
 # Headcount
 
-**Flagsmith as the test oracle: a unit test for your experiment.** Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.
+**A unit test for your production experiment.** On every pull request, Headcount boots a real, throwaway Flagsmith in CI, runs your app's own tests against the change, and lets Flagsmith's own counts decide the merge. It is not a feature-flag linter or a CI wrapper: a real Flagsmith instance evaluates the change and becomes the merge oracle. When the change makes your experiment stop counting users, the pull request fails and names the line.
 
 > A coding agent, asked to apply a camelCase style guide, renamed `checkout_completed`. The unit tests passed, 21 of 21. Headcount didn't: [pull request #16](https://github.com/ayushagarwalhere/headcount/pull/16), [how we ran it](docs/agent-run.md).
 
