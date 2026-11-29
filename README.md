@@ -1,10 +1,51 @@
 # Headcount
 
-**Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.**
+**Flagsmith as the test oracle: a unit test for your experiment.** Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.
 
-[![A red check on pull request #2: "Headcount: The event name does not match the metric exactly: sample-app/public/app.mjs#L68. Metric expects checkout_completed, app sends checkoutCompleted in variation show-paypal."](docs/red-check-pr2.png)](https://github.com/ayushagarwalhere/headcount/pull/2)
+> Your coding agent renamed `checkout_completed`. Your tests passed. Headcount didn't.
 
-*A real check on [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its Actions run](https://github.com/ayushagarwalhere/headcount/actions/runs/46169785663)). The app's unit tests pass. Headcount fails it and names the line that broke the experiment.*
+![Left: Flagsmith's own dashboard for the experiment says Running, with show-paypal at 0.0%. Right: Headcount's check on the same pull request is red and names sample-app/public/app.mjs line 68.](docs/hero.png)
+
+On [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its Actions run](https://github.com/ayushagarwalhere/headcount/actions/runs/46169785663)) the app's unit tests pass and Flagsmith's dashboard still says Running. Headcount's check says:
+
+> At 84,000 users a week who reach the paypal_button flag and match the PayPal markets audience, this PR would leave **about 4,200 show-paypal users a week (about 600 a day)** whose Checkout Completion conversions Flagsmith would not count.
+
+(84,000 is the sample's assumed weekly traffic. The rest is the experiment's 10% rollout and 50% split times what the run lost. [docs/impact.md](docs/impact.md))
+
+**Two tiers.**
+- **Every Flagsmith user:** `npx -y github:ayushagarwalhere/headcount lint` reads your code in under a second once installed: no tests, no Docker, no Flagsmith. It catches 9 of 13 planted faults with your experiment export, 5 of 13 without. [docs/lint-quickstart.md](docs/lint-quickstart.md)
+- **Teams with end-to-end tests:** the full check boots real Flagsmith in CI, catches 13 of 13 and names the line.
+
+**A check that fixes.** On [pull request #15](https://github.com/ayushagarwalhere/headcount/pull/15), a refactor moved event names into one module and wrote `checkoutCompleted`. Headcount went red, posted a one-click suggestion on the exact line, the suggestion was committed, and the check went green.
+
+| Red, with the line named | One-click suggestion | Green after the fix |
+|---|---|---|
+| ![Run failed on both jobs](docs/loop-1-red.png) | ![Suggested change on events.mjs line 4](docs/loop-2-suggestion.png) | ![Run passed after the suggestion was applied](docs/loop-3-green.png) |
+
+**What only Headcount does:** names the broken line in your diff, suggests the fix, and keeps the experiment and the code in step both ways (a rollout changed in Flagsmith's dashboard becomes a pull request through `headcount watch`, [docs/webhook.md](docs/webhook.md)).
+
+## Flagsmith at the core
+
+Headcount is built on Flagsmith's own features, and every verdict is a number a real Flagsmith instance returned.
+
+| Flagsmith feature | Where Headcount uses it | Evidence |
+|---|---|---|
+| Self-hosted open-source Flagsmith, pinned release 2.295.2, booted per run | [action/compose/flagsmith.yml](action/compose/flagsmith.yml), [action/src/boot.mjs](action/src/boot.mjs) | [Actions run for PR #2](https://github.com/ayushagarwalhere/headcount/actions/runs/46169785663) |
+| Experimentation: experiment with rollout, split and audience, created and started via the Admin API | [action/src/seed.mjs](action/src/seed.mjs), [action/src/flagsmith.mjs](action/src/flagsmith.mjs) | [sample-app/.headcount/experiment.json](sample-app/.headcount/experiment.json) |
+| Multivariate flag with keyed variations (mv-options) | [action/src/seed.mjs](action/src/seed.mjs), [action/src/run.mjs](action/src/run.mjs) | [PR #5](https://github.com/ayushagarwalhere/headcount/pull/5) (variation lost its key) |
+| Segments and identity traits (audience on `country`) | [action/src/seed.mjs](action/src/seed.mjs), [sample-app/public/app.mjs](sample-app/public/app.mjs) | [PR #6](https://github.com/ayushagarwalhere/headcount/pull/6) (trait renamed) |
+| Committed rollout percentage and split, for impact in users | [action/src/impact.mjs](action/src/impact.mjs) | [docs/impact.md](docs/impact.md) |
+| Identities and remote evaluation (client SDK `identify()`, `getExperimentFlag()`) | [sample-app/public/app.mjs](sample-app/public/app.mjs) | [PR #4](https://github.com/ayushagarwalhere/headcount/pull/4) (identified after the flag read) |
+| Server-side SDK, local evaluation from the environment document (`ser.` key created via API) | [sample-app/service/checkout-api.mjs](sample-app/service/checkout-api.mjs), [action/src/seed.mjs](action/src/seed.mjs) | [PR #12](https://github.com/ayushagarwalhere/headcount/pull/12), [docs/server-side.md](docs/server-side.md) |
+| Event tracking: `trackEvent()`, `$flag_exposure`, `flushEvents()` | [sample-app/public/app.mjs](sample-app/public/app.mjs), [action/src/proxy.mjs](action/src/proxy.mjs) | [PR #2](https://github.com/ayushagarwalhere/headcount/pull/2), [PR #7](https://github.com/ayushagarwalhere/headcount/pull/7) |
+| Metrics and the Flagsmith-database warehouse connection, created via API | [action/src/seed.mjs](action/src/seed.mjs), [action/src/run.mjs](action/src/run.mjs) | [PR #1](https://github.com/ayushagarwalhere/headcount/pull/1) (event renamed) |
+| Exposures and results endpoints (+ refresh) as the oracle | [action/src/run.mjs](action/src/run.mjs), [action/src/verdict.mjs](action/src/verdict.mjs) | [action/test/fixtures/paypal-only-event-name.json](action/test/fixtures/paypal-only-event-name.json) |
+| Sample ratio (`srm_p_value`) and the upstream fix | [action/src/verdict.mjs](action/src/verdict.mjs), [action/compose/flagsmith.srm-patch.yml](action/compose/flagsmith.srm-patch.yml) | [upstream/srm-p-value/evidence/e2e-patched.json](upstream/srm-p-value/evidence/e2e-patched.json), [offered on #9128](https://github.com/Flagsmith/flagsmith/issues/9128#issuecomment-7254077868) |
+| Organisation webhook, `AUDIT_LOG_CREATED` with HMAC signature (`headcount watch`) | [action/src/webhook.mjs](action/src/webhook.mjs) | [action/test/fixtures/webhook/rollout-drift.json](action/test/fixtures/webhook/rollout-drift.json) |
+| The dashboard's experiment results page | [action/src/dashboard-shot.mjs](action/src/dashboard-shot.mjs) | [action/docs/flagsmith-results-paypal-only-event-name.png](action/docs/flagsmith-results-paypal-only-event-name.png) |
+| Admin API export (`headcount export`, `export --check`) | [action/src/export.mjs](action/src/export.mjs) | [sample-app/.headcount/experiment.json](sample-app/.headcount/experiment.json) |
+
+Take Flagsmith out and there is nothing left to check.
 
 ## Try it yourself
 
@@ -107,6 +148,11 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 
 - **One-click fixes**: when the cause is an exact edit of a line the pull request added (an event name, a trait key or its case, a timestamp in seconds), Headcount comments a suggestion block on that line. Needs `permissions: pull-requests: write`. [docs/suggestions.md](docs/suggestions.md)
 - **Impact in users**: set `weekly-traffic` and a red check also says about how many users a week each failing variant would leave uncounted, from the committed rollout and split. [docs/impact.md](docs/impact.md)
+- **Mutation score**: `headcount mutate` plants the known fault classes into your own code, one call site at a time, and runs the full check on each. On the sample: the browser job catches 6 of 10, the checkout API job 3 of 10, both jobs together 9 of 10. A removed server `close()` passes both. [docs/mutate.md](docs/mutate.md)
+- **Verdict in the pull request**: one comment per job with the cause linked to its line, the impact and the counts, edited in place on every run, plus a "Flagsmith says" line quoting Flagsmith's own view of the experiment. [docs/pr-comment.md](docs/pr-comment.md)
+- **MCP server**: `headcount mcp` gives coding agents `lint`, `explain_experiment`, `check`, `suggest_fix` and `mutate`, so an agent checks its own edit before it pushes. [docs/mcp.md](docs/mcp.md)
+- **Lint on code we did not write**: run on 18 public repos that use the Flagsmith SDK. [docs/real-world.md](docs/real-world.md)
+- **Experiment health badge**: [docs/badge.md](docs/badge.md)
 - **Lint pre-check**: reads the code in under a second, before Flagsmith boots. Caught 9 of 13; the other 4 leave no mark in the source. [docs/lint.md](docs/lint.md)
 - **Server-side SDK with local evaluation**: driven over HTTP (`driver: http`), as the sample's checkout API does. [docs/server-side.md](docs/server-side.md)
 - **Flagsmith's results page in the report**, captured after the verdict; it never changes the verdict. [docs/dashboard-screenshot.md](docs/dashboard-screenshot.md)
@@ -132,6 +178,8 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 | Integrations and plugins | A GitHub Action (`action/action.yml`) that runs on hosted CI in this repo ([Actions](https://github.com/ayushagarwalhere/headcount/actions)). A GitLab CI template (`action/gitlab/headcount.gitlab-ci.yml`) that has not run on hosted GitLab yet. |
 | Developer tools | A merge gate for experiment instrumentation, plus the same check from a laptop. |
 | Easy for others to reuse | One step in an existing Playwright job, one committed file, a dozen lines in a test. |
+
+**Shared with the Flagsmith team.** [Show and tell discussion](https://github.com/Flagsmith/flagsmith/discussions/9182), [the sample-ratio fix offered on #9128](https://github.com/Flagsmith/flagsmith/issues/9128#issuecomment-7254077868), and [a docs pull request](https://github.com/Flagsmith/flagsmith/pull/9183) adding a "catch this in CI" tip to the experiment troubleshooting page.
 
 ## Limitations
 
