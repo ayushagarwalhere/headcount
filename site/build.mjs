@@ -71,6 +71,52 @@ const defaultCase = recorded('event-name-case') ? 'event-name-case' : recorded('
 const faultsRecorded = FAULTS.filter((f) => f.cause && rowOf(f.id) && (rowOf(f.id).headcountExit === 0 || rowOf(f.id).headcountExit === 1)).length;
 const faultsTotal = FAULTS.filter((f) => f.cause).length;
 
+// Live fault pull requests: FAULTS is in the same order as the README's "Try it yourself" table (#1 to #14).
+const REPO = 'https://github.com/ayushagarwalhere/headcount';
+const prOf = (id) => { const i = FAULTS.findIndex((f) => f.id === id); return i < 0 ? null : { n: i + 1, url: `${REPO}/pull/${i + 1}` }; };
+const causeFaults = FAULTS.filter((f) => f.cause);
+const lintCaught = causeFaults.filter((f) => /^error/.test(rowOf(f.id)?.lint ?? '')).length;
+const fullCaught = causeFaults.filter((f) => rowOf(f.id)?.headcountExit === 1).length;
+const paypal = cases['paypal-only-event-name'];
+const paypalLoc = paypal ? (paypal.causes.find((x) => x.id === paypal.primaryCause) ?? paypal.causes[0])?.location : null;
+const paypalLine = paypalLoc?.line ?? null;
+
+// The side-by-side: docs/hero.png when it exists, otherwise the two committed screenshots.
+const pngUri = (rel) => { const f = join(here, '..', rel); return existsSync(f) ? `data:image/png;base64,${readFileSync(f).toString('base64')}` : null; };
+const heroPng = pngUri('docs/hero.png');
+const brokenAt = paypalLine ? `broken, at line ${esc(paypalLine)}` : 'broken';
+const sideCaption = `Flagsmith says Running. Headcount says ${brokenAt}.`;
+let sideBySide = '';
+let sxsCss = '';
+if (heroPng) {
+  sideBySide = `<figure class="sxs sxs-one"><div class="sxs-scroll" tabindex="0" role="region" aria-label="Side-by-side screenshot, scrolls sideways on small screens"><img src="${heroPng}" alt="Left: the Flagsmith dashboard shows the PayPal button experiment as Running, with the show-paypal arm at 0.0% conversion. Right: the pull request check is red, and Headcount's annotation points at sample-app/public/app.mjs line ${esc(paypalLine ?? '')}: the metric expects checkout_completed, the app sends checkoutCompleted." decoding="async"></div><p class="sxs-hint" aria-hidden="true">Swipe sideways to see both screens.</p><figcaption class="sxs-cap">${sideCaption}</figcaption></figure>`;
+} else {
+  const fs = pngUri('action/docs/flagsmith-results-paypal-only-event-name.png');
+  const gh = pngUri('docs/red-check-pr2.png');
+  if (fs && gh) {
+    // Each PNG is embedded once, as a CSS background; the crops below are windows onto it.
+    sxsCss = `.src-fs{background-image:url(${fs})}.src-gh{background-image:url(${gh})}`;
+    const W = { fs: [1440, 2238], gh: [1518, 446] };
+    const crop = (src, x, y, w, h, scale, label) => {
+      const [iw, ih] = W[src];
+      const bx = iw === w ? 0 : (x / (iw - w)) * 100;
+      const by = ih === h ? 0 : (y / (ih - h)) * 100;
+      return `<div class="crop src-${src}" role="img" aria-label="${esc(label)}" style="max-width:${Math.round(w * scale)}px;aspect-ratio:${w}/${h};background-size:${((iw / w) * 100).toFixed(2)}% auto;background-position:${bx.toFixed(2)}% ${by.toFixed(2)}%"></div>`;
+    };
+    sideBySide = `<figure class="sxs">
+  <div class="sxs-pane sxs-fs"><p class="sxs-lab caps">Flagsmith dashboard</p>
+    ${crop('fs', 290, 100, 420, 70, 1, 'Flagsmith experiment PayPal button at checkout, status Running.')}
+    ${crop('fs', 290, 1096, 480, 178, 0.92, 'Flagsmith results: Control, 26 exposures, 80.8% conversion. show-paypal, 26 exposures, 0.0% conversion.')}
+  </div>
+  <div class="sxs-pane sxs-gh"><p class="sxs-lab caps">Headcount on the pull request</p>
+    ${crop('gh', 70, 160, 1300, 240, 0.56, `GitHub check annotation, error. Experiment still counted (browser): process completed with exit code 1. Headcount: The event name does not match the metric exactly, at sample-app/public/app.mjs line ${paypalLine ?? ''}. Metric expects checkout_completed, app sends checkoutCompleted in variation show-paypal.`)}
+    <p class="sxs-pr"><a href="${REPO}/pull/${prOf('paypal-only-event-name')?.n ?? 2}">Open this pull request (#${prOf('paypal-only-event-name')?.n ?? 2})</a></p>
+  </div>
+  <figcaption>${sideCaption}</figcaption>
+</figure>`;
+  }
+}
+
 function verdictWord(r) {
   if (!r) return 'not run yet';
   if (r.headcountExit === 1) return 'Fails the PR';
@@ -125,13 +171,13 @@ const proofRows = allCases
     const d = cases[c.id];
     const dialSvg = d ? svgMicroDial(d) : svgMicroDial(coldData);
     const cells = [
-      ['Planted pull request', `<span class="pf-title">${esc(c.title)}</span>`],
+      ['Planted pull request', prOf(c.id) ? `<a class="pf-title" href="${prOf(c.id).url}">${esc(c.title)}</a> <span class="pf-pr mono">#${prOf(c.id).n}</span>` : `<span class="pf-title">${esc(c.title)}</span>`],
       ['Cause it plants', esc(c.doc ?? (c.id.startsWith('unchanged') ? 'none' : ''))],
       ['Path', r?.path ? esc(r.path) : '<span class="quiet">n/a</span>'],
       ['Stock pipeline', r ? `unit tests ${esc(r.unitTests)} / dashboard ${esc(r.dashboard)}` : '<span class="quiet">not run yet</span>'],
       ['Lint (static)', r?.lint ? esc(r.lint) : '<span class="quiet">not run</span>'],
       ['Headcount', r ? `<span class="word word-${r.headcountExit === 1 ? 'fail' : r.headcountExit === 0 ? 'pass' : 'skip'}">${esc(verdictWord(r).toUpperCase())}</span>` : '<span class="quiet">not run yet</span>'],
-      ['Cause named', r?.firstCause ? esc(r.firstCause.title) : r ? '—' : '<span class="quiet">not run yet</span>'],
+      ['Cause named', r?.firstCause ? esc(r.firstCause.title) : r ? 'none' : '<span class="quiet">not run yet</span>'],
       ['Boot to verdict', r?.bootToVerdictMs != null ? `<span class="mono">${esc(formatDuration(r.bootToVerdictMs))}</span>` : '<span class="quiet">n/a</span>'],
     ];
     return { c, dialSvg, cells };
@@ -140,7 +186,7 @@ const proofRows = allCases
 const proofTable = `<div class="tbl-wrap"><table class="results proof">
 <thead><tr><th scope="col" class="l"><span class="sr">Wheel</span></th>${proofRows[0].cells.map(([h]) => `<th scope="col" class="l">${h}</th>`).join('')}</tr></thead>
 <tbody>${proofRows.map(({ c, dialSvg, cells }) => `<tr data-case="${esc(c.id)}"><td class="micro">${dialSvg}</td>${cells.map(([, v]) => `<td class="l">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-<div class="results-dl">${proofRows.map(({ c, dialSvg, cells }) => `<dl class="rdl"><div class="rdl-h pf-h">${dialSvg}<span>${esc(c.title)}</span></div>${cells.slice(1).map(([h, v]) => `<div class="rd-row"><dt>${h}</dt><dd>${v}</dd></div>`).join('')}</dl>`).join('')}</div>`;
+<div class="results-dl">${proofRows.map(({ c, dialSvg, cells }) => `<dl class="rdl"><div class="rdl-h pf-h">${dialSvg}${prOf(c.id) ? `<span><a href="${prOf(c.id).url}">${esc(c.title)}</a> <span class="pf-pr mono">#${prOf(c.id).n}</span></span>` : `<span>${esc(c.title)}</span>`}</div>${cells.slice(1).map(([h, v]) => `<div class="rd-row"><dt>${h}</dt><dd>${v}</dd></div>`).join('')}</dl>`).join('')}</div>`;
 
 const allFaultsRecorded = faultsRecorded === faultsTotal;
 const summaryHtml = allFaultsRecorded && bench.summary.length
@@ -168,17 +214,36 @@ const yaml = `- uses: ayushagarwalhere/headcount/action@v1
 const body = `<div class="page landing">
 <header class="lnav">
   <a class="brand" href="#top"><span class="caps">Headcount</span></a>
-  <nav aria-label="Sections"><a href="#install">Install</a><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#limits">Limits</a><a href="https://github.com/ayushagarwalhere/headcount">Source</a></nav>
+  <nav aria-label="Sections"><a href="#install">Install</a><a href="#only">Why Headcount</a><a href="#wheel">Wheel</a><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#limits">Limits</a><a href="https://github.com/ayushagarwalhere/headcount">Source</a></nav>
 </header>
 <main id="top">
 <section class="hero">
+  <div class="hero-head"><h1>Flagsmith as the test oracle: a unit test for your experiment.</h1></div>
   <div class="hero-copy">
-    <h1>Will this pull request break your experiment?</h1>
-    <p class="lede">Headcount boots open-source Flagsmith inside CI, sends tracer identities through every arm of your experiment, and fails the pull request when Flagsmith stops counting one.</p>
-    <p class="second">Flagsmith's own troubleshooting list says SDKs skip a mistyped event silently. The experiment keeps saying Running. Headcount asks Flagsmith to count before you merge.</p>
+    <p class="lede">Headcount fails a pull request when the change makes your Flagsmith experiment stop counting users.</p>
+    <p class="agent">Your coding agent renamed <code>checkout_completed</code>. Your tests passed. Headcount didn't.</p>
+    <ul class="tiers" aria-label="Two ways to run it">
+      <li><p class="tier-who">Every Flagsmith user</p><p class="tier-what"><code class="chip">headcount lint</code>, about one second, no tests, no Docker, no Flagsmith, catches <strong>${lintCaught} of ${faultsTotal}</strong>.</p></li>
+      <li><p class="tier-who">Teams with end-to-end tests</p><p class="tier-what">The full check, real Flagsmith in CI, catches <strong>${fullCaught} of ${faultsTotal}</strong> and names the line.</p></li>
+    </ul>
     <div class="yaml" id="install"><pre><code>${esc(yaml)}</code></pre><button type="button" class="btn btn-quiet" data-copy="${esc(yaml)}">Copy</button></div>
-    <p class="more"><a href="#proof">See the planted-fault benchmark</a></p>
+    <p class="more"><a href="#proof">See all ${FAULTS.length} planted faults, each a live pull request</a></p>
   </div>
+  <div class="hero-side">${sideBySide}</div>
+</section>
+
+<section class="sect two" id="only" aria-labelledby="h-only">
+  <h2 id="h-only" class="caps-h">What only Headcount does</h2>
+  <ol class="only">
+    <li><h3>Names the broken line.</h3><p>Not just a red check: the file and line that stopped the count${paypalLoc ? `, such as <code class="chip">${esc(paypalLoc.file)}:${esc(paypalLoc.line)}</code>` : ''}.</p></li>
+    <li><h3>Suggests the fix.</h3><p>A one-click suggestion on the pull request. The author clicks Commit suggestion and the experiment counts again.</p></li>
+    <li><h3>Catches dashboard drift.</h3><p>A rollout change made in Flagsmith becomes a pull request against the committed experiment file, which Headcount then checks. Experiments as code, both ways.</p></li>
+  </ol>
+</section>
+
+<section class="sect inst" id="wheel" aria-labelledby="h-wheel">
+  <h2 id="h-wheel" class="caps-h">Watch it count</h2>
+  <div class="inst-grid">
   <div class="hero-inst">
     <figure class="wheel" id="hc-wheel">
       <div class="wheel-stage" role="group" tabindex="0" aria-roledescription="instrument" aria-label="Banding wheel: ${firstData.arms.length} arms. Incised scale is tracers sent by Headcount; glaze is what Flagsmith counted." aria-describedby="hc-keys">
@@ -188,6 +253,8 @@ const body = `<div class="page landing">
       </div>
       <figcaption class="sr" id="hc-keys">Up and Down move between stripes, Left and Right move one tick, Home and End jump to the first tick and the pin, P toggles plan and elevation, R replays.</figcaption>
     </figure>
+  </div>
+  <div class="inst-side">
     <div class="dial-cap" id="dial-cap" aria-live="polite">${cap0.html}</div>
     <div class="cap-row"><p class="lab">Lab run of the Kiln &amp; Co. sample against Flagsmith${flagsmithTag ? ` ${esc(flagsmithTag)}` : ''} with synthetic tracer identities, recorded by <code class="chip">node faults/bench.mjs</code>.</p><button type="button" class="btn" id="hc-replay" data-js-only>Replay</button></div>
     <fieldset class="dial" id="dial">
@@ -195,6 +262,7 @@ const body = `<div class="page landing">
       <div class="dial-opts">${dial}</div>
     </fieldset>
     <p class="dial-err" id="dial-err" role="status" hidden>That case's data could not be read. The table below still has its row.</p>
+  </div>
   </div>
 </section>
 
@@ -268,7 +336,7 @@ const script = `
   window.__hcLanding = ctl;
 })();`;
 
-let html = pageShell({ title: 'Headcount: will this pull request break your experiment?', body, data: null, extraCss: siteCss });
+let html = pageShell({ title: 'Headcount: Flagsmith as the test oracle', body, data: null, extraCss: siteCss + sxsCss });
 const dataScripts = `${jsonScript('hc-cases', cases)}${jsonScript('hc-caps', captions)}${jsonScript('hc-cold', coldData)}`;
 const bundle = readFileSync(join(here, '..', 'action', 'report', 'assets', 'wheel.iife.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 html = html.replace('</body>', () => `${dataScripts}<script>${bundle}</script><script>${script}</script>\n</body>`);
