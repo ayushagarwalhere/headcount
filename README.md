@@ -6,15 +6,38 @@
 
 ![Left: Flagsmith's own dashboard for the experiment says Running, with show-paypal at 0.0%. Right: Headcount's check on the same pull request is red and names sample-app/public/app.mjs line 68.](docs/hero.png)
 
-On [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its Actions run](https://github.com/ayushagarwalhere/headcount/actions/runs/46169785663)) the app's unit tests pass and Flagsmith's dashboard still says Running. Headcount's check says:
+On [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its Actions run](https://github.com/ayushagarwalhere/headcount/actions/runs/46169785663)) the app's unit tests pass and Flagsmith's dashboard still says Running. Headcount's check says **every show-paypal conversion in the run went uncounted: 0 of 25**, and names the line that did it.
 
-> At 84,000 users a week who reach the paypal_button flag and match the PayPal markets audience, this PR would leave **about 4,200 show-paypal users a week (about 600 a day)** whose Checkout Completion conversions Flagsmith would not count.
+Give it your traffic and it sizes the loss. With the sample's assumed 84,000 users a week reaching the flag, that is **about 4,200 show-paypal users a week (about 600 a day)** whose conversions Flagsmith would not count (10% rollout x 50% split x 100% lost; [docs/impact.md](docs/impact.md)).
 
-(84,000 is the sample's assumed weekly traffic. The rest is the experiment's 10% rollout and 50% split times what the run lost. [docs/impact.md](docs/impact.md))
+**On code we didn't write:** we ran `headcount lint` on 18 public repos that use Flagsmith. It found 11 real problems, every one in Flagsmith's own dashboard: 9 tracked events and 2 experiment exposures that are never flushed, so some are lost when the tab closes. Reported as [Flagsmith issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184). 15 of the 18 repos came back clean, with 2 false positives. [docs/real-world.md](docs/real-world.md)
 
 **Two tiers.**
 - **Every Flagsmith user:** `npx -y github:ayushagarwalhere/headcount lint` reads your code in under a second once installed: no tests, no Docker, no Flagsmith. It catches 9 of 13 planted faults with your experiment export, 5 of 13 without. [docs/lint-quickstart.md](docs/lint-quickstart.md)
-- **Teams with end-to-end tests:** the full check boots real Flagsmith in CI, catches 13 of 13 and names the line.
+- **Teams with end-to-end tests:** the full check boots real Flagsmith in CI, catches 13 of 13 and names the line. It needs tests that drive your app: Playwright journeys for a browser app, or a short HTTP journey file for a server-side one ([docs/server-side.md](docs/server-side.md)). Teams without either get the lint tier only.
+
+## Try it yourself: 14 live pull requests
+
+Each open pull request in this repository plants one small fault in a sample shop. Open one and look at its checks. The sample app's unit tests stay green on every one.
+
+| PR | What the change does | What goes red |
+|---|---|---|
+| [#1](https://github.com/ayushagarwalhere/headcount/pull/1) | Renames the conversion event to camelCase | Both jobs |
+| [#2](https://github.com/ayushagarwalhere/headcount/pull/2) | Sends `checkoutCompleted` from the PayPal button only, so one variant stops converting | Browser job |
+| [#3](https://github.com/ayushagarwalhere/headcount/pull/3) | Signs the shopper out before the conversion is tracked | Browser job |
+| [#4](https://github.com/ayushagarwalhere/headcount/pull/4) | Identifies the shopper after the experiment flag is read | Browser job |
+| [#5](https://github.com/ayushagarwalhere/headcount/pull/5) | Re-exports the experiment after the variation lost its key | Both jobs |
+| [#6](https://github.com/ayushagarwalhere/headcount/pull/6) | Renames the `country` trait the audience segment matches on | Browser job |
+| [#7](https://github.com/ayushagarwalhere/headcount/pull/7) | Removes the two `flushEvents()` calls | Browser job |
+| [#8](https://github.com/ayushagarwalhere/headcount/pull/8) | Moves the conversion to the server and sends seconds instead of milliseconds | Browser job |
+| [#9](https://github.com/ayushagarwalhere/headcount/pull/9) | Attaches a receipt image to the conversion event | Browser job |
+| [#10](https://github.com/ayushagarwalhere/headcount/pull/10) | Makes the checkout API read its event name from a JSON tracking plan (`checkout.completed`) | Checkout API job |
+| [#11](https://github.com/ayushagarwalhere/headcount/pull/11) | Moves the server SDK's `close()` into `process.on('exit')` and batches events every five minutes | Checkout API job |
+| [#12](https://github.com/ayushagarwalhere/headcount/pull/12) | Lower-cases the country code the checkout API passes as the `country` trait | Checkout API job |
+| [#13](https://github.com/ayushagarwalhere/headcount/pull/13) | Moves `identify()` into `lib/session.mjs`, called when the order is placed | Browser job |
+| [#14](https://github.com/ayushagarwalhere/headcount/pull/14) | Skips `identify()` for shoppers in Germany | Nothing. It passes on purpose (see Limitations) |
+
+The sample app, Kiln & Co., re-creates Flagsmith's own [PayPal button example](https://docs.flagsmith.com/experimentation/example-paypal-button). The patches are in `sample-app/faults/`.
 
 **A check that fixes.** On [pull request #15](https://github.com/ayushagarwalhere/headcount/pull/15), a refactor moved event names into one module and wrote `checkoutCompleted`. Headcount went red, posted a one-click suggestion on the exact line, the suggestion was committed, and the check went green.
 
@@ -46,29 +69,6 @@ Headcount is built on Flagsmith's own features, and every verdict is a number a 
 | Admin API export (`headcount export`, `export --check`) | [action/src/export.mjs](action/src/export.mjs) | [sample-app/.headcount/experiment.json](sample-app/.headcount/experiment.json) |
 
 Take Flagsmith out and there is nothing left to check.
-
-## Try it yourself
-
-Each open pull request in this repository plants one small fault in a sample shop. Open one and look at its checks. The sample app's unit tests stay green on every one.
-
-| PR | What the change does | What goes red |
-|---|---|---|
-| [#1](https://github.com/ayushagarwalhere/headcount/pull/1) | Renames the conversion event to camelCase | Both jobs |
-| [#2](https://github.com/ayushagarwalhere/headcount/pull/2) | Sends `checkoutCompleted` from the PayPal button only, so one variant stops converting | Browser job |
-| [#3](https://github.com/ayushagarwalhere/headcount/pull/3) | Signs the shopper out before the conversion is tracked | Browser job |
-| [#4](https://github.com/ayushagarwalhere/headcount/pull/4) | Identifies the shopper after the experiment flag is read | Browser job |
-| [#5](https://github.com/ayushagarwalhere/headcount/pull/5) | Re-exports the experiment after the variation lost its key | Both jobs |
-| [#6](https://github.com/ayushagarwalhere/headcount/pull/6) | Renames the `country` trait the audience segment matches on | Browser job |
-| [#7](https://github.com/ayushagarwalhere/headcount/pull/7) | Removes the two `flushEvents()` calls | Browser job |
-| [#8](https://github.com/ayushagarwalhere/headcount/pull/8) | Moves the conversion to the server and sends seconds instead of milliseconds | Browser job |
-| [#9](https://github.com/ayushagarwalhere/headcount/pull/9) | Attaches a receipt image to the conversion event | Browser job |
-| [#10](https://github.com/ayushagarwalhere/headcount/pull/10) | Makes the checkout API read its event name from a JSON tracking plan (`checkout.completed`) | Checkout API job |
-| [#11](https://github.com/ayushagarwalhere/headcount/pull/11) | Moves the server SDK's `close()` into `process.on('exit')` and batches events every five minutes | Checkout API job |
-| [#12](https://github.com/ayushagarwalhere/headcount/pull/12) | Lower-cases the country code the checkout API passes as the `country` trait | Checkout API job |
-| [#13](https://github.com/ayushagarwalhere/headcount/pull/13) | Moves `identify()` into `lib/session.mjs`, called when the order is placed | Browser job |
-| [#14](https://github.com/ayushagarwalhere/headcount/pull/14) | Skips `identify()` for shoppers in Germany | Nothing. It passes on purpose (see Limitations) |
-
-The sample app, Kiln & Co., re-creates Flagsmith's own [PayPal button example](https://docs.flagsmith.com/experimentation/example-paypal-button). The patches are in `sample-app/faults/`.
 
 ## Why
 
@@ -166,7 +166,7 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 
 **Use of Flagsmith.** Flagsmith is the oracle. Headcount computes no statistics: every pass or fail is a number from Flagsmith's own exposures and results endpoints, on the open-source release, unmodified by default. Take Flagsmith out and there is nothing left to check against.
 
-**Impact.** Any team that runs a Flagsmith experiment and has end-to-end tests can add the check with one step, one committed file and a dozen lines in a test. It never holds a production key: CI only talks to its own throwaway instance.
+**Impact.** Without Headcount, an experiment that stops counting one variant keeps saying "Running" and quietly reports a wrong or empty result; a team can run it for weeks and then ship on bad data. Every Flagsmith user can run the lint tier with nothing to set up. Teams with end-to-end tests get the full check, which caught 13 of 13 planted faults where the unit tests and the dashboard caught 0, and lint found 11 real unflushed events and exposures in Flagsmith's own dashboard ([#9184](https://github.com/Flagsmith/flagsmith/issues/9184)). CI never holds a production key: it only talks to its own throwaway instance.
 
 **Creativity.** Flagsmith's [sdk-spec](https://github.com/Flagsmith/sdk-spec) also boots Flagsmith in CI, to test that the SDKs behave. Headcount tests that your app, after this pull request, still produces events Flagsmith counts, and it reads the results endpoints, which sdk-spec does not. A note for the Flagsmith team: [action/docs/note-for-flagsmith.md](action/docs/note-for-flagsmith.md).
 
