@@ -1,5 +1,5 @@
 // Kiln & Co. storefront: a re-creation of Flagsmith's "Testing a PayPal Button" example.
-// The experiment: flag `paypal_button`, variation `show-paypal`, metric event `checkout_completed`.
+// The experiment: flag `paypal_button`, variation `show-paypal`, metric event `checkoutCompleted`.
 
 import flagsmith from '/vendor/flagsmith.mjs';
 import { CONFIG } from '/config.mjs';
