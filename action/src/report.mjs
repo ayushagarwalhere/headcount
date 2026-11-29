@@ -127,6 +127,11 @@ export function terminalReport(result) {
       out.push(`    ${c.red('✗')} ${armHeadline(verdict, arm)}${cause ? ` ${cause.because}` : ''}`);
     }
     for (const r of verdict.rows.filter((x) => x.status === 'fail' && x.arm === 'all')) out.push(`    ${c.red('✗')} ${r.id}: ${r.text}`);
+    if (result.impact?.lines?.length) {
+      out.push('', `  ${c.bold('Impact in users')}`);
+      for (const l of result.impact.lines) out.push(`    ${l.line}`);
+      out.push(`    ${c.grey(result.impact.footnote)}`);
+    }
     if (causes.length) {
       out.push('');
       for (const cause of causes) {
@@ -171,6 +176,11 @@ export function markdownSummary(result) {
     }
     for (const r of verdict.rows.filter((x) => x.status === 'fail' && x.arm === 'all')) md.push(`- **${esc(r.id)}: ${esc(r.text)}**`);
     md.push('');
+    if (result.impact?.lines?.length) {
+      md.push('**Impact in users**', '');
+      for (const l of result.impact.lines) md.push(`- ${esc(l.line)}`);
+      md.push('', `<sub>${esc(result.impact.footnote)}</sub>`, '');
+    }
   }
 
   md.push("### Flagsmith's results");

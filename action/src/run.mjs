@@ -26,6 +26,7 @@ import { loadDiff } from './diff.mjs';
 import { terminalReport, markdownSummary, annotations } from './report.mjs';
 import { validateSpec } from './spec.mjs';
 import { captureDashboard } from './dashboard-shot.mjs';
+import { impactFor } from './impact.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -120,7 +121,8 @@ export async function run(opts) {
       throw new HeadcountError('--flagsmith-url is not supported: Headcount always checks against a fresh throwaway instance.');
     }
     log.step(`booting open-source Flagsmith on port ${opts.port ?? 8300}`);
-    stack = await bootFlagsmith({
+    // `headcount mutate` passes one booted stack for all its runs (src/mutate.mjs); it tears it down.
+    stack = opts.stack ?? await bootFlagsmith({
       port: opts.port ?? 8300,
       project: opts.project ?? 'headcount',
       image: opts.image,
@@ -151,7 +153,7 @@ export async function run(opts) {
     // ---- seed ----
     t = Date.now();
     log.step('recreating the experiment from the committed export');
-    const seeded = await seedExperiment(stack.url, spec, { keepRollout: opts.keepRollout, log });
+    const seeded = await seedExperiment(stack.url, spec, { keepRollout: opts.keepRollout, log, email: opts.seedEmail });
     timing.seed = Date.now() - t;
     if (!opts.keepRollout && Number(spec.experiment.rollout.rollout_percentage) !== seeded.rolloutPercentage) {
       notes.push(
@@ -323,6 +325,9 @@ export async function run(opts) {
       instance,
       paths,
     };
+    // Impact in users (weekly-traffic): lines on a red check only; a bad value becomes a note.
+    result.impact = impactFor(result, opts.weeklyTraffic);
+    if (result.impact.note) notes.push(result.impact.note);
 
     // Flagsmith's own results page, before teardown. Never changes the verdict.
     if (opts.dashboardScreenshot === false) result.dashboard = { status: 'off', files: [], note: null };
@@ -385,7 +390,7 @@ export async function run(opts) {
     }
     await stopService();
     if (proxy) await proxy.close();
-    if (stack) {
+    if (stack && !opts.stack) {
       if (opts.keep) log.warn(`--keep: Flagsmith left running at ${stack.url} (docker compose -p ${stack.project} down -v to remove)`);
       else {
         const t = Date.now();

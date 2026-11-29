@@ -161,6 +161,7 @@ export function reportData(result, { source, benchTitle } = {}) {
     primaryCause: primaryCause(result.causes ?? [])?.id ?? null,
     failing: failingArms(verdict),
     headlines: Object.fromEntries(verdict.arms.map((a) => [a.label, armHeadline(verdict, a.label)])),
+    impact: result.impact?.lines?.length ? { lines: result.impact.lines.map((l) => l.line), footnote: result.impact.footnote } : null,
     results: resultsTable(result),
     timing: { boot: t.boot ?? null, seed: t.seed ?? null, drive: t.drive ?? null, settle: t.settle ?? null, refresh: t.refresh ?? null, total: t.total ?? null },
     notes: (result.notes ?? []).map((n) => stripDates(relativeNote(n))),
@@ -282,6 +283,7 @@ function verdictBlock(d) {
     } else {
       cause = `<p class="cause">No cause from Flagsmith's troubleshooting list matched the evidence. The proxy record is in <code class="chip">proxy-records.json</code> beside this file.</p>`;
     }
+    if (d.impact?.lines?.length) cause += `${d.impact.lines.map((l) => `<p class="cause"><strong>Impact in users.</strong> ${esc(l)}</p>`).join('')}<p class="sub">${esc(d.impact.footnote)}</p>`;
   }
   return `<section class="verdict" data-state="${state}" aria-labelledby="hc-h1">
   <div class="verdict-top">
