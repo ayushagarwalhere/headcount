@@ -10,7 +10,7 @@ On [pull request #2](https://github.com/ayushagarwalhere/headcount/pull/2) ([its
 
 Give it your traffic and it sizes the loss. With the sample's assumed 84,000 users a week reaching the flag, that is **about 4,200 show-paypal users a week (about 600 a day)** whose conversions Flagsmith would not count (10% rollout x 50% split x 100% lost; [docs/impact.md](docs/impact.md)).
 
-The real cost is the decision, not the count. In that run Flagsmith itself reported **show-paypal converting at 0.0% against control at 70.0%** (test users, so the rates are synthetic, but the zero is real). A team reading that result does not wait longer; it ships control and drops PayPal, whatever PayPal actually does.
+The PR comment states the loss in users a week, so a product manager can read the result without reading the code. The real cost is the decision, not the count. In that run Flagsmith itself reported **show-paypal converting at 0.0% against control at 70.0%** (test users, so the rates are synthetic, but the zero is real). A team reading that result does not wait longer; it ships control and drops PayPal, whatever PayPal actually does.
 
 **On code we didn't write:** we ran `headcount lint` on 18 public repos that use Flagsmith. It found 11 real problems, every one in Flagsmith's own dashboard: 9 tracked events and 2 experiment exposures that are never flushed, so some are lost when the tab closes. Reported as [Flagsmith issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184). 15 of the 18 repos came back clean, with 2 false positives. [docs/real-world.md](docs/real-world.md)
 
@@ -74,6 +74,8 @@ Take Flagsmith out and there is nothing left to check.
 
 ## Why
 
+Broken experiment data is common, even at Microsoft: "At Microsoft, a recent analysis showed that about 6% of A/B tests have an SRM" (a sample ratio mismatch: the variants did not get the share of users they should, so the result is skewed). At LinkedIn, "about 10% of their zoomed-in A/B tests ... used to suffer from this bias." Source: Microsoft Research, [Diagnosing Sample Ratio Mismatch in A/B Testing](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/), citing Fabijan et al., KDD 2019. Headcount has a sample-ratio check too ([docs/sample-ratio.md](docs/sample-ratio.md)); most of what it catches is the step before: events and exposures that never arrive at all.
+
 Flagsmith is an open-source feature flag service. Its experiments split users into variants (arms) and count who converts in each one. A small code change can quietly break that count: rename the event `checkout_completed` to `checkoutCompleted`, or identify the user one line too late. Nothing throws. Flagsmith's docs say so: "The SDKs skip events silently rather than throw." The experiment page still says Running, and a week of traffic is lost before anyone looks.
 
 Headcount catches this before merge. You add one step to your CI workflow. It starts a throwaway copy of real Flagsmith inside the job, runs your own end-to-end tests against it, and asks Flagsmith what it counted.
@@ -94,7 +96,7 @@ One more planted fault passes, on purpose. `consent-gate-germany` breaks only sh
 
 ## Add it to your repo
 
-It works from another repository with one step. [headcount-example](https://github.com/ayushagarwalhere/headcount-example) is just the shop, a plain README and a workflow whose only Headcount line is `uses: ayushagarwalhere/headcount/action@v1`. Its [pull request #1](https://github.com/ayushagarwalhere/headcount-example/pull/1) renames the event to camelCase: unit tests pass, Headcount fails it ([the run](https://github.com/ayushagarwalhere/headcount-example/actions/runs/46264986487)), names `public/lib/store.mjs` line 5 and suggests the fix.
+It works from another repository with one step. [headcount-example](https://github.com/ayushagarwalhere/headcount-example) (a GitHub template: "Use this template" gives you a working setup) is just the shop, a plain README and a workflow whose only Headcount line is `uses: ayushagarwalhere/headcount/action@v1`. Its [pull request #1](https://github.com/ayushagarwalhere/headcount-example/pull/1) renames the event to camelCase: unit tests pass, Headcount fails it ([the run](https://github.com/ayushagarwalhere/headcount-example/actions/runs/46264986487)), names `public/lib/store.mjs` line 5 and suggests the fix.
 
 If your repo already runs Playwright in CI, the last step below is the only new one. It needs a Linux runner with Docker (`ubuntu-latest`).
 
