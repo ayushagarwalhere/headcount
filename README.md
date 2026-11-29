@@ -14,6 +14,8 @@ The PR comment states the loss in users a week, so a product manager can read th
 
 **On code we didn't write:** we ran `headcount lint` on 18 public repos that use Flagsmith. It found 11 real problems, every one in Flagsmith's own dashboard: 9 tracked events and 2 experiment exposures that are never flushed, so some are lost when the tab closes. Reported as [Flagsmith issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184). 15 of the 18 repos came back clean, with 2 false positives. [docs/real-world.md](docs/real-world.md)
 
+**Who it is for.** Any team running a Flagsmith experiment. Developers get the broken line and a one-click fix on the pull request; product managers read the loss in users a week in the same comment; nobody has to open Flagsmith to find out. Adopting it costs one CI step and one committed file, and CI never holds a production key.
+
 **Two tiers.**
 - **Every Flagsmith user:** `npx -y github:ayushagarwalhere/headcount lint` reads your code in under a second once installed: no tests, no Docker, no Flagsmith. It catches 9 of 13 planted faults with your experiment export, 5 of 13 without. [docs/lint-quickstart.md](docs/lint-quickstart.md)
 - **Teams with end-to-end tests:** the full check boots real Flagsmith in CI, catches 13 of 13 and names the line. It needs tests that drive your app: Playwright journeys for a browser app, or a short HTTP journey file for a server-side one ([docs/server-side.md](docs/server-side.md)). Teams without either get the lint tier only.
