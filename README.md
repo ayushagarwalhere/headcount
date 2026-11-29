@@ -12,7 +12,7 @@ Give it your traffic and it sizes the loss. With the sample's assumed 84,000 use
 
 The PR comment states the loss in users a week, so a product manager can read the result without reading the code. The real cost is the decision, not the count. In that run Flagsmith itself reported **show-paypal converting at 0.0% against control at 70.0%** (test users, so the rates are synthetic, but the zero is real). A team reading that result does not wait longer; it ships control and drops PayPal, whatever PayPal actually does.
 
-**On code we didn't write:** we ran `headcount lint` on 18 public repos that use Flagsmith. It found 11 real problems, every one in Flagsmith's own dashboard: 9 tracked events and 2 experiment exposures that are never flushed, so some are lost when the tab closes. Reported as [Flagsmith issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184). 15 of the 18 repos came back clean, with 2 false positives. [docs/real-world.md](docs/real-world.md)
+**On code we didn't write:** we ran `headcount lint` on 18 public repos that use Flagsmith. It found 11 real problems, every one in Flagsmith's own dashboard: 9 tracked events and 2 experiment exposures that are never flushed, so some are lost when the tab closes. Reported as [Flagsmith issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184), with a fix: [pull request #9191](https://github.com/Flagsmith/flagsmith/pull/9191). 15 of the 18 repos came back clean, with 2 false positives. [docs/real-world.md](docs/real-world.md)
 
 **Who it is for.** Any team running a Flagsmith experiment. Developers get the broken line and a one-click fix on the pull request; product managers read the loss in users a week in the same comment; nobody has to open Flagsmith to find out. Adopting it costs one CI step and one committed file, and CI never holds a production key.
 
@@ -191,7 +191,7 @@ The four checks, the cause finder and a full red job summary: [docs/how-it-works
 | Developer tools | A merge gate for experiment instrumentation, plus the same check from a laptop. |
 | Easy for others to reuse | One step in an existing Playwright job, one committed file, a dozen lines in a test. |
 
-**Shared with the Flagsmith team.** [Show and tell discussion](https://github.com/Flagsmith/flagsmith/discussions/9182), [the sample-ratio fix offered on #9128](https://github.com/Flagsmith/flagsmith/issues/9128#issuecomment-7254077868), and [a docs pull request](https://github.com/Flagsmith/flagsmith/pull/9183) adding a "catch this in CI" tip to the experiment troubleshooting page. Headcount's lint also found tracked events and exposures that Flagsmith's own dashboard never flushes: [issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184).
+**Shared with the Flagsmith team.** [Show and tell discussion](https://github.com/Flagsmith/flagsmith/discussions/9182), [the sample-ratio fix offered on #9128](https://github.com/Flagsmith/flagsmith/issues/9128#issuecomment-7254077868), and [a docs pull request](https://github.com/Flagsmith/flagsmith/pull/9183) adding a "catch this in CI" tip to the experiment troubleshooting page. Headcount's lint also found tracked events and exposures that Flagsmith's own dashboard never flushes: [issue #9184](https://github.com/Flagsmith/flagsmith/issues/9184), and a fix for it, [pull request #9191](https://github.com/Flagsmith/flagsmith/pull/9191).
 
 ## Limitations
 
