@@ -20,10 +20,11 @@ function optionValue(value) {
  * spec: the parsed experiment file. opts.keepRollout keeps the exported rollout percentage
  * instead of raising it to 100% (raising it enrolls every tracer; split and audience stay).
  */
-export async function seedExperiment(baseUrl, spec, { keepRollout = false, log } = {}) {
+export async function seedExperiment(baseUrl, spec, { keepRollout = false, log, email = 'ci@headcount.invalid' } = {}) {
   const fs = new Flagsmith(baseUrl);
   const password = `Hc-${randomBytes(12).toString('hex')}!`;
-  await fs.signUp('ci@headcount.invalid', password);
+  // `headcount mutate` seeds one instance many times, so it passes a fresh email each time.
+  await fs.signUp(email, password);
   const org = await fs.createOrganisation('Headcount CI');
   const project = await fs.createProject('Headcount CI', org.id);
   const env = await fs.createEnvironment('ci', project.id);
@@ -111,6 +112,6 @@ export async function seedExperiment(baseUrl, spec, { keepRollout = false, log }
     rolloutPercentage,
     metrics: metricIds.map((m) => ({ id: m.id, ...m.spec })),
     // The throwaway instance's own user, for the dashboard screenshot (src/dashboard-shot.mjs).
-    login: { email: 'ci@headcount.invalid', password },
+    login: { email, password },
   };
 }
