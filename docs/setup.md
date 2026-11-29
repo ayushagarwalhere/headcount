@@ -81,6 +81,7 @@ From [`action/action.yml`](../action/action.yml):
 | `base` | the PR base branch | Git ref the pull request is compared with, for file and line in causes. |
 | `lint` | `true` | `true` runs `headcount lint` first; its findings do not decide the job. `only` runs lint alone (no Docker). `false` skips it. See [lint.md](lint.md). |
 | `lint-src` | everything except node_modules, tests and build output | Comma-separated folders or files lint reads. |
+| `lint-sarif` | empty | A path where lint also writes SARIF 2.1.0 for `github/codeql-action/upload-sarif`. See [lint-quickstart.md](lint-quickstart.md). |
 | `dashboard-screenshot` | `true` | Screenshots Flagsmith's own results page before teardown. See [dashboard-screenshot.md](dashboard-screenshot.md). |
 | `flagsmith-patches` | empty | `srm` boots Flagsmith with the draft sample-ratio fix mounted. See [sample-ratio.md](sample-ratio.md). |
 

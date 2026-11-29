@@ -13,6 +13,7 @@
   },
   "files": [
     "action/bin",
+    "action/package.json",
     "action/src",
     "action/compose",
     "action/action.yml",

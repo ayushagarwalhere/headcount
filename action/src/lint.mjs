@@ -19,7 +19,7 @@
 // the rollout, names computed at run time, the order of calls across functions); the full check,
 // `headcount run`, is the verdict.
 
-import { readFileSync, readdirSync, statSync, existsSync, appendFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, extname, basename, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { performance } from 'node:perf_hooks';
@@ -27,6 +27,7 @@ import { CAUSES, closestEventName, segmentTraitKeys } from './causes.mjs';
 import { loadDiff, findInDiff } from './diff.mjs';
 import { validateSpec } from './spec.mjs';
 import { c, HeadcountError, setColour } from './ui.mjs';
+import { lintWithoutExport, SOURCE_ONLY_NOTE } from './lint-source.mjs';
 
 const EXPOSURE = '$flag_exposure';
 const CODE_EXT = new Set(['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.mts', '.cts']);
@@ -285,6 +286,36 @@ function makeFile(rel, text) {
   return file;
 }
 
+const FLAGSMITH_MODULE = /flagsmith/i;
+
+/** Local names a binding list introduces: `a, { b as c, type D }`, `* as ns`, `{ x: y }`. */
+function boundNames(list) {
+  const out = [];
+  for (let part of list.replace(/[{}]/g, ',').split(',')) {
+    part = part.trim().replace(/^type\s+/, '');
+    if (!part) continue;
+    const m = /(?:\bas|:)\s*([\w$]+)\s*$/.exec(part) ?? /^\*?\s*([\w$]+)$/.exec(part);
+    if (m) out.push(m[1]);
+  }
+  return out;
+}
+
+/** The names bound to the Flagsmith SDK in one file (see "Who is the SDK" in lintSources). */
+function sdkNamesIn(file) {
+  const { code } = file;
+  const names = new Set(['flagsmith']);
+  const fromFlagsmith = (quotePos) => FLAGSMITH_MODULE.test(file.stringAt.get(quotePos)?.value ?? '');
+  for (const m of code.matchAll(/\bimport\s+(?:type\s+)?([\w$\s,{}*]+?)\s*from\s*(?=['"])/g)) {
+    if (fromFlagsmith(m.index + m[0].length)) for (const n of boundNames(m[1])) names.add(n);
+  }
+  for (const m of code.matchAll(/\b(?:const|let|var)\s+(\{[^{}]*\}|[\w$]+)\s*=\s*require\s*\(\s*(?=['"])/g)) {
+    if (fromFlagsmith(m.index + m[0].length)) for (const n of boundNames(m[1])) names.add(n);
+  }
+  for (const m of code.matchAll(/\b([\w$]+)\s*(?::[^=\n;]*)?=\s*(?:await\s+)?(?:createFlagsmithInstance\s*\(|new\s+Flagsmith\b|useFlagsmith\s*\()/g)) names.add(m[1]);
+  for (const m of code.matchAll(/(\{[^{}]*\})\s*=\s*(?:await\s+)?(?:createFlagsmithInstance|useFlagsmith)\s*\(/g)) for (const n of boundNames(m[1])) names.add(n);
+  return names;
+}
+
 function isFunctionBrace(code, o) {
   const k = backWs(code, o - 1);
   if (code[k] === '>' && code[k - 1] === '=') return true;
@@ -373,6 +404,19 @@ export function collectFiles(cwd, { src = ['.'], exclude = [] } = {}) {
 
 // ---- reading calls and values --------------------------------------------------------------
 
+/**
+ * `name(args) {` with no receiver is a method definition. So is the TypeScript form
+ * `name(args): ReturnType {`, when the name starts a class or object member (after `{`, `,`,
+ * `;`, `}`, or a modifier such as `async`, `static`, `public`). `after` is the first non-blank
+ * position after the `)`. A ternary (`c ? f(x) : y`) or a `case f(x):` does not start a member.
+ */
+function isMethodDefinition(code, start, after) {
+  if (code[after] === '{') return true;
+  if (code[after] !== ':') return false;
+  if (!/^[^;=()]*\{/.test(code.slice(after + 1, after + 300))) return false;
+  return /(^|[,{;}]|\b(?:async|static|public|private|protected|override|readonly|get|set))\s*$/.test(code.slice(Math.max(0, start - 40), start));
+}
+
 /** Calls of the named methods/functions: { method, receiver, pos, open, close, args: [[a,b]] }. */
 function findCalls(file, names) {
   const re = new RegExp(`(?:([\\w$]+)\\s*\\??\\.\\s*)?\\b(${names.join('|')})\\s*\\(`, 'g');
@@ -383,7 +427,7 @@ function findCalls(file, names) {
     const open = m.index + m[0].length - 1;
     const close = matchClose(file.code, open);
     const after = skipWs(file.code, close + 1);
-    if (file.code[after] === '{' && !m[1]) continue; // a method definition, not a call
+    if (!m[1] && isMethodDefinition(file.code, m.index, after)) continue; // a definition, not a call
     const pos = m[1] ? m.index + m[0].indexOf(m[2]) : m.index;
     calls.push({ method: m[2], receiver: m[1] ?? null, pos, open, close, args: splitTop(file.code, open + 1, close) });
   }
@@ -461,6 +505,11 @@ function resolveStrings(ctx, file, a, b, guard = 0) {
   if (/^[\w$]+(\.[\w$]+)*$/.test(expr)) {
     const hit = ctx.consts.get(expr) ?? ctx.consts.get(expr.split('.').slice(-2).join('.')) ?? ctx.consts.get(expr.split('.').pop());
     if (hit) return { values: hit.map((h) => ({ value: h.value, origin: h.origin })), dynamic: false };
+    // `const CONVERSION_EVENT = EVENTS.CHECKOUT_COMPLETED`: follow the name to the expression it
+    // was set from (a member of a const object, here or in an imported module, or another const).
+    const aliases = ctx.aliases?.get(expr) ?? [];
+    const rs = aliases.map((al) => resolveStrings(ctx, al.file, al.a, al.b, guard + 1)).filter((r) => r.values.length);
+    if (rs.length) return { values: rs.flatMap((r) => r.values), dynamic: rs.some((r) => r.dynamic) };
   }
   return none;
 }
@@ -550,9 +599,24 @@ function buildContext(files) {
   const consts = new Map();
   const objects = new Map();
   const defs = new Map();
+  const aliases = new Map(); // name -> [{ file, a, b }]: `const NAME = OTHER` or `= OBJ.KEY`
   const addConst = (name, value, origin) => {
     if (!consts.has(name)) consts.set(name, []);
     if (!consts.get(name).some((v) => v.value === value)) consts.get(name).push({ value, origin });
+  };
+  // String members of an object literal at `open`, as `prefix.key` (nested objects too, so
+  // `EVENTS.checkout.COMPLETED` resolves).
+  const addMembers = (file, prefix, open, depth = 0) => {
+    const { code } = file;
+    const close = matchClose(code, open);
+    for (const [x, y] of splitTop(code, open + 1, close)) {
+      const kv = /^([\w$]+)\s*:\s*/.exec(code.slice(x, y)) ?? (file.stringAt.get(x) && /^\s*:\s*/.exec(code.slice(file.stringAt.get(x).end, y)) ? [null, file.stringAt.get(x).value] : null);
+      if (!kv) continue;
+      const vStart = skipWs(code, code.indexOf(':', x) + 1);
+      const v = file.stringAt.get(vStart);
+      if (v && /^\s*(as\s+const\s*)?$/.test(code.slice(v.end, y))) addConst(`${prefix}.${kv[1]}`, v.value, file.loc(vStart));
+      else if (code[vStart] === '{' && depth < 3) addMembers(file, `${prefix}.${kv[1]}`, vStart, depth + 1);
+    }
   };
   const addDef = (name, def) => {
     if (!defs.has(name)) defs.set(name, []);
@@ -569,16 +633,20 @@ function buildContext(files) {
       }
       if (code[p] === '{') {
         objects.set(m[1], { file, open: p });
-        const close = matchClose(code, p);
-        for (const [x, y] of splitTop(code, p + 1, close)) {
-          const kv = /^([\w$]+)\s*:\s*/.exec(code.slice(x, y)) ?? (file.stringAt.get(x) && /^\s*:\s*/.exec(code.slice(file.stringAt.get(x).end, y)) ? [null, file.stringAt.get(x).value] : null);
-          if (!kv) continue;
-          const vStart = skipWs(code, code.indexOf(':', x) + 1);
-          const v = file.stringAt.get(vStart);
-          if (v && trimRange(code, v.end, y)[1] === v.end) {
-            addConst(`${m[1]}.${kv[1]}`, v.value, file.loc(vStart));
-          }
-        }
+        addMembers(file, m[1], p);
+        continue;
+      }
+      const frozen = /^Object\.freeze\s*\(\s*/.exec(code.slice(p, p + 40));
+      if (frozen && code[p + frozen[0].length] === '{') {
+        objects.set(m[1], { file, open: p + frozen[0].length });
+        addMembers(file, m[1], p + frozen[0].length);
+        continue;
+      }
+      // const NAME = OTHER_NAME | OBJ.KEY: an alias resolveStrings() follows.
+      const ref = /^[\w$]+(?:\s*\??\.\s*[\w$]+)*/.exec(code.slice(p, p + 200));
+      if (ref && !/^(?:async|await|new|function|class|typeof|void)$/.test(ref[0]) && /^\s*(as\s+const\s*)?([;,)}\n]|$)/.test(code.slice(p + ref[0].length, p + ref[0].length + 12))) {
+        if (!aliases.has(m[1])) aliases.set(m[1], []);
+        aliases.get(m[1]).push({ file, a: p, b: p + ref[0].length });
         continue;
       }
       // const name = (args) => body | async x => body
@@ -610,7 +678,7 @@ function buildContext(files) {
       addDef(m[1], { file, body: [brace, end], returns: returnsIn(file, brace, end) });
     }
   }
-  return { consts, objects, defs };
+  return { consts, objects, defs, aliases };
 }
 
 function returnsIn(file, a, b) {
@@ -669,15 +737,24 @@ export function lintSources({ spec, specFile = null, files: raw, diff = [] }) {
     const hit = exact ?? local ?? (needles ? findInDiff(diff, needles, { kinds }) : null);
     return hit ? { file: hit.file, line: hit.line, kind: hit.kind, text: hit.text.trim() } : null;
   };
-  const sdkReceivers = new Set();
   const calls = (names) => files.flatMap((file) => findCalls(file, names).map((call) => ({ ...call, file })));
 
-  // Who is the SDK: receivers of identify/getExperimentFlag/trackEvent/init calls.
+  // Who is the SDK. Apps have their own trackEvent() (an analytics wrapper), and other SDKs have
+  // an identify() (Amplitude, Segment), so a method name alone says nothing. Per file, the SDK is
+  // a name bound to Flagsmith (sdkNamesIn): imported from a module whose path contains
+  // "flagsmith", assigned from createFlagsmithInstance() / new Flagsmith(...) / require() of such
+  // a module / useFlagsmith(), or literally `flagsmith`. A call with no receiver counts only when
+  // its own name came from such a module (`import { trackEvent } from './lib/flagsmith'`).
+  // Escape hatch: a receiver the experiment flag is read through (`sdk.getExperimentFlag(FLAG)`)
+  // is the SDK in that file too, whatever it is called, so a client named `client` still counts.
   const tracks = calls(['trackEvent']);
   const reads = calls(READS);
   const identifies = calls(['identify']);
-  for (const call of [...tracks, ...identifies, ...calls(['getExperimentFlag', 'init'])]) if (call.receiver) sdkReceivers.add(call.receiver);
-  const isSdk = (call) => !call.receiver || sdkReceivers.has(call.receiver);
+  const feature = spec.feature?.name;
+  const expReads = reads.filter((r) => r.args.length && resolveStrings(ctx, r.file, ...r.args[0]).values.some((v) => v.value === feature));
+  const sdkNames = new Map(files.map((file) => [file, sdkNamesIn(file)]));
+  for (const r of expReads) if (r.receiver) sdkNames.get(r.file).add(r.receiver);
+  const isSdk = (call) => sdkNames.get(call.file).has(call.receiver ?? call.method);
 
   // ---- event names ----
   const sent = new Map(); // name -> [{ file, line, kind, origin, branch }]
@@ -754,8 +831,6 @@ export function lintSources({ spec, specFile = null, files: raw, diff = [] }) {
   }
 
   // ---- identity ----
-  const feature = spec.feature?.name;
-  const expReads = reads.filter((r) => r.args.length && resolveStrings(ctx, r.file, ...r.args[0]).values.some((v) => v.value === feature));
   const clientIdentifies = identifies.filter((i) => !i.file.node && isSdk(i));
   for (const read of expReads) {
     if (read.file.node) {
@@ -804,7 +879,7 @@ export function lintSources({ spec, specFile = null, files: raw, diff = [] }) {
     }
   }
   // logout()/reset() before a tracked event in the same function, with no identify() between.
-  const resets = calls(['logout', 'reset']).filter((r) => r.receiver && sdkReceivers.has(r.receiver));
+  const resets = calls(['logout', 'reset']).filter((r) => r.receiver && isSdk(r));
   for (const t of tracks) {
     if (!isSdk(t)) continue;
     const fn = enclosing(t.file, t.pos);
@@ -1025,10 +1100,14 @@ function describeDiff(expected, got) {
 // ---- running it ----------------------------------------------------------------------------
 
 /** Lint an app on disk. Throws HeadcountError when it cannot run. */
-export function lint({ cwd = '.', experiment = '.headcount/experiment.json', base, diffFile, src, exclude = [] } = {}) {
+export function lint({ cwd = '.', experiment = '.headcount/experiment.json', base, diffFile, src, exclude = [], sourceOnly = false } = {}) {
   const started = performance.now();
   cwd = resolve(cwd);
   const specPath = resolve(cwd, experiment);
+  // No export yet (or --source-only): the rules that need only the code (src/lint-source.mjs).
+  // A missing file at a path the user chose is still an error.
+  const atDefault = relative(cwd, specPath).split(sep).join('/') === '.headcount/experiment.json';
+  if (sourceOnly || (!existsSync(specPath) && atDefault)) return lintWithoutExport({ cwd, specPath, base, diffFile, src, exclude, started });
   if (!existsSync(specPath)) throw new HeadcountError(`No experiment file at ${specPath}.`, 'Run `headcount export` once and commit .headcount/experiment.json.');
   const specText = readFileSync(specPath, 'utf8');
   let spec;
@@ -1052,6 +1131,7 @@ export function lintReport(r) {
   const out = [];
   const head = `${c.bold('headcount lint')}  ${r.errors ? c.red(`${r.errors} error${r.errors === 1 ? '' : 's'}`) : c.green('0 errors')}, ${r.warnings ? c.yellow(`${r.warnings} warning${r.warnings === 1 ? '' : 's'}`) : '0 warnings'}  ${c.grey(`${r.files.length} files, ${r.ms.toFixed(0)} ms`)}`;
   out.push(head, '');
+  if (r.sourceOnly) out.push(c.yellow(`  ${SOURCE_ONLY_NOTE}`), '');
   for (const f of r.findings) {
     const lvl = f.level === 'error' ? c.red('ERROR  ') : c.yellow('WARNING');
     out.push(`  ${lvl} ${c.bold(f.title)}${f.location ? `  ${c.cyan(`${f.location.file}:${f.location.line}`)}` : ''}`);
@@ -1074,6 +1154,7 @@ export function lintMarkdown(r) {
   lines.push('');
   lines.push(`A static first opinion from the source (${r.files.length} files, ${r.ms.toFixed(0)} ms). It cannot see what Flagsmith counts; the full check is the verdict.`);
   lines.push('');
+  if (r.sourceOnly) lines.push(`> ${SOURCE_ONLY_NOTE}`, '');
   if (r.findings.length) {
     lines.push('| Level | Finding | Where | Detail |');
     lines.push('|---|---|---|---|');
@@ -1110,6 +1191,7 @@ export function lintJson(r) {
     ms: Math.round(r.ms * 10) / 10,
     files: r.files.length,
     experiment: r.experiment,
+    sourceOnly: Boolean(r.sourceOnly),
     findings: r.findings,
     sent: r.sent,
     unmatchedEvents: r.unmatchedEvents,
@@ -1128,7 +1210,11 @@ export const LINT_HELP = `${c.bold('lint')}  Static pre-flight in seconds: no Do
   --diff-file <patch>    read the change from a patch file instead of git
   --summary <file>       append Markdown (the Action passes $GITHUB_STEP_SUMMARY)
   --annotate             print GitHub workflow-command annotations
-  --json                 print the result as JSON`;
+  --json                 print the result as JSON (same as --format json)
+  --format <f>           text (default), json, or sarif (SARIF 2.1.0 for GitHub code scanning)
+  --sarif <file>         also write SARIF 2.1.0 to this file, whatever --format prints
+  --source-only          skip the experiment file: only the rules that need just the code.
+                         Lint does this by itself when .headcount/experiment.json is missing.`;
 
 /** `headcount lint ...` */
 export async function lintCommand(argv) {
@@ -1145,6 +1231,9 @@ export async function lintCommand(argv) {
       summary: { type: 'string' },
       annotate: { type: 'boolean' },
       json: { type: 'boolean' },
+      format: { type: 'string' },
+      sarif: { type: 'string' },
+      'source-only': { type: 'boolean' },
       'no-color': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -1153,6 +1242,11 @@ export async function lintCommand(argv) {
   if (values.help) {
     console.log(LINT_HELP);
     return 0;
+  }
+  const format = values.format ?? (values.json ? 'json' : 'text');
+  if (!['text', 'json', 'sarif'].includes(format)) {
+    console.error(`${c.red('headcount lint:')} --format must be text, json or sarif (got "${format}").`);
+    return 2;
   }
   const list = (s) => (s ? s.split(',').map((x) => x.trim().replace(/\\/g, '/').replace(/^\.\//, '')).filter(Boolean) : []);
   try {
@@ -1163,7 +1257,11 @@ export async function lintCommand(argv) {
       diffFile: values['diff-file'] ? resolve(values['diff-file']) : undefined,
       src: list(values.src),
       exclude: list(values.exclude),
+      sourceOnly: values['source-only'],
     });
+    if (r.sourceOnly && format !== 'text') console.error(`headcount lint: ${SOURCE_ONLY_NOTE}`);
+    const sarif = format === 'sarif' || values.sarif ? JSON.stringify((await import('./sarif.mjs')).lintSarif(r), null, 1) : null;
+    if (values.sarif) writeFileSync(resolve(values.sarif), `${sarif}\n`);
     if (values.annotate) for (const a of lintAnnotations(r)) console.log(a);
     if (values.summary) {
       try {
@@ -1172,7 +1270,8 @@ export async function lintCommand(argv) {
         // the summary is a convenience
       }
     }
-    if (values.json) console.log(JSON.stringify(lintJson(r), null, 1));
+    if (format === 'sarif') console.log(sarif);
+    else if (format === 'json') console.log(JSON.stringify(lintJson(r), null, 1));
     else console.log(lintReport(r));
     return r.errors ? 1 : 0;
   } catch (err) {
@@ -1189,3 +1288,7 @@ export async function lintCommand(argv) {
     return 2;
   }
 }
+
+// The lexer and call readers, shared with `headcount mutate` (src/mutate.mjs) so the two read
+// the source the same way.
+export const parser = { makeFile, buildContext, findCalls, resolveStrings, traitKeys, unwrap, enclosing, functionName, matchClose, splitTop, skipWs, endOfValue, READS, EXPOSURE };
