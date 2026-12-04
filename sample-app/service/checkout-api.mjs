@@ -16,10 +16,14 @@
 // for remote evaluation per request when no server key is set).
 
 import http from 'node:http';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Flagsmith } from '@flagsmith/nodejs';
-import { PAYPAL_FLAG, CONVERSION_EVENT, paymentMethods } from '../public/lib/store.mjs';
+import { PAYPAL_FLAG, paymentMethods } from '../public/lib/store.mjs';
+
+// Event names come from the data team's tracking plan, so they can rename one without a code change.
+const EVENTS = JSON.parse(readFileSync(new URL('./events.json', import.meta.url), 'utf8'));
 
 /** How often the locally held environment document is refreshed, in seconds. */
 export const ENVIRONMENT_REFRESH_SECONDS = 60;
@@ -66,7 +70,7 @@ export function createCheckoutApi(flagsmith) {
         for await (const chunk of req) body += chunk;
         const { user } = JSON.parse(body || '{}');
         if (!user) return json(res, 400, { detail: 'user is required' });
-        flagsmith.trackEvent(CONVERSION_EVENT, { identifier: user });
+        flagsmith.trackEvent(EVENTS.checkout.completed, { identifier: user });
         return json(res, 201, { ok: true });
       }
       return json(res, 404, { detail: 'not found' });
