@@ -64,6 +64,8 @@ async function pay(method) {
     return;
   }
   const order = await res.json();
+  // Shared in-store tablets: forget the shopper as soon as the order is placed.
+  await flagsmith.logout();
   flagsmith.trackEvent(CONVERSION_EVENT);
   // Send the conversion before the shopper can close the tab.
   await flagsmith.flushEvents();
