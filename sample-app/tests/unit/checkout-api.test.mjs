@@ -57,12 +57,12 @@ test('checkout options read the experiment flag for the shopper, with the countr
   const client = fakeClient({ enabled: true, variant: 'show-paypal' });
   await withApi(client, async (base) => {
     const res = await (await fetch(`${base}/checkout-options?user=u1&country=US`)).json();
-    assert.deepEqual(res, { variant: 'show-paypal', methods: ['card', 'paypal'] });
+    assert.deepEqual(res, { variant: 'show-paypal', methods: ['card', 'paypal'], shipping: 1295 });
     const ctl = fakeClient({ enabled: true, variant: 'control' });
     assert.equal((await (await createApiFetch(ctl, '/checkout-options?user=u2')).json()).variant, 'control');
-    assert.deepEqual(ctl.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u2', { country: 'GB' }]);
+    assert.deepEqual(ctl.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u2', { country: 'gb' }]);
   });
-  assert.deepEqual(client.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u1', { country: 'US' }]);
+  assert.deepEqual(client.calls[0], ['getExperimentFlag', PAYPAL_FLAG, 'u1', { country: 'us' }]);
 });
 
 test('an order records the conversion server-side under the same identity', async () => {

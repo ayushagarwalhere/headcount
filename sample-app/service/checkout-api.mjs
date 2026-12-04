@@ -41,6 +41,10 @@ export function flagsmithOptions(env = process.env) {
   };
 }
 
+// Shipping rates are keyed by lower-case country code, so codes are normalised on the way in.
+const SHIPPING_PENCE = { gb: 495, us: 1295, de: 895 };
+const normaliseCountry = (code) => (code ?? 'GB').trim().toLowerCase();
+
 const json = (res, status, body) => {
   res.writeHead(status, { 'content-type': 'application/json' });
   res.end(JSON.stringify(body));
@@ -55,11 +59,11 @@ export function createCheckoutApi(flagsmith) {
       if (url.pathname === '/checkout-options' && req.method === 'GET') {
         const user = url.searchParams.get('user');
         if (!user) return json(res, 400, { detail: 'user is required' });
-        const country = url.searchParams.get('country') ?? 'GB';
+        const country = normaliseCountry(url.searchParams.get('country'));
         // Evaluated locally with a server-side key; records the exposure for this shopper.
         const flag = await flagsmith.getExperimentFlag(PAYPAL_FLAG, user, { country });
         const methods = paymentMethods(flag);
-        return json(res, 200, { variant: methods.includes('paypal') ? 'show-paypal' : 'control', methods });
+        return json(res, 200, { variant: methods.includes('paypal') ? 'show-paypal' : 'control', methods, shipping: SHIPPING_PENCE[country] ?? null });
       }
       if (url.pathname === '/orders' && req.method === 'POST') {
         let body = '';
