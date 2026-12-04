@@ -36,7 +36,8 @@ export function flagsmithOptions(env = process.env) {
     enableEvents: true,
     eventProcessorConfig: {
       eventsApiUrl: env.FLAGSMITH_EVENTS_URL ?? 'http://localhost:8000/api/',
-      flushInterval: 10_000,
+      // One batch every five minutes; the exit hook sends whatever is left.
+      flushInterval: 300_000,
     },
   };
 }
@@ -95,10 +96,6 @@ const same = (a, b) => (process.platform === 'win32' ? a.toLowerCase() === b.toL
 if (process.argv[1] && same(fileURLToPath(import.meta.url), resolve(process.argv[1]))) {
   const { server, stop } = startCheckoutApi();
   server.on('listening', () => console.log(`checkout API on http://127.0.0.1:${server.address().port}`));
-  const shutdown = async () => {
-    await stop();
-    process.exit(0);
-  };
-  process.on('SIGTERM', shutdown);
-  process.on('SIGINT', shutdown);
+  // One place for shutdown work, whichever way the process ends.
+  process.on('exit', () => stop());
 }
