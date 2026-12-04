@@ -3,7 +3,7 @@
 //
 //   GET  /checkout-options?user=<id>&country=GB   decides the payment methods for this shopper
 //                                                 from paypal_button and records the exposure
-//   POST /orders { user }                         records checkout_completed for the shopper
+//   POST /orders { user }                         records checkoutCompleted for the shopper
 //
 // With a server-side key the flag is evaluated locally: the SDK downloads the environment
 // document once, refreshes it every 60 s, and answers getExperimentFlag() without an HTTP call.
