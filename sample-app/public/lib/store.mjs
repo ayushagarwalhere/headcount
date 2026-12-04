@@ -43,5 +43,5 @@ export function paymentMethods(flag) {
 
 /** The identity and traits the app sends to Flagsmith for a signed-in shopper. */
 export function shopperTraits(shopper) {
-  return { country: shopper.country };
+  return { shipping_country: shopper.country };
 }
