@@ -14,6 +14,7 @@ import {
   paymentMethods,
   shopperTraits,
 } from '/lib/store.mjs';
+import { identifyShopper } from '/lib/session.mjs';
 
 const $ = (sel) => document.querySelector(sel);
 const state = { shopper: null, cart: [], variant: null };
@@ -31,8 +32,7 @@ async function startFlagsmith() {
 
 async function signIn(email, country) {
   state.shopper = { id: email.trim().toLowerCase(), country };
-  // Identify before any experiment flag is read, so the exposure carries the identity.
-  await flagsmith.identify(state.shopper.id, shopperTraits(state.shopper));
+  // The shopper becomes a Flagsmith identity at their first order (lib/session.mjs).
   render();
 }
 
@@ -64,6 +64,7 @@ async function pay(method) {
     return;
   }
   const order = await res.json();
+  await identifyShopper(flagsmith, state.shopper);
   flagsmith.trackEvent(CONVERSION_EVENT);
   // Send the conversion before the shopper can close the tab.
   await flagsmith.flushEvents();
